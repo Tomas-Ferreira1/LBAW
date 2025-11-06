@@ -14,10 +14,15 @@ services:
     image: postgres:16
     restart: always
     environment:
+      POSTGRES_DB: lbaw2584
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
     ports:
       - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - lbaw2584
 
   pgadmin:
     image: dpage/pgadmin4:9
@@ -25,11 +30,18 @@ services:
     environment:
       PGADMIN_DEFAULT_EMAIL: lbaw@example.org
       PGADMIN_DEFAULT_PASSWORD: password
-
-      # Disable user passwords. Only to be used in local single-user model.
       PGADMIN_CONFIG_SERVER_MODE: "False"
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
     ports:
       - "4321:80"
     depends_on:
       - postgres
+    networks:
+      - lbaw2584
+
+volumes:
+  postgres-data:
+
+networks:
+  lbaw2584:
+    driver: bridge
