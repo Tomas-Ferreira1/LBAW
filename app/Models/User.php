@@ -6,8 +6,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-// Import Eloquent relationship classes.
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class User extends Authenticatable
 {
@@ -15,13 +15,10 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     // Disable default created_at and updated_at timestamps for this model.
-    public $timestamps  = false;
+    public $timestamps = false;
 
     /**
      * The attributes that are mass assignable.
-     *
-     * Only these fields may be filled using methods like create() or update().
-     * This protects against mass-assignment vulnerabilities.
      *
      * @var list<string>
      */
@@ -29,11 +26,11 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'profilePicture',
     ];
 
     /**
-     * The attributes that should be hidden when serializing the model
-     * (e.g., to arrays or JSON).
+     * The attributes that should be hidden when serializing the model.
      *
      * @var list<string>
      */
@@ -43,27 +40,67 @@ class User extends Authenticatable
     ];
 
     /**
-     * The attributes that should be cast to a specific type.
-     *
-     * @return array<string, string>
+     * The attributes that should be cast to native types.
+     * The attributes are casted to guarantee correct format for laravel!
+     * 
+     * @var array<string, string>
      */
-    protected function casts(): array
+    protected $casts = [
+        'isAdmin'    => 'boolean',
+        'isBlocked'  => 'boolean',
+        'password'   => 'hashed',
+    ];
+
+    /**
+     * 1 - many relations
+     * Posts, Comments, Groups created, Notifications, Reports
+     */
+    public function posts(): HasMany
     {
-        return [
-            'email_verified_at' => 'datetime',
-            // Ensures password is always hashed automatically when set.
-            'password' => 'hashed',
-        ];
+        return $this->hasMany(Post::class, 'author_id');
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class, 'author_id');
+    }
+
+    public function createdGroups(): HasMany
+    {
+        return $this->hasMany(Group::class, 'creator_id');
+    }
+
+    public function notifications(): HasMany
+    {
+        return $this->hasMany(Notification::class, 'user_id');
+    }
+
+    public function reports(): HasMany
+    {
+        return $this->hasMany(Report::class, 'user_id');
     }
 
     /**
-     * Get the cards owned by this user.
-     *
-     * Defines a one-to-many relationship:
-     * a user can have multiple cards.
+     * many - many relations
      */
-    public function cards(): HasMany
+    public function groups(): BelongsToMany
     {
-        return $this->hasMany(Card::class);
+        return $this->belongsToMany(Group::class, 'group_member', 'user_id', 'group_id')
+            ->withPivot('status');
+    }
+
+    public function followsTags(): BelongsToMany
+    {
+        return $this->belongsToMany(Tag::class, 'user_tag', 'user_id', 'tag_id');
+    }
+
+    public function following(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'user_follows_user', 'follower_id', 'followed_id');
+    }
+
+    public function followers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'user_follows_user', 'followed_id', 'follower_id');
     }
 }

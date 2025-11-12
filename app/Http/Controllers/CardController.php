@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
 use App\Models\Card;
+use App\Models\User;
 
 class CardController extends Controller
 {
@@ -18,7 +19,7 @@ class CardController extends Controller
     public function show(Card $card): View
     {
         // Ensure the current user is authorized to view this card.
-        Gate::authorize('view', $card);  
+        Gate::authorize('view', $card);
 
         // Preload the card's items, ordered by id.
         $card->load('items');

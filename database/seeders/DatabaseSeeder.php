@@ -8,16 +8,16 @@ use Illuminate\Support\Facades\DB;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Runs database/thingy-seed.sql as-is.
-     * The SQL reads current_setting('app.schema', true) and defaults to 'thingy'.
+     * Runs database/create.sql as-is.
+     * The SQL reads current_setting('app.schema', true) and defaults to 'NewSync Database'.
      */
     public function run(): void
     {
         // Get schema name from environment (e.g., .env or .env.testing)
         $schema = env('DB_SCHEMA');
 
-        // Load the raw SQL file
-        $path = base_path('database/thingy-seed.sql');
+        // Load the raw SQL file of NewSync
+        $path = base_path('database/NewSync-seed.sql');
         $sql = file_get_contents($path);
 
         // If DB_SCHEMA is set, expose it to the SQL script
@@ -30,6 +30,6 @@ class DatabaseSeeder extends Seeder
         DB::unprepared($sql);
 
         // Show a message in the Artisan console
-        $this->command?->info('Database seeded using schema: ' . ($schema ?? 'thingy (default)'));
+        $this->command?->info('Database seeded using schema: ' . ($schema ?? 'NewSync (default)'));
     }
 }
