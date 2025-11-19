@@ -1,4 +1,4 @@
-DROP SCHEMA lbaw2584 CASCADE;
+DROP SCHEMA IF EXISTS lbaw2584 CASCADE;
 CREATE SCHEMA lbaw2584;
 SET search_path TO lbaw2584;
 
@@ -148,7 +148,7 @@ CLUSTER post USING idx_post_datetime;
 CREATE INDEX idx_notification_user_notRead ON notification USING btree (user_id, notificationRead);
 
 CREATE INDEX post_search_idx ON post USING GIN(search_vector);
-UPDATE post SET search_vector = search_vector WHERE search_vector IS NULL; 
+UPDATE post SET search_vector = search_vector WHERE search_vector IS NULL;
 
 
 -- Function to update the tsvector for full-text search on 'post'
