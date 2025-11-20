@@ -1,34 +1,31 @@
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="csrf-token" content="{{ csrf_token() }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel Reddit Clone</title>
 
-        <title>@yield('title', config('app.name', 'Laravel'))</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
-        <!-- Styles -->
-        <link rel="stylesheet" href="{{ asset('css/milligram.css') }}">
-        <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-        @stack('styles')
+    <style>
+        body { background-color: #dae0e6; /* Cor de fundo tipo Reddit */ }
+        .main-container { max-width: 960px; margin-top: 20px; }
+    </style>
+</head>
+<body>
 
-        <!-- Scripts -->
-        <script src="{{ asset('js/app.js') }}" defer></script>
-        @stack('scripts')
-    </head>
-    <body>
-        <main>
-            <header>
-                <h1><a href="{{ route('cards.index') }}">NewSync</a></h1>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ route('home') }}">RedditClone</a>
+            </div>
+    </nav>
 
-                @auth
-                    <a class="button" href="{{ url('/logout') }}"> Logout </a> <span>{{ Auth::user()->name }}</span>
-                @endauth
-            </header>
+    <main class="container main-container">
+        @yield('content')
+    </main>
 
-            <section id="content">
-                @yield('content')
-            </section>
-        </main>
-    </body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
 </html>
