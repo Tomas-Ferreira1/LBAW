@@ -19,7 +19,7 @@ CREATE TABLE users (
     name VARCHAR(255) NOT NULL UNIQUE,
     email VARCHAR(255) UNIQUE,
     password VARCHAR(255),
-    -- profilePicture REMOVIDO DAQUI
+    profilePicture TEXT,
     reputation INTEGER NOT NULL,
     isAdmin BOOLEAN NOT NULL,
     isBlocked BOOLEAN NOT NULL
