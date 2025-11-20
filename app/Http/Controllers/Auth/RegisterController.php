@@ -3,61 +3,75 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
-
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-
-use Illuminate\View\View;
-
-use App\Models\User;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Auth\Events\Registered;
 
 class RegisterController extends Controller
 {
+    // Define para onde o utilizador vai depois de se registar
+    protected $redirectTo = '/profile';
+
     /**
-     * Show the user registration form.
+     * Mostra o formulário de registo.
      */
-    public function showRegistrationForm(): View
+    public function showRegistrationForm()
     {
-        // Render the registration view.
         return view('auth.register');
     }
 
     /**
-     * Handle a new user registration request.
-     *
-     * This method:
-     * - Validates the registration input data.
-     * - Creates a new user with a hashed password.
-     * - Logs the user in automatically after registration.
-     * - Regenerates the session to prevent fixation attacks.
-     * - Redirects the user to the cards page with a success message.
+     * Processa o registo do utilizador.
      */
     public function register(Request $request)
     {
-        // Validate registration input.
-        $request->validate([
-            'name' => 'required|string|max:250',
-            'email' => 'required|email|max:250|unique:users',
-            'password' => 'required|min:8|confirmed'
+        // 1. Validar os dados
+        $this->validator($request->all())->validate();
+
+        // 2. Criar o utilizador na base de dados
+        $user = $this->create($request->all());
+
+        // 3. Disparar evento de registo (opcional)
+        event(new Registered($user));
+
+        // 4. Fazer Login automático
+        Auth::login($user);
+
+        // 5. Redirecionar para o perfil
+        return redirect($this->redirectTo);
+    }
+
+    /**
+     * Define as regras de validação.
+     */
+    protected function validator(array $data)
+    {
+        return Validator::make($data, [
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
+    }
 
-        // Create the new user.
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password)
+    /**
+     * Cria a nova instância de User.
+     * NOTA: Usamos chaves em minúsculas para bater certo com o PostgreSQL.
+     */
+    protected function create(array $data)
+    {
+        return User::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'password' => Hash::make($data['password']),
+            
+            // Valores obrigatórios (em minúsculas):
+            'reputation' => 0,
+            'isadmin' => false,
+            'isblocked' => false,
+            'profilepicture' => null,
         ]);
-
-        // Attempt login for the newly registered user.
-        $credentials = $request->only('email', 'password');
-        Auth::attempt($credentials);
-
-        // Regenerate session for security (protection against session fixation).
-        $request->session()->regenerate();
-
-        // Redirect to cards page with a success message.
-        return redirect()->route('cards.index')
-            ->withSuccess('You have successfully registered & logged in!');
     }
 }

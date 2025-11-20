@@ -2,37 +2,41 @@
 
 namespace App\Models;
 
-use App\Models\Comment;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Post extends Model
 {
+    // CORREÇÃO DO ERRO: Definir explicitamente o nome da tabela (singular)
+    protected $table = 'post';
+
+    // Desativar timestamps automáticos (porque o SQL usa 'dateTime' manual)
     public $timestamps = false;
 
+    protected $fillable = [
+        'title',
+        'text',
+        'coverPhoto',
+        'dateTime',
+        'author_id',
+        'group_id',
+        'isActive',
+    ];
+
+    /**
+     * Relação: Post pertence a um User (Autor)
+     */
     public function author(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'author_id');
     }
 
-    public function groupPost(): BelongsTo
-    {
-        return $this->belongsTo(Group::class);
-    }
-
+    /**
+     * Relação: Post tem muitos Comentários
+     */
     public function comments(): HasMany
     {
-        return $this->hasMany(Comment::class);
-    }
-
-    public function reports(): HasMany
-    {
-        return $this->hasMany(Report::class, 'post_reported_id');
-    }
-
-    public function notifications(): HasMany
-    {
-        return $this->hasMany(Notification::class, 'post_notify_id');
+        return $this->hasMany(Comment::class, 'post_id');
     }
 }
