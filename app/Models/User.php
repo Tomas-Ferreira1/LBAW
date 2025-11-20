@@ -12,21 +12,16 @@ class User extends Authenticatable
 {
     use HasFactory, Notifiable;
 
-    // O teu SQL não usa timestamps automáticos
     public $timestamps = false;
 
-    /**
-     * Atributos que podem ser preenchidos em massa.
-     * IMPORTANTE: Tudo em minúsculas para funcionar com o PostgreSQL
-     */
     protected $fillable = [
         'name',
         'email',
         'password',
-        'profilepicture', // minúsculas
+        // 'profilepicture' -> REMOVIDO
         'reputation',
-        'isadmin',        // minúsculas
-        'isblocked',      // minúsculas
+        'isadmin',
+        'isblocked',
     ];
 
     protected $hidden = [
@@ -35,12 +30,12 @@ class User extends Authenticatable
     ];
 
     protected $casts = [
-        'isadmin'    => 'boolean', // minúsculas
-        'isblocked'  => 'boolean', // minúsculas
+        'isadmin'    => 'boolean',
+        'isblocked'  => 'boolean',
         'password'   => 'hashed',
     ];
 
-    // --- Relações ---
+    // --- Relações (Mantêm-se iguais) ---
 
     public function posts(): HasMany
     {
