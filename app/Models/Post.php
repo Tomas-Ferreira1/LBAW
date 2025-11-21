@@ -2,37 +2,54 @@
 
 namespace App\Models;
 
-use App\Models\Comment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Post extends Model
 {
+    protected $table = 'post';
     public $timestamps = false;
 
+    protected $fillable = [
+        'title',
+        'text',
+        'coverPhoto',
+        'datetime',
+        'author_id',
+        'group_id',
+        'isactive',
+    ];
+
+    protected $casts = [
+        'isactive' => 'boolean',
+    ];
+
+    /**
+     * Relação: Post pertence a um User (Autor)
+     */
     public function author(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'author_id');
     }
 
-    public function groupPost(): BelongsTo
+    public function group(): BelongsTo
     {
         return $this->belongsTo(Group::class);
     }
 
+    /**
+     * Relação: Post tem muitos Comentários
+     */
     public function comments(): HasMany
     {
-        return $this->hasMany(Comment::class);
+        return $this->hasMany(Comment::class, 'post_id');
     }
 
-    public function reports(): HasMany
+    //Many to Many relation with tags
+    public function tags(): BelongsToMany
     {
-        return $this->hasMany(Report::class, 'post_reported_id');
-    }
-
-    public function notifications(): HasMany
-    {
-        return $this->hasMany(Notification::class, 'post_notify_id');
+        return $this->belongsToMany(Tag::class);
     }
 }

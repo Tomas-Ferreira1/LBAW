@@ -10,6 +10,9 @@ class Comment extends Model
 {
     public $timestamps = false;
 
+    protected $table = 'comment';
+
+
     public function userComment(): BelongsTo
     {
         return $this->belongsTo(User::class);

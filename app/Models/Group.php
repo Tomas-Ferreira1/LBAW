@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Group extends Model
 {
     public $timestamps = false;
+    protected $table = 'groups';
 
     public function creator(): BelongsTo
     {

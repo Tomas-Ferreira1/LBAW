@@ -1,48 +1,53 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
-use App\Http\Controllers\CardController;
-use App\Http\Controllers\ItemController;
-
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\LoginController;
-use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\Auth\RegisterController;
 
-// Home
-Route::redirect('/', '/login');
+// Rota Principal (Main Page)
 
-// Cards (authentication required)
-Route::middleware('auth')->controller(CardController::class)->group(function () {
-    Route::get('/cards', 'index')->name('cards.index');
-    Route::get('/cards/{card}', 'show')->name('cards.show');
+
+// Profile Routes only for Authenticated Users
+Route::middleware('auth')->group(function () {
+
+    Route::get('/', [HomeController::class, 'index'])->name('home');
+
+    // Controlador de Perfil
+    Route::controller(ProfileController::class)->group(function () {
+        Route::get('/profile', 'show')->name('profile.show');
+        Route::get('/profile/edit', 'edit')->name('profile.edit');
+        Route::put('/profile', 'update')->name('profile.update');
+    });
+
+    // Controlador de Logout (Só quem está logado pode fazer logout)
+    Route::controller(LogoutController::class)->group(function () {
+        Route::get('/logout', 'logout')->name('logout');
+    });
+
+    // Exemplo: Rota para ver um post individual (para o link funcionar no card)
+    Route::get('/posts/{id}', function ($id) {
+        return "Detalhe do post " . $id;
+    })->name('posts.show');
 });
 
+// ---------------------------------------------------------
+// ROTAS DE VISITANTES (Login e Registo)
+// O middleware 'guest' impede utilizadores logados de entrarem aqui
+// ---------------------------------------------------------
+Route::middleware('guest')->group(function () {
 
-// API (authentication required)
-Route::middleware('auth')->controller(CardController::class)->group(function () {
-    Route::post('/api/cards', 'store');              // create card
-    Route::delete('/api/cards/{card}', 'destroy');   // delete card
-});
+    // Login
+    Route::controller(LoginController::class)->group(function () {
+        Route::get('/login', 'showLoginForm')->name('login');
+        Route::post('/login', 'authenticate');
+    });
 
-Route::middleware('auth')->controller(ItemController::class)->group(function () {
-    Route::post('/api/cards/{card}/items', 'store'); // add item to card
-    Route::patch('/api/items/{item}', 'update');     // update item
-    Route::delete('/api/items/{item}', 'destroy');   // delete item
-});
-
-
-// Authentication
-Route::controller(LoginController::class)->group(function () {
-    Route::get('/login', 'showLoginForm')->name('login');
-    Route::post('/login', 'authenticate');
-});
-
-Route::controller(LogoutController::class)->group(function () {
-    Route::get('/logout', 'logout')->name('logout');
-});
-
-Route::controller(RegisterController::class)->group(function () {
-    Route::get('/register', 'showRegistrationForm')->name('register');
-    Route::post('/register', 'register');
+    // Registo
+    Route::controller(RegisterController::class)->group(function () {
+        Route::get('/register', 'showRegistrationForm')->name('register');
+        Route::post('/register', 'register');
+    });
 });
