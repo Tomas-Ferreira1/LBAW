@@ -28,10 +28,9 @@ class LoginController extends Controller
             'password' => ['required'],
         ]);
 
-        if (Auth::attempt($credentials, $request->filled('remember'))) {
+        if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            // CORRIGIDO AQUI: Redireciona para o Perfil em vez de 'cards.index'
             return redirect()->intended(route('profile.show'));
         }
 

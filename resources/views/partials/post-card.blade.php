@@ -8,9 +8,6 @@
         <div class="col-11">
             <div class="card-body pb-1">
                 <div class="d-flex align-items-center mb-2 small text-muted">
-                    @if($post->group)
-                        <a href="#" class="fw-bold text-decoration-none text-dark me-2">r/{{ $post->group->name }}</a>
-                    @endif
                     <span class="me-2">•</span>
                     <span class="me-2">Posted by u/{{ $post->author->name }}</span>
                     <span>{{ \Carbon\Carbon::parse($post->dateTime)->diffForHumans() }}</span>

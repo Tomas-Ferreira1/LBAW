@@ -18,7 +18,6 @@ class HomeController extends Controller
 
         $query->with([
             'author',
-            'group',
             'tags'
         ]);
 
