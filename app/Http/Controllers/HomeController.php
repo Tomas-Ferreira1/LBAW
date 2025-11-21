@@ -11,10 +11,8 @@ class HomeController extends Controller
     {
         $sort = $request->query('sort', 'date');
 
-        $query = Post::query();
-
-        $query->where('isactive', 'true');
-
+        $query = Post::query()
+            ->where('isactive', 'true');
 
         $query->with([
             'author',
