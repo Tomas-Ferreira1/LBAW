@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class User extends Authenticatable
 {
+    protected $table = 'users';
     use HasFactory, Notifiable;
 
     public $timestamps = false;
@@ -18,7 +19,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        // 'profilepicture' -> REMOVIDO
+        'profilepicture',
         'reputation',
         'isadmin',
         'isblocked',
@@ -35,8 +36,6 @@ class User extends Authenticatable
         'password'   => 'hashed',
     ];
 
-    // --- Relações (Mantêm-se iguais) ---
-
     public function posts(): HasMany
     {
         return $this->hasMany(Post::class, 'author_id');
@@ -46,7 +45,7 @@ class User extends Authenticatable
     {
         return $this->hasMany(Comment::class, 'author_id');
     }
-    
+
     public function createdGroups(): HasMany
     {
         return $this->hasMany(Group::class, 'creator_id');

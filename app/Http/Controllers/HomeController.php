@@ -13,7 +13,7 @@ class HomeController extends Controller
 
         $query = Post::query();
 
-        $query->where('isActive', true);
+        $query->where('isactive', 'true');
 
 
         $query->with([
@@ -27,7 +27,7 @@ class HomeController extends Controller
         if ($sort === 'popular') {
             $query->orderBy('rating', 'desc');
         } else {
-            $query->orderBy('dateTime', 'desc');
+            $query->orderBy('datetime', 'desc');
         }
 
         $posts = $query->paginate(10)->withQueryString();

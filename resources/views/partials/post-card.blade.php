@@ -40,9 +40,6 @@
                     <i class="bi bi-chat-left me-1"></i> 
                     {{ $post->comments_count }} Comments
                 </a>
-                <button class="btn btn-sm btn-light text-secondary ms-2">
-                    <i class="bi bi-share me-1"></i> Share
-                </button>
             </div>
         </div>
     </div>

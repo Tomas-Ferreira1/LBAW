@@ -3,25 +3,27 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Post extends Model
 {
-    // CORREÇÃO DO ERRO: Definir explicitamente o nome da tabela (singular)
     protected $table = 'post';
-
-    // Desativar timestamps automáticos (porque o SQL usa 'dateTime' manual)
     public $timestamps = false;
 
     protected $fillable = [
         'title',
         'text',
         'coverPhoto',
-        'dateTime',
+        'datetime',
         'author_id',
         'group_id',
-        'isActive',
+        'isactive',
+    ];
+
+    protected $casts = [
+        'isactive' => 'boolean',
     ];
 
     /**
@@ -32,11 +34,22 @@ class Post extends Model
         return $this->belongsTo(User::class, 'author_id');
     }
 
+    public function group(): BelongsTo
+    {
+        return $this->belongsTo(Group::class);
+    }
+
     /**
      * Relação: Post tem muitos Comentários
      */
     public function comments(): HasMany
     {
         return $this->hasMany(Comment::class, 'post_id');
+    }
+
+    //Many to Many relation with tags
+    public function tags(): BelongsToMany
+    {
+        return $this->belongsToMany(Tag::class);
     }
 }

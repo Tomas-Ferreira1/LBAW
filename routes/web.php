@@ -8,18 +8,12 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 
 // Rota Principal (Main Page)
-Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Exemplo: Rota para ver um post individual (para o link funcionar no card)
-Route::get('/posts/{id}', function ($id) {
-    return "Detalhe do post " . $id;
-})->name('posts.show');
-
-// Home: Redireciona para login
-Route::redirect('/', '/login');
 
 // Profile Routes only for Authenticated Users
 Route::middleware('auth')->group(function () {
+
+    Route::get('/', [HomeController::class, 'index'])->name('home');
 
     // Controlador de Perfil
     Route::controller(ProfileController::class)->group(function () {
@@ -33,8 +27,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/logout', 'logout')->name('logout');
     });
 
-    // Redirecionar /home para /profile
-    Route::redirect('/home', '/profile');
+    // Exemplo: Rota para ver um post individual (para o link funcionar no card)
+    Route::get('/posts/{id}', function ($id) {
+        return "Detalhe do post " . $id;
+    })->name('posts.show');
 });
 
 // ---------------------------------------------------------
