@@ -20,7 +20,7 @@ CREATE TABLE users (
     email VARCHAR(255) UNIQUE,
     password VARCHAR(255),
     profilePicture TEXT,
-    reputation INTEGER NOT NULL,
+    reputation INTEGER NOT NULL DEFAULT 0,
     isAdmin BOOLEAN NOT NULL,
     isBlocked BOOLEAN NOT NULL
 );

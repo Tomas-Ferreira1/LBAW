@@ -16,47 +16,6 @@
         <script src="{{ asset('js/app.js') }}" defer></script>
         @stack('scripts')
         
-        <style>
-            /* Remove as margens brancas padrão do navegador */
-            body {
-                margin: 0 !important;
-                padding: 0 !important;
-                width: 100vw;
-            }
-
-            /* Configuração do Header para ir de ponta a ponta */
-            header {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                width: 100%;
-                padding: 20px 30px;
-                margin: 0;
-                background-color: #d4bce9; /* Roxo claro */
-                border-bottom: 1px solid #cbbfe0;
-            }
-
-            header h1 { margin: 0; }
-            
-            /* Estilo do Título do Site */
-            header h1 a {
-                color: #8e44ad; /* Roxo escuro */
-                text-decoration: none;
-                font-size: 3.0rem;
-            }
-
-            .header-actions {
-                display: flex;
-                align-items: center;
-                gap: 15px;
-            }
-
-            /* O Main fica com o conteúdo, mantendo o espaçamento lateral */
-            main {
-                padding: 40px 30px;
-                max-width: 100%;
-            }
-        </style>
     </head>
     <body>
         
