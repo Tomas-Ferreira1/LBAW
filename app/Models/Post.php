@@ -18,12 +18,19 @@ class Post extends Model
         'coverPhoto',
         'datetime',
         'author_id',
+        'rating',
         'group_id',
         'isactive',
     ];
 
     protected $casts = [
         'isactive' => 'boolean',
+    ];
+
+    protected $attributes = [
+        'rating' => 0,
+        'isactive' => true,
+        'group_id' => null,
     ];
 
     /**

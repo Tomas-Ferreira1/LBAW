@@ -17,22 +17,28 @@
     </head>
     <body>
         
-
-        <header>
-            <h1><a href="{{ url('/') }}">{{ config('app.name', 'NewSync') }}</a></h1>
+        {{-- HEADER (Fora do main para ocupar a largura toda) --}}
+        <header class="d-flex justify-content-between align-items-center p-3">
+            <h1 class="m-0">
+                <a href="{{ url('/') }}" class="text-decoration-none text-dark">{{ config('app.name', 'NewSync') }}</a>
+            </h1>
 
             <div class="header-actions">
                 @auth
-                    
-                    <a href="{{ route('profile.show') }}" style="font-weight: bold; text-decoration: none; color: #8e44ad;">
+                    <a href="{{ route('profile.show') }}" class="fw-bold text-purple text-decoration-none me-2">
                         {{ Auth::user()->name }}
                     </a>
-
-                    {{-- Botão Logout --}}
-                    <a class="button button-outline" href="{{ route('logout') }}" style="margin: 0; border-color: #8e44ad; color: #8e44ad;">Logout</a> 
+                    <a class="btn btn-outline-purple" href="{{ route('logout') }}">Logout</a>
                 @endauth
+
+                @guest
+                    <a href="{{ route('login') }}" class="btn btn-primary me-2">Login</a>
+                    <a href="{{ route('register') }}" class="btn btn-outline-primary">Register</a>
+                @endguest
             </div>
         </header>
+
+
 
         <main>
             <section id="content">
