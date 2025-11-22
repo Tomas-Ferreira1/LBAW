@@ -18,16 +18,16 @@ class Comment extends Model
         'post_id',
         'author_id',
         'rating',
-        'isActive'
+        'isactive'
     ];
 
     protected $casts = [
-        'isActive' => 'boolean',
+        'isactive' => 'boolean',
     ];
 
     protected $attributes = [
         'rating' => 0,
-        'isActive' => true,
+        'isactive' => true,
     ];
 
 

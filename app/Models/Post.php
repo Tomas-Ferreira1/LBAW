@@ -20,7 +20,7 @@ class Post extends Model
         'author_id',
         'rating',
         'group_id',
-        'isActive',
+        'isactive',
     ];
 
     protected $casts = [
@@ -29,7 +29,7 @@ class Post extends Model
 
     protected $attributes = [
         'rating' => 0,
-        'isActive' => true,
+        'isactive' => true,
         'group_id' => null,
     ];
 
