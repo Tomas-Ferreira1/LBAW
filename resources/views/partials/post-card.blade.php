@@ -14,7 +14,7 @@
                 </div>
 
                 <h5 class="card-title">
-                    <a href="{{ route('posts.show', $post->id) }}" class="text-decoration-none text-dark">
+                    <a href="{{route('pages.post', $post -> id)}}" class="text-decoration-none text-dark">
                         {{ $post->title }}
                     </a>
                 </h5>

@@ -6,14 +6,14 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\PostController;
 
 // Rota Principal (Main Page)
 
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Profile Routes only for Authenticated Users
 Route::middleware('auth')->group(function () {
-
-    Route::get('/', [HomeController::class, 'index'])->name('home');
 
     // Controlador de Perfil
     Route::controller(ProfileController::class)->group(function () {
@@ -50,4 +50,8 @@ Route::middleware('guest')->group(function () {
         Route::get('/register', 'showRegistrationForm')->name('register');
         Route::post('/register', 'register');
     });
+});
+
+Route::controller(PostController::class)->group(function () {
+    Route::get('/post/{id}', 'show')->name('pages.post');
 });
