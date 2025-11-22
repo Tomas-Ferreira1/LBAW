@@ -31,6 +31,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/posts/{id}', function ($id) {
         return "Detalhe do post " . $id;
     })->name('posts.show');
+
+    // Controlador de Post
+    Route::controller(PostController::class)->group(function () {
+        Route::get('/post/create', 'create')->name('post.create');
+        Route::post('/post/create', 'store')->name('post.store');
+        Route::get('/post/{id}', 'show')->name('pages.post');
+    });
 });
 
 // ---------------------------------------------------------
@@ -50,8 +57,4 @@ Route::middleware('guest')->group(function () {
         Route::get('/register', 'showRegistrationForm')->name('register');
         Route::post('/register', 'register');
     });
-});
-
-Route::controller(PostController::class)->group(function () {
-    Route::get('/post/{id}', 'show')->name('pages.post');
 });

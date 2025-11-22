@@ -20,7 +20,7 @@ class PostController extends Controller
      */
     public function create()
     {
-        //
+        return view('pages.create_post');
     }
 
     /**
@@ -28,7 +28,17 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:100'],
+            'description' => ['required', 'string'],
+        ]);
+        
+        Post::create([
+            'title' => $validated['title'],
+            'text' => $validated['description'],
+        ]);
+        
+        return redirect('/');
     }
 
     /**
