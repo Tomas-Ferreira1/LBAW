@@ -7,8 +7,9 @@
 
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
         <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-        <link rel="stylesheet" href="{{ asset('css/tamanho.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/size.css') }}">
         @stack('styles')
 
         <script src="{{ asset('js/app.js') }}" defer></script>
@@ -42,7 +43,6 @@
 
         <main>
             <section id="content">
-                {{-- Mensagens de Sucesso --}}
                 @if (session('status'))
                     <div style="background: #e6fffa; color: #2c7a7b; padding: 10px; margin-bottom: 20px; border: 1px solid #b2f5ea; border-radius: 4px;">
                         {{ session('status') }}
