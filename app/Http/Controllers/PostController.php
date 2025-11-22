@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Post;
+use Illuminate\Support\Facades\Auth;
 
 class PostController extends Controller
 {
@@ -30,14 +31,11 @@ class PostController extends Controller
     {
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:100'],
-            'description' => ['required', 'string'],
+            'text' => ['required', 'string'],
         ]);
         
-        Post::create([
-            'title' => $validated['title'],
-            'text' => $validated['description'],
-        ]);
-        
+        Auth::getUser()->posts()->create($validated);
+
         return redirect('/');
     }
 

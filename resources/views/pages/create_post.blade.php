@@ -12,11 +12,11 @@
   @csrf
   <div class="form-group">
     <label for="title">Title</label>
-    <input type="text" class="form-control" id="title" placeholder="Title">
+    <input type="text" class="form-control" id="title" name="title" placeholder="Title">
   </div>
   <div class="form-group">
-    <label for="description">Description</label>
-    <textarea rows=10 class="form-control" id="description" placeholder="Post description"></textarea>
+    <label for="text">Description</label>
+    <textarea rows=10 class="form-control" id="text" name="text" placeholder="Post description"></textarea>
   </div>
   <div class="form-group">
     <label for="image">Image</label>
