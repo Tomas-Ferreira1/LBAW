@@ -18,13 +18,20 @@
     <body>
         
         {{-- HEADER (Fora do main para ocupar a largura toda) --}}
-        <header class="d-flex justify-content-between align-items-center p-3">
+        <header class="d-flex justify-content-between align-items-center p-3 border-bottom mb-4">
             <h1 class="m-0">
                 <a href="{{ url('/') }}" class="text-decoration-none text-dark">{{ config('app.name', 'NewSync') }}</a>
             </h1>
 
             <div class="header-actions">
                 @auth
+                    @if(auth()->user()->isadmin)
+                        <a href="{{ route('pages.admin') }}" class="btn btn-outline-warning me-2">
+                            Admin Dashboard
+                        </a>
+                    @endif
+
+
                     <a href="{{ route('profile.show') }}" class="fw-bold text-purple text-decoration-none me-2">
                         {{ Auth::user()->name }}
                     </a>
