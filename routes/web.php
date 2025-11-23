@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\AdminController;
 
 // Rota Principal (Main Page)
 
@@ -15,14 +16,12 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 // Profile Routes only for Authenticated Users
 Route::middleware('auth')->group(function () {
 
-    // Controlador de Perfil
     Route::controller(ProfileController::class)->group(function () {
         Route::get('/profile', 'show')->name('profile.show');
         Route::get('/profile/edit', 'edit')->name('profile.edit');
         Route::put('/profile', 'update')->name('profile.update');
     });
 
-    // Controlador de Logout (Só quem está logado pode fazer logout)
     Route::controller(LogoutController::class)->group(function () {
         Route::get('/logout', 'logout')->name('logout');
     });
@@ -31,6 +30,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/posts/{id}', function ($id) {
         return "Detalhe do post " . $id;
     })->name('posts.show');
+
+     Route::controller(AdminController::class)->group(function () {
+        Route::get('/admin', 'show')->name('pages.admin');
+    });
 });
 
 // ---------------------------------------------------------
@@ -55,3 +58,4 @@ Route::middleware('guest')->group(function () {
 Route::controller(PostController::class)->group(function () {
     Route::get('/post/{id}', 'show')->name('pages.post');
 });
+
