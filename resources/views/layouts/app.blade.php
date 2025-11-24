@@ -9,6 +9,7 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
         <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/size.css') }}">
         @stack('styles')
 
         <script src="{{ asset('js/app.js') }}" defer></script>
@@ -18,13 +19,20 @@
     <body>
         
         {{-- HEADER (Fora do main para ocupar a largura toda) --}}
-        <header class="d-flex justify-content-between align-items-center p-3">
+        <header class="d-flex justify-content-between align-items-center p-3 border-bottom mb-4">
             <h1 class="m-0">
                 <a href="{{ url('/') }}" class="text-decoration-none text-dark">{{ config('app.name', 'NewSync') }}</a>
             </h1>
 
             <div class="header-actions">
                 @auth
+                    @if(auth()->user()->isadmin)
+                        <a href="{{ route('pages.admin') }}" class="btn btn-outline-warning me-2">
+                            Admin Dashboard
+                        </a>
+                    @endif
+
+
                     <a href="{{ route('profile.show') }}" class="fw-bold text-purple text-decoration-none me-2">
                         {{ Auth::user()->name }}
                     </a>
@@ -42,7 +50,6 @@
 
         <main>
             <section id="content">
-                {{-- Mensagens de Sucesso --}}
                 @if (session('status'))
                     <div style="background: #e6fffa; color: #2c7a7b; padding: 10px; margin-bottom: 20px; border: 1px solid #b2f5ea; border-radius: 4px;">
                         {{ session('status') }}

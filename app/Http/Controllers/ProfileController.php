@@ -14,12 +14,14 @@ class ProfileController extends Controller
         /** @var \App\Models\User $user */
         $user = Auth::user();
         
+        $posts = $user->posts()->orderBy('datetime', 'desc')->get();
         $postsCount = $user->posts()->count();
         $followersCount = $user->followers()->count();
         $followingCount = $user->following()->count();
 
         return view('pages.profile', [
             'user' => $user,
+            'posts' => $posts,
             'postsCount' => $postsCount,
             'followersCount' => $followersCount,
             'followingCount' => $followingCount
@@ -57,6 +59,6 @@ class ProfileController extends Controller
 
         $user->save();
 
-        return redirect()->route('profile.show')->with('status', 'Perfil atualizado com sucesso!');
+        return redirect()->route('profile.show')->with('status', 'Profile updated successfully!');
     }
 }
