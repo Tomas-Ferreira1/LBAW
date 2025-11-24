@@ -1,50 +1,80 @@
 @extends('layouts.app')
 
 @section('content')
-<form method="POST" action="{{ route('login') }}">
-    @csrf
+<div class="container">
 
-    <label for="email">E-mail</label>
-    <input
-        id="email"
-        name="email"
-        type="email"
-        value="{{ old('email') }}"
-        required
-        autofocus
-        inputmode="email"
-        autocomplete="email"
-    >
-    @error('email')
-        <span id="email-error" class="error" role="alert">
-            {{ $message }}
-        </span>
-    @enderror
+    <div class="row justify-content-center align-items-center min-vh-75 py-5">
+        <div class="col-md-6 col-lg-4">
+            
+            
+            <div class="card shadow-lg border-0 rounded-3">
+                
+                <div class="card-header bg-primary text-white text-center py-4 rounded-top-3">
+                    <h3 class="fw-bold mb-0">Welcome Back!</h3>
+                    <small class="text-white-50">Please sign in to continue</small>
+                </div>
 
-    <label for="password" >Password</label>
-    <input
-        id="password"
-        name="password"
-        type="password"
-        required
-        autocomplete="current-password"
-    >
-    @error('password')
-        <span id="password-error" class="error" role="alert">
-            {{ $message }}
-        </span>
-    @enderror
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ route('login') }}">
+                        @csrf
 
-    <label>
-        <input type="checkbox" name="remember" value="1" @checked(old('remember'))>
-        Remember me
-    </label>
+                        {{-- Email --}}
+                        <div class="mb-3">
+                            <label for="email" class="form-label fw-bold text-muted small">E-Mail Address</label>
+                            <input id="email" type="email" 
+                                   class="form-control form-control-lg @error('email') is-invalid @enderror" 
+                                   name="email" value="{{ old('email') }}" 
+                                   required autocomplete="email" autofocus
+                                   placeholder="name@example.com">
 
-    <button type="submit">Login</button>
-    <a class="button button-outline" href="{{ route('register') }}">Register</a>
+                            @error('email')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
 
-    @if (session('status'))
-        <p class="success" role="status">{{ session('status') }}</p>
-    @endif
-</form>
+                        {{-- Password --}}
+                        <div class="mb-3">
+                            <label for="password" class="form-label fw-bold text-muted small">Password</label>
+                            <input id="password" type="password" 
+                                   class="form-control form-control-lg @error('password') is-invalid @enderror" 
+                                   name="password" required autocomplete="current-password"
+                                   placeholder="••••••••">
+
+                            @error('password')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                            @enderror
+                        </div>
+
+                        {{-- Checkbox --}}
+                        <div class="mb-4 form-check">
+                            <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
+                            <label class="form-check-label text-muted small" for="remember">
+                                Remember Me
+                            </label>
+                        </div>
+
+                        
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                Login
+                            </button>
+                        </div>
+
+                    
+                        <div class="text-center">
+                            <p class="small text-muted mb-0">Don't have an account? 
+                                <a class="text-decoration-none fw-bold" href="{{ route('register') }}">Register</a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
 @endsection
