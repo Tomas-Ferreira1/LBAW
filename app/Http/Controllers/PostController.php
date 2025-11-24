@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Post;
+use App\Models\Tag;
+use Illuminate\Support\Facades\Auth;
 
 class PostController extends Controller
 {
@@ -20,7 +22,8 @@ class PostController extends Controller
      */
     public function create()
     {
-        //
+        $tags = Tag::orderBy('name')->get();
+        return view('pages.create_post', compact('tags'));
     }
 
     /**
@@ -28,7 +31,23 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:100'],
+            'text' => ['required', 'string'],
+            'tags' => ['nullable', 'array'],
+            'tags.*' => ['integer', 'exists:tag,id'],
+        ]);
+
+        $post = Auth::user()->posts()->create([
+            'title' => $validated['title'],
+            'text' => $validated['text'],
+        ]);
+
+        if (! empty($validated['tags'])) {
+            $post->tags()->syncWithoutDetaching($validated['tags']);
+        }
+
+        return redirect('/');
     }
 
     /**

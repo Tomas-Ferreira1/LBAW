@@ -31,10 +31,17 @@ Route::middleware('auth')->group(function () {
         return "Detalhe do post " . $id;
     })->name('posts.show');
 
+
+    // Controlador de Post
+    Route::controller(PostController::class)->group(function () {
+        Route::get('/post/create', 'create')->name('post.create');
+        Route::post('/post/create', 'store')->name('post.store');
+        Route::get('/post/{id}', 'show')->name('pages.post');
+    });
+
      Route::controller(AdminController::class)->group(function () {
         Route::get('/admin', 'show')->name('pages.admin');
     });
-});
 
 // ---------------------------------------------------------
 // ROTAS DE VISITANTES (Login e Registo)
@@ -58,4 +65,3 @@ Route::middleware('guest')->group(function () {
 Route::controller(PostController::class)->group(function () {
     Route::get('/post/{id}', 'show')->name('pages.post');
 });
-

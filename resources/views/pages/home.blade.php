@@ -15,6 +15,10 @@
             </a>
         </div>
 
+        @auth    
+            <a class="button" href="{{ route('post.create') }}">Create Post</a>
+        @endauth
+
         @forelse($posts as $post)
             
             @include('partials.post-card', ['post' => $post])
