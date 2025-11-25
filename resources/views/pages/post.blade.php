@@ -49,6 +49,10 @@
         </div>
     </div>
 
+    <div>
+        <img src="{{ $post->getCoverPhoto() }}">
+    </div>
+
     {{-- POST TEXT --}}
     <div class="mb-4">
         <p class="fs-5">{!! nl2br(e($post->text)) !!}</p>

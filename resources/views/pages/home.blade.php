@@ -16,7 +16,7 @@
         </div>
 
         @auth    
-            <a class="button" href="{{ route('post.create') }}">Create Post</a>
+            <a class="btn btn-primary mb-3" href="{{ route('post.create') }}">Create Post</a>
         @endauth
 
         @forelse($posts as $post)

@@ -36,6 +36,7 @@ class PostController extends Controller
             'text' => ['required', 'string'],
             'tags' => ['nullable', 'array'],
             'tags.*' => ['integer', 'exists:tag,id'],
+            'image' => ['image','mimes:jpeg,png,jpg','max:2048']
         ]);
 
         $post = Auth::user()->posts()->create([
@@ -46,6 +47,21 @@ class PostController extends Controller
         if (! empty($validated['tags'])) {
             $post->tags()->syncWithoutDetaching($validated['tags']);
         }
+
+        // Image upload
+        $file = $request->file('image');
+        $fileName = $file->hashName();
+        $file->storeAs('images/post', $fileName, 'Images');
+
+        $post->coverphoto = $fileName;
+        $post->save();
+        // ============
+
+        // redirect()->route('upload')->with([
+        //     'file' => $request['image'],
+        //     'id' => $post->id,
+        //     'type' => 'profile',
+        // ]);
 
         return redirect('/');
     }
