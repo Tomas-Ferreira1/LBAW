@@ -42,7 +42,7 @@ Route::middleware('auth')->group(function () {
      Route::controller(AdminController::class)->group(function () {
         Route::get('/admin', 'show')->name('pages.admin');
     });
-
+});
 // ---------------------------------------------------------
 // ROTAS DE VISITANTES (Login e Registo)
 // O middleware 'guest' impede utilizadores logados de entrarem aqui
