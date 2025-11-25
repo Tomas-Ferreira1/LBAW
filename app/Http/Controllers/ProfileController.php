@@ -30,6 +30,8 @@ class ProfileController extends Controller
 
     public function edit(): View
     {
+        $user = Auth::user();
+
         $this->authorize('update', $user);
 
         return view('pages.edit_profile', ['user' => $user]);
@@ -37,6 +39,8 @@ class ProfileController extends Controller
 
     public function update(Request $request)
     {
+        $user = Auth::user();
+        
         $this->authorize('update', $user);
 
         // 1. Validação (Removemos a validação da imagem)

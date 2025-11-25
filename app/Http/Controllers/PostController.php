@@ -84,9 +84,10 @@ class PostController extends Controller
      */
     public function edit(string $id)
     {
-        $this->authorize('update', $post);
-
         $post = Post::with('tags')->findOrFail($id);
+
+        $this->authorize('update', $post);
+        
         $tags = Tag::orderBy('name')->get();   
         return view('pages.edit_post', compact('post', 'tags'));
     }
@@ -97,9 +98,9 @@ class PostController extends Controller
     public function update(Request $request, string $id)
     {
 
-        $this->authorize('update', $post);
-        
         $post = Post::findOrFail($id);
+
+        $this->authorize('update', $post);
 
         $validated = $request->validate([
         'title' => ['required', 'string', 'max:100'],
