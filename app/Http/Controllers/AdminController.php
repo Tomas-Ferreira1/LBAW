@@ -10,10 +10,9 @@ class AdminController extends Controller
 
     public function show()
     {
-        if (!auth()->check() || !auth()->user()->isadmin) {
-            abort(403, 'Access denied.');
-        }
 
+        Gate::authorize('access-admin');
+        
         $users = User::query()
             ->orderBy('name')
             ->paginate(10)

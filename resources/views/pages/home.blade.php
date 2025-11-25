@@ -15,7 +15,7 @@
             </a>
         </div>
 
-        @auth    
+        @auth   
             <a class="btn btn-primary mb-3" href="{{ route('post.create') }}">Create Post</a>
         @endauth
 

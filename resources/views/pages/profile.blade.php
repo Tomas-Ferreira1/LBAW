@@ -9,19 +9,19 @@
 <div class="profile-wrapper">
 
     <div class="profile-header-card">
-        
-        <div class="profile-actions">
-            {{-- Botão Editar --}}
-            <a href="{{ route('profile.edit') }}" class="btn btn-outline-primary profile-action-btn">
-                <i class="bi bi-pencil-square"></i> Edit Profile
-            </a>
-
+        @can('update', $user)
+            <div class="profile-actions">
+                <a href="{{ route('profile.edit') }}" class="btn btn-outline-primary profile-action-btn">
+                    <i class="bi bi-pencil-square"></i> Edit Profile
+                </a>
+        @endcan
+        @can('delete', $user)
             <button type="button" class="btn btn-outline-danger profile-action-btn">
                 <i class="bi bi-trash"></i> Delete
             </button>
         </div>
+        @endcan
 
-        {{-- User Informations --}}
         <img src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&background=random&size=150" 
              alt="{{ $user->name }}" 
              class="profile-avatar">
@@ -32,7 +32,6 @@
             Reputation: {{ $user->reputation ?? 0 }}
         </div>
 
-        {{-- status --}}
         <div class="profile-stats-grid">
             <div class="stat-box">
                 <span class="stat-number">{{ $postsCount ?? 0 }}</span>
@@ -51,7 +50,6 @@
 
     <hr class="profile-separator">
 
-    {{-- MY POSTS --}}
     <div class="posts-section">
         <div class="posts-header">
             <h3>My Posts</h3>
@@ -72,7 +70,7 @@
                     </p>
                     
                     <div class="text-end mt-3">
-                        <a href="{{ route('pages.post', $post->id) }}" class="btn btn-sm btn-outline-secondary">Read More</a>
+                        <a href="{{ route('post.show', $post->id) }}" class="btn btn-sm btn-outline-secondary">Read More</a>
                     </div>
                 </div>
             @empty

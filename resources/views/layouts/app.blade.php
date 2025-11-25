@@ -25,14 +25,12 @@
             </h1>
 
             <div class="header-actions">
+                @can('access-admin')
+                    <a href="{{ route('admin.show') }}" class="btn btn-outline-warning me-2">
+                        Admin Dashboard
+                    </a>
+                @endcan
                 @auth
-                    @if(auth()->user()->isadmin)
-                        <a href="{{ route('pages.admin') }}" class="btn btn-outline-warning me-2">
-                            Admin Dashboard
-                        </a>
-                    @endif
-
-
                     <a href="{{ route('profile.show') }}" class="fw-bold text-purple text-decoration-none me-2">
                         {{ Auth::user()->name }}
                     </a>
