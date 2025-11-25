@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Post;
 use App\Models\Tag;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
@@ -83,7 +84,9 @@ class PostController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $post = Post::with('tags')->findOrFail($id);
+        $tags = Tag::orderBy('name')->get();   
+        return view('pages.edit_post', compact('post', 'tags'));
     }
 
     /**
@@ -91,7 +94,43 @@ class PostController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+
+        $post = Post::findOrFail($id);
+
+        $validated = $request->validate([
+        'title' => ['required', 'string', 'max:100'],
+        'text' => ['required', 'string'],
+        'tags' => ['nullable', 'array'],
+        'tags.*' => ['integer', 'exists:tag,id'],
+        'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
+        ]);
+
+        $post->update([
+        'title' => $validated['title'],
+        'text'  => $validated['text'],
+        ]);
+
+        if ($request->has('tags')) {
+            $post->tags()->sync($validated['tags']);
+        } else {
+            $post->tags()->sync([]);
+        }
+
+        if ($request->hasFile('image')) {
+
+            if ($post->coverphoto && Storage::disk('Images')->exists('images/post/' . $post->coverphoto)) {
+                Storage::disk('Images')->delete('images/post/' . $post->coverphoto);
+            }
+
+            $file = $request->file('image');
+            $fileName = $file->hashName();
+            $file->storeAs('images/post', $fileName, 'Images');
+
+            $post->coverphoto = $fileName;
+            $post->save();
+        }
+
+        return redirect() ->route('post.show', $post->id) ->with('success', 'Post updated successfully!');
     }
 
     /**

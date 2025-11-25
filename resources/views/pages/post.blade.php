@@ -5,7 +5,6 @@
 @section('content')
 <div class="container">
 
-    {{-- POST HEADER --}}
     <div class="d-flex justify-content-between align-items-start mb-4">
         <div>
             <h1 class="fw-bold">{{ $post->title }}</h1>
@@ -22,15 +21,13 @@
 
         <div class="d-flex gap-2">
             
-            {{-- REPORT BUTTON --}}
             <button class="btn btn-outline-danger" title="Report Post">
                 <i class="bi bi-flag-fill"></i>
             </button>
 
-            {{-- EDIT + DELETE (only author) --}}
             @auth
                 @if (auth()->id() === $post->author_id)
-                    <a href="#" 
+                    <a href="{{ route('post.edit', $post->id) }}" 
                        class="btn btn-outline-secondary">
                         <i class="bi bi-pencil-square"></i> Edit
                     </a>
@@ -53,12 +50,10 @@
         <img src="{{ $post->getCoverPhoto() }}">
     </div>
 
-    {{-- POST TEXT --}}
     <div class="mb-4">
         <p class="fs-5">{!! nl2br(e($post->text)) !!}</p>
     </div>
 
-    {{-- TAGS --}}
     @if ($post->tags->count())
         <div class="mb-4">
             <p class="fw-semibold mb-1">Tags:</p>
@@ -68,7 +63,6 @@
         </div>
     @endif
 
-    {{-- LIKE / DISLIKE BUTTONS --}}
     @auth 
         @if (auth()->id() !== $post->author_id)
             <div class="d-flex gap-2 mb-4">
@@ -86,7 +80,6 @@
 
     <hr>
 
-    {{-- COMMENTS --}}
     <h3 class="mt-4">Comments ({{ $post->comments->count() }})</h3>
 
     @forelse ($post->comments as $comment)

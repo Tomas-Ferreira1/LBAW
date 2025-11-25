@@ -6,12 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
+use App\Models\User;
 
 class ProfileController extends Controller
 {
     public function show(): View
     {
-        /** @var \App\Models\User $user */
         $user = Auth::user();
         
         $posts = $user->posts()->orderBy('datetime', 'desc')->get();
@@ -36,7 +36,6 @@ class ProfileController extends Controller
 
     public function update(Request $request)
     {
-        /** @var \App\Models\User $user */
         $user = Auth::user();
 
         // 1. Validação (Removemos a validação da imagem)
