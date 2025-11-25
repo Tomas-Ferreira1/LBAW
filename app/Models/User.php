@@ -7,6 +7,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use App\Http\Controllers\FileController;
 
 class User extends Authenticatable
 {
@@ -79,5 +80,9 @@ class User extends Authenticatable
     public function followers(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'user_follows_user', 'followed_id', 'follower_id');
+    }
+
+    public function getProfilePicture() {
+        return FileController::get('profile', $this->id);
     }
 }

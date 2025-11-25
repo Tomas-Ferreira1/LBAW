@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\FileController;
 
 // Rota Principal (Main Page)
 
@@ -65,3 +66,5 @@ Route::middleware('guest')->group(function () {
 Route::controller(PostController::class)->group(function () {
     Route::get('/post/{id}', 'show')->name('pages.post');
 });
+
+Route::post('/file/upload', [FileController::class, 'upload'])->name('upload');
