@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use App\Http\Controllers\FileController;
 
 class Post extends Model
 {
@@ -15,15 +16,22 @@ class Post extends Model
     protected $fillable = [
         'title',
         'text',
-        'coverPhoto',
+        'coverphoto',
         'datetime',
         'author_id',
+        'rating',
         'group_id',
         'isactive',
     ];
 
     protected $casts = [
         'isactive' => 'boolean',
+    ];
+
+    protected $attributes = [
+        'rating' => 0,
+        'isactive' => true,
+        'group_id' => null,
     ];
 
     /**
@@ -51,6 +59,11 @@ class Post extends Model
     public function tags(): BelongsToMany
     {
         return $this->belongsToMany(Tag::class);
+    }
+
+    public function getCoverPhoto()
+    {
+        return FileController::get('post', $this->id);
     }
 
     public function scopeFullTextSearch($query, $input)

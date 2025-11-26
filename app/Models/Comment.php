@@ -9,13 +9,31 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Comment extends Model
 {
     public $timestamps = false;
-
     protected $table = 'comment';
 
+    protected $fillable = [
+        'text',
+        'datetime',
+        'author_id',
+        'post_id',
+        'author_id',
+        'rating',
+        'isactive'
+    ];
 
-    public function userComment(): BelongsTo
+    protected $casts = [
+        'isactive' => 'boolean',
+    ];
+
+    protected $attributes = [
+        'rating' => 0,
+        'isactive' => true,
+    ];
+
+
+    public function author(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'author_id');
     }
 
     public function notifications(): HasMany

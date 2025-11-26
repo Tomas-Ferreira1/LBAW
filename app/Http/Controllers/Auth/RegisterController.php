@@ -66,8 +66,6 @@ class RegisterController extends Controller
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
-            
-            // Valores obrigatórios (em minúsculas):
             'reputation' => 0,
             'isadmin' => false,
             'isblocked' => false,

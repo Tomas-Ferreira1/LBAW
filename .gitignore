@@ -24,3 +24,8 @@ Homestead.yaml
 Thumbs.db
 composer.*
 /storage/debugbar
+
+
+
+
+public/images/

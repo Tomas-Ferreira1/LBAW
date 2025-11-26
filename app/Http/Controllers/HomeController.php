@@ -12,12 +12,12 @@ class HomeController extends Controller
         $search = $request->query('search');
         $sort = $request->query('sort', 'date');
 
-        $query = Post::query();
-
-        $query->where('isactive', 'true');
+        $query = Post::query()
+            ->where('isactive', 'true');
 
         $query->with(['author', 'tags'])
             ->withCount('comments');
+
 
         if ($search) {
             $query->fullTextSearch($search);

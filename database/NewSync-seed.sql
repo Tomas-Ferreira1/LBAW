@@ -130,10 +130,10 @@ CREATE TABLE notification (
     notificationRead BOOLEAN NOT NULL DEFAULT FALSE,
     notificationType notificationType NOT NULL,
     user_id           INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE ON UPDATE CASCADE,
-    post_notify_id    INTEGER REFERENCES post (id) ON DELETE SET NULL ON UPDATE CASCADE,
-    comment_notify_id INTEGER REFERENCES comment (id) ON DELETE SET NULL ON UPDATE CASCADE,
-    report_notify_id  INTEGER REFERENCES report (id) ON DELETE SET NULL ON UPDATE CASCADE,
-    group_notify_id   INTEGER REFERENCES groups (id) ON DELETE SET NULL ON UPDATE CASCADE,
+    post_notify_id    INTEGER REFERENCES post (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    comment_notify_id INTEGER REFERENCES comment (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    report_notify_id  INTEGER REFERENCES report (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    group_notify_id   INTEGER REFERENCES groups (id) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT ck_one_notified_entity CHECK (
         (post_notify_id IS NOT NULL) OR
         (comment_notify_id IS NOT NULL) OR
@@ -657,37 +657,38 @@ EXECUTE FUNCTION notify_group_invite();
 
 
 
-INSERT INTO users (id, name, email, password, profilePicture, reputation, isAdmin, isBlocked) VALUES
-(1, 'AdminUser', 'admin@example.com', 'hashed_password_admin', 'https://example.com/pic1.jpg', 0, TRUE, FALSE),
-(2, 'Alice95', 'alice@example.com', 'hashed_password_alice', 'https://example.com/pic2.jpg', 0, FALSE, FALSE),
-(3, 'BobTheBuilder', 'bob@example.com', 'hashed_password_bob', 'https://example.com/pic3.jpg', 0, FALSE, FALSE),
-(4, 'Charlie_Dev', 'charlie@example.com', 'hashed_password_charlie', NULL, 0, FALSE, FALSE),
-(5, 'DianaPrince', 'diana@example.com', 'hashed_password_diana', 'https://example.com/pic4.jpg', 0, FALSE, FALSE),
-(6, 'EveOnline', 'eve@example.com', 'hashed_pw_eve', NULL, 0, FALSE, FALSE),
-(7, 'FrankCoder', 'frank@example.com', 'hashed_pw_frank', 'https://example.com/pic6.jpg', 0, FALSE, FALSE),
-(8, 'GraceHopperFan', 'grace@example.com', 'hashed_pw_grace', NULL, 0, FALSE, FALSE),
-(9, 'HenryTheTraveler', 'henry@example.com', 'hashed_pw_henry', NULL, 0, FALSE, FALSE),
-(10, 'IvyPlays', 'ivy@example.com', 'hashed_pw_ivy', 'https://example.com/pic7.jpg', 0, FALSE, FALSE);
+-- Users (IDs will auto-generate)
+INSERT INTO users (name, email, password, profilePicture, reputation, isAdmin, isBlocked) VALUES
+('AdminUser', 'admin@example.com', '$2y$12$RWMQdy4PwuIdbW9c72ZLBuZbP3xNxcIcKuyr/9lAplalKbPN/waa2', 'https://example.com/pic1.jpg', 0, TRUE, FALSE),
+('Alice95', 'alice@example.com', '$2y$12$RWMQdy4PwuIdbW9c72ZLBuZbP3xNxcIcKuyr/9lAplalKbPN/waa2', 'https://example.com/pic2.jpg', 0, FALSE, FALSE),
+('BobTheBuilder', 'bob@example.com', '$2y$12$RWMQdy4PwuIdbW9c72ZLBuZbP3xNxcIcKuyr/9lAplalKbPN/waa2', 'https://example.com/pic3.jpg', 0, FALSE, FALSE),
+('Charlie_Dev', 'charlie@example.com', '$2y$12$RWMQdy4PwuIdbW9c72ZLBuZbP3xNxcIcKuyr/9lAplalKbPN/waa2', NULL, 0, FALSE, FALSE),
+('DianaPrince', 'diana@example.com', '$2y$12$RWMQdy4PwuIdbW9c72ZLBuZbP3xNxcIcKuyr/9lAplalKbPN/waa2', 'https://example.com/pic4.jpg', 0, FALSE, FALSE),
+('EveOnline', 'eve@example.com', '$2y$12$RWMQdy4PwuIdbW9c72ZLBuZbP3xNxcIcKuyr/9lAplalKbPN/waa2', NULL, 0, FALSE, FALSE),
+('FrankCoder', 'frank@example.com', '$2y$12$RWMQdy4PwuIdbW9c72ZLBuZbP3xNxcIcKuyr/9lAplalKbPN/waa2', 'https://example.com/pic6.jpg', 0, FALSE, FALSE),
+('GraceHopperFan', 'grace@example.com', '$2y$12$RWMQdy4PwuIdbW9c72ZLBuZbP3xNxcIcKuyr/9lAplalKbPN/waa2', NULL, 0, FALSE, FALSE),
+('HenryTheTraveler', 'henry@example.com', '$2y$12$RWMQdy4PwuIdbW9c72ZLBuZbP3xNxcIcKuyr/9lAplalKbPN/waa2', NULL, 0, FALSE, FALSE),
+('IvyPlays', 'ivy@example.com', '$2y$12$RWMQdy4PwuIdbW9c72ZLBuZbP3xNxcIcKuyr/9lAplalKbPN/waa2', 'https://example.com/pic7.jpg', 0, FALSE, FALSE);
 
+-- Tags
+INSERT INTO tag (name) VALUES
+('Programming'),
+('LifeHacks'),
+('Travel'),
+('Cooking'),
+('Science'),
+('Sports');
 
-INSERT INTO tag (id, name) VALUES
-(1, 'Programming'),
-(2, 'LifeHacks'),
-(3, 'Travel'),
-(4, 'Cooking'),
-(5, 'Science'),
-(6, 'Sports');
+-- Groups (creator_id references users; assume auto-generated IDs start at 1 in same order)
+INSERT INTO groups (name, description, creator_id, isActive) VALUES
+('Web Development Enthusiasts', 'A group for discussing all things web development.', 1, TRUE),
+('Global Explorers', 'Share your travel stories and tips.', 2, TRUE),
+('Gourmet Recipes', 'For the love of good food and cooking.', 3, TRUE),
+('Science Talk', 'Discuss physics, biology, and everything scientific.', 5, TRUE),
+('Gamers United', 'Share gaming tips and achievements.', 10, TRUE),
+('Healthy Living', 'Nutrition, exercise, and wellbeing.', 8, TRUE);
 
-
-INSERT INTO groups (id, name, description, creator_id, isActive) VALUES
-(1, 'Web Development Enthusiasts', 'A group for discussing all things web development.', 1, TRUE),
-(2, 'Global Explorers', 'Share your travel stories and tips.', 2, TRUE),
-(3, 'Gourmet Recipes', 'For the love of good food and cooking.', 3, TRUE),
-(4, 'Science Talk', 'Discuss physics, biology, and everything scientific.', 5, TRUE),
-(5, 'Gamers United', 'Share gaming tips and achievements.', 10, TRUE),
-(6, 'Healthy Living', 'Nutrition, exercise, and wellbeing.', 8, TRUE);
-
-
+-- Group Members
 INSERT INTO group_member (group_id, user_id, status) VALUES
 (1, 1, 'member'),
 (1, 2, 'member'),
@@ -705,32 +706,33 @@ INSERT INTO group_member (group_id, user_id, status) VALUES
 (6, 9, 'member'),
 (6, 10, 'invited');
 
+-- Posts
+INSERT INTO post (title, text, coverPhoto, author_id, group_id, isActive, rating) VALUES
+('Introduction to React Hooks', 'React Hooks offer a powerful way to use state and other React features without writing a class.', NULL, 4, 1, TRUE, 0),
+('My Trip to Japan', 'Just got back from an amazing two weeks exploring Tokyo and Kyoto!', '[https://example.com/japan_cover.jpg](https://example.com/japan_cover.jpg)', 2, 2, TRUE, 0),
+('Best Banana Bread Recipe', 'Moist, delicious, and easy to make! You only need a few simple ingredients.', NULL, 3, 3, TRUE, 0),
+('Understanding Asynchronous JavaScript', 'A deep dive into Promises, async/await, and the event loop.', NULL, 1, 1, TRUE, 0),
+('The Science of Sleep', 'Why a good night''s sleep is crucial for cognitive function.', NULL, 5, NULL, TRUE, 0),
+('Quantum Mechanics Basics', 'A simple explanation of wave-particle duality.', NULL, 5, 4, TRUE, 0),
+('My Favorite Games of 2024', 'A collection of indie games worth playing.', NULL, 10, 5, TRUE, 0),
+('Healthy Morning Routines', 'Start your day right with these simple habits.', NULL, 8, 6, TRUE, 0),
+('CSS Grid vs Flexbox', 'When to use each layout system effectively.', NULL, 6, 1, TRUE, 0),
+('How to Improve Your Sleep Schedule', 'Practical tips backed by science.', NULL, 9, 6, TRUE, 0);
 
-INSERT INTO post (id, title, text, coverPhoto, author_id, group_id, isActive, rating) VALUES
-(1, 'Introduction to React Hooks', 'React Hooks offer a powerful way to use state and other React features without writing a class.', NULL, 4, 1, TRUE, 0),
-(2, 'My Trip to Japan', 'Just got back from an amazing two weeks exploring Tokyo and Kyoto!', 'https://example.com/japan_cover.jpg', 2, 2, TRUE, 0),
-(3, 'Best Banana Bread Recipe', 'Moist, delicious, and easy to make! You only need a few simple ingredients.', NULL, 3, 3, TRUE, 0),
-(4, 'Understanding Asynchronous JavaScript', 'A deep dive into Promises, async/await, and the event loop.', NULL, 1, 1, TRUE, 0),
-(5, 'The Science of Sleep', 'Why a good night''s sleep is crucial for cognitive function.', NULL, 5, NULL, TRUE, 0),
-(6, 'Quantum Mechanics Basics', 'A simple explanation of wave-particle duality.', NULL, 5, 4, TRUE, 0),
-(7, 'My Favorite Games of 2024', 'A collection of indie games worth playing.', NULL, 10, 5, TRUE, 0),
-(8, 'Healthy Morning Routines', 'Start your day right with these simple habits.', NULL, 8, 6, TRUE, 0),
-(9, 'CSS Grid vs Flexbox', 'When to use each layout system effectively.', NULL, 6, 1, TRUE, 0),
-(10, 'How to Improve Your Sleep Schedule', 'Practical tips backed by science.', NULL, 9, 6, TRUE, 0);
+-- Comments
+INSERT INTO comment (text, post_id, author_id, isActive, rating) VALUES
+('Great explanation, very clear!', 1, 2, TRUE, 0),
+('Have you tried useEffect for data fetching?', 1, 1, TRUE, 0),
+('Tokyo is incredible! Did you visit the robot restaurant?', 2, 5, TRUE, 0),
+('Adding cinnamon is a game changer for this recipe.', 3, 4, TRUE, 0),
+('I agree, sleep is often overlooked.', 5, 3, TRUE, 0),
+('Love this explanation!', 6, 3, TRUE, 0),
+('Totally agree, 2024 had amazing games.', 7, 4, TRUE, 0),
+('I needed this today, thank you!', 8, 2, TRUE, 0),
+('Grid is perfect for 2D layouts.', 9, 1, TRUE, 0),
+('I struggle with sleep, will try this.', 10, 5, TRUE, 0);
 
-
-INSERT INTO comment (id, text, post_id, author_id, isActive, rating) VALUES
-(1, 'Great explanation, very clear!', 1, 2, TRUE, 0),
-(2, 'Have you tried useEffect for data fetching?', 1, 1, TRUE, 0),
-(3, 'Tokyo is incredible! Did you visit the robot restaurant?', 2, 5, TRUE, 0),
-(4, 'Adding cinnamon is a game changer for this recipe.', 3, 4, TRUE, 0),
-(5, 'I agree, sleep is often overlooked.', 5, 3, TRUE, 0),
-(6, 'Love this explanation!', 6, 3, TRUE, 0),
-(7, 'Totally agree, 2024 had amazing games.', 7, 4, TRUE, 0),
-(8, 'I needed this today, thank you!', 8, 2, TRUE, 0),
-(9, 'Grid is perfect for 2D layouts.', 9, 1, TRUE, 0),
-(10, 'I struggle with sleep, will try this.', 10, 5, TRUE, 0);
-
+-- Post Tags
 INSERT INTO post_tag (post_id, tag_id) VALUES
 (1, 1),
 (1, 2),
@@ -745,7 +747,7 @@ INSERT INTO post_tag (post_id, tag_id) VALUES
 (10, 5),
 (10, 2);
 
-
+-- User follows user
 INSERT INTO user_follows_user (follower_id, followed_id) VALUES
 (2, 1),
 (3, 2),
@@ -766,7 +768,7 @@ INSERT INTO user_follows_user (follower_id, followed_id) VALUES
 (8, 9),
 (9, 10);
 
-
+-- User votes post
 INSERT INTO user_votes_post (user_id, post_id, rating) VALUES
 (2, 1, 1),
 (3, 1, 1),
@@ -784,7 +786,7 @@ INSERT INTO user_votes_post (user_id, post_id, rating) VALUES
 (8, 9, 1),
 (8, 10, 1);
 
-
+-- User votes comment
 INSERT INTO user_votes_comment (user_id, comment_id, rating) VALUES
 (1, 1, -1),
 (3, 1, 1),
@@ -798,25 +800,25 @@ INSERT INTO user_votes_comment (user_id, comment_id, rating) VALUES
 (9, 9, 1),
 (10, 10, 1);
 
-
+-- User follows tag
 INSERT INTO user_follows_tag (user_id, tag_id) VALUES
 (1, 1),
 (2, 3),
 (4, 1),
 (5, 5);
 
+-- Reports
+INSERT INTO report (description, reportStatus, type, user_id, post_reported_id) VALUES
+('This post contains inappropriate language.', 'pending', 'post', 2, 5);
 
-INSERT INTO report (id, description, reportStatus, type, user_id, post_reported_id) VALUES
-(1, 'This post contains inappropriate language.', 'pending', 'post', 2, 5);
+INSERT INTO report (description, reportStatus, type, user_id, user_reported_id) VALUES
+('User BobTheBuilder is spamming other users.', 'resolved', 'user', 1, 3);
 
-INSERT INTO report (id, description, reportStatus, type, user_id, user_reported_id) VALUES
-(2, 'User BobTheBuilder is spamming other users.', 'resolved', 'user', 1, 3);
+INSERT INTO report (description, reportStatus, type, user_id, post_reported_id) VALUES
+('Misleading scientific claims.', 'pending', 'post', 3, 6);
 
-INSERT INTO report (id, description, reportStatus, type, user_id, post_reported_id) VALUES
-(3, 'Misleading scientific claims.', 'pending', 'post', 3, 6);
+INSERT INTO report (description, reportStatus, type, user_id, comment_reported_id) VALUES
+('Inappropriate comment tone.', 'pending', 'comment', 4, 7);
 
-INSERT INTO report (id, description, reportStatus, type, user_id, comment_reported_id) VALUES
-(4, 'Inappropriate comment tone.', 'pending', 'comment', 4, 7);
-
-INSERT INTO report (id, description, reportStatus, type, user_id, group_reported_id) VALUES
-(5, 'Group contains spam links.', 'pending', 'group', 6, 5);
+INSERT INTO report (description, reportStatus, type, user_id, group_reported_id) VALUES
+('Group contains spam links.', 'pending', 'group', 6, 5);
