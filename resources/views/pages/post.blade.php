@@ -3,6 +3,23 @@
 @section('title', $post->title)
 
 @section('content')
+
+@if (session('error'))
+    <div class="alert alert-danger">
+        {{ session('error') }}
+    </div>
+@endif
+
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <div class="container">
 
     <div class="d-flex justify-content-between align-items-start mb-4">
@@ -33,7 +50,7 @@
             @endcan
 
             @can('delete', $post)
-                <form action="#" 
+                <form action="{{ route('post.delete', $post->id) }}" 
                     method="POST" 
                     onsubmit="return confirm('Are you sure you want to delete this post?');">
                     @csrf
