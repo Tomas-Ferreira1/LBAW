@@ -2,28 +2,34 @@
 
 @section('content')
 <div class="row">
-    <div class="col-md-8">
-        
-        <div class="mb-3 d-flex gap-2">
-            <a href="{{ route('home', ['sort' => 'popular']) }}" 
-               class="btn btn-sm {{ $sort == 'popular' ? 'btn-primary' : 'btn-outline-primary' }} rounded-pill">
-               <i class="bi bi-fire"></i> Popular
-            </a>
-            <a href="{{ route('home', ['sort' => 'date']) }}" 
-               class="btn btn-sm {{ $sort == 'date' ? 'btn-primary' : 'btn-outline-primary' }} rounded-pill">
-               <i class="bi bi-clock"></i> New
+    <div class="col-md-8">     
+    @if($search)
+        <div class="alert alert-light border d-flex justify-content-between align-items-center mb-3">
+            <span>
+                Resultados para: <strong>"{{ $search }}"</strong>
+            </span>
+            <a href="{{ route('home') }}" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-x-circle"></i> Clean Search
             </a>
         </div>
+    @else
+        <div class="mb-3 d-flex gap-2">
+            <a href="{{ route('home', ['sort' => 'popular']) }}" class="btn btn-sm...">Popular</a>
+            <a href="{{ route('home', ['sort' => 'date']) }}" class="btn btn-sm...">New</a>
+        </div>
+    @endif
 
-        @forelse($posts as $post)
-            
-            @include('partials.post-card', ['post' => $post])
-
-        @empty
-            <div class="alert alert-info">
-                Não existem posts para apresentar neste momento.
-            </div>
-        @endforelse
+    @forelse($posts as $post)
+        @include('partials.post-card', ['post' => $post])
+    @empty
+        <div class="alert alert-warning text-center">
+            @if($search)
+                Couldn't find results for "<strong>{{ $search }}</strong>".
+            @else
+                No Posts.
+            @endif
+        </div>
+    @endforelse
     </div>
 </div>
 @endsection

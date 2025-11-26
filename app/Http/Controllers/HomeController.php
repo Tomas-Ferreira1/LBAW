@@ -9,28 +9,28 @@ class HomeController extends Controller
 {
     public function index(Request $request)
     {
+        $search = $request->query('search');
         $sort = $request->query('sort', 'date');
 
         $query = Post::query();
 
         $query->where('isactive', 'true');
 
+        $query->with(['author', 'tags'])
+            ->withCount('comments');
 
-        $query->with([
-            'author',
-            'tags'
-        ]);
-
-        $query->withCount('comments');
-
-        if ($sort === 'popular') {
-            $query->orderBy('rating', 'desc');
+        if ($search) {
+            $query->fullTextSearch($search);
         } else {
-            $query->orderBy('datetime', 'desc');
+            if ($sort === 'popular') {
+                $query->orderBy('rating', 'desc');
+            } else {
+                $query->orderBy('datetime', 'desc');
+            }
         }
 
-        $posts = $query->paginate(10)->withQueryString();
+        $posts = $query->paginate(12)->withQueryString();
 
-        return view('pages.home', compact('posts', 'sort'));
+        return view('pages.home', compact('posts', 'sort', 'search'));
     }
 }
