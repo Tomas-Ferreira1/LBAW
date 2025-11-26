@@ -130,10 +130,10 @@ CREATE TABLE notification (
     notificationRead BOOLEAN NOT NULL DEFAULT FALSE,
     notificationType notificationType NOT NULL,
     user_id           INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE ON UPDATE CASCADE,
-    post_notify_id    INTEGER REFERENCES post (id) ON DELETE SET NULL ON UPDATE CASCADE,
-    comment_notify_id INTEGER REFERENCES comment (id) ON DELETE SET NULL ON UPDATE CASCADE,
-    report_notify_id  INTEGER REFERENCES report (id) ON DELETE SET NULL ON UPDATE CASCADE,
-    group_notify_id   INTEGER REFERENCES groups (id) ON DELETE SET NULL ON UPDATE CASCADE,
+    post_notify_id    INTEGER REFERENCES post (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    comment_notify_id INTEGER REFERENCES comment (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    report_notify_id  INTEGER REFERENCES report (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    group_notify_id   INTEGER REFERENCES groups (id) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT ck_one_notified_entity CHECK (
         (post_notify_id IS NOT NULL) OR
         (comment_notify_id IS NOT NULL) OR
