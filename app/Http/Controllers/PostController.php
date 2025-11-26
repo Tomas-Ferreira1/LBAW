@@ -49,13 +49,15 @@ class PostController extends Controller
             $post->tags()->syncWithoutDetaching($validated['tags']);
         }
 
-        // Image upload
-        $file = $request->file('image');
-        $fileName = $file->hashName();
-        $file->storeAs('images/post', $fileName, 'Images');
+        if (isset($request['image'])) {
+            // Image upload
+            $file = $request->file('image');
+            $fileName = $file->hashName();
+            $file->storeAs('images/post', $fileName, 'Images');
 
-        $post->coverphoto = $fileName;
-        $post->save();
+            $post->coverphoto = $fileName;
+            $post->save();
+        }
         // ============
 
         // redirect()->route('upload')->with([
