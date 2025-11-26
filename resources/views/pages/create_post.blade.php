@@ -29,7 +29,7 @@
     <div class="mb-3">
       <label for="image" class="form-label">Image</label>
       <input class="form-control" type="file" id="image" name="image">
-      <small class="form-text">Example block-level help text here.</small>
+      <small class="form-text">Upload .jpg .jpeg or .png files up to 2MB.</small>
     </div>
     
     <div class="mb-3">
@@ -50,6 +50,7 @@
       <small class="form-text">Select multiple checkboxes and submit the form.</small>
     </div>
     <button type="submit" class="btn btn-primary">Submit</button>
+    <a class="btn btn-outline-secondary" href="{{ url()->previous() }}">Cancel</a>
   </form>
 </div>
 
