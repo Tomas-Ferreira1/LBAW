@@ -154,8 +154,15 @@ class PostController extends Controller
         }
 
         $post->tags()->detach();
-        $post->delete();
-        
+        try {
+            $post->delete();
+        } catch (\Illuminate\Database\QueryException $e) {
+            $msg = $e->getMessage();
+            if (stripos($msg, 'prevent_post_deletion_with_interactions') !== false) {
+                return redirect()->back()->with('error', 'Cannot delete post: it has comments or votes.');
+            }
+            throw $e;
+        }        
         return redirect('/')->with('success', 'Post deleted successfully!');
     }
 }
