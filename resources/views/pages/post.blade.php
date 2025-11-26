@@ -47,7 +47,7 @@
     </div>
 
     <div>
-        <img src="{{ $post->getCoverPhoto() }}">
+        <img src="{{ $post->getCoverPhoto() }}" class="img-fluid">
     </div>
 
     <div class="mb-4">

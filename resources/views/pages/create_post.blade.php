@@ -20,16 +20,16 @@
     @csrf
     <div class="mb-3">
       <label for="title" class="form-label">Title</label>
-      <input type="text" class="form-control" id="title" name="title" placeholder="Title">
+      <input type="text" class="form-control" id="title" name="title" placeholder="Title" required max="100">
     </div>
     <div class="mb-3">
       <label for="text" class="form-label">Description</label>
-      <textarea rows=10 class="form-control" id="text" name="text" placeholder="Post description"></textarea>
+      <textarea rows=10 class="form-control" id="text" name="text" placeholder="Post description" required></textarea>
     </div>
     <div class="mb-3">
       <label for="image" class="form-label">Image</label>
-      <input class="form-control" type="file" id="image" name="image">
-      <small class="form-text">Upload .jpg .jpeg or .png files up to 2MB.</small>
+      <input class="form-control" type="file" id="image" name="image" accept=".jpg, .jpeg, .png">
+      <small class="form-text">Upload .jpg .jpeg or .png files up to 4MB.</small>
     </div>
     
     <div class="mb-3">

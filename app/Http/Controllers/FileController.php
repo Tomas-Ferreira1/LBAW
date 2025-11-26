@@ -133,7 +133,8 @@ class FileController extends Controller
 
         // Validation: upload type
         if (!self::isValidType($type)) {
-            return self::defaultAsset($type);
+            //return self::defaultAsset($type);
+            return;
         }
 
         // Validation: file exists
@@ -143,6 +144,7 @@ class FileController extends Controller
         }
 
         // Not found: returns default asset
-        return self::defaultAsset($type);
+        //return self::defaultAsset($type);
+        return;
     }
 }
