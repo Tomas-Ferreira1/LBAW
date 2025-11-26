@@ -143,6 +143,17 @@ class PostController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $post = Post::findOrFail($id);
+
+        $this->authorize('delete', arguments: $post);
+
+        if ($post->coverphoto && Storage::disk('Images')->exists('images/post/' . $post->coverphoto)) {
+            Storage::disk('Images')->delete('images/post/' . $post->coverphoto);
+        }
+
+        $post->tags()->detach();
+        $post->delete();
+        
+        return redirect('/')->with('success', 'Post deleted successfully!');
     }
 }

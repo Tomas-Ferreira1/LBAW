@@ -33,7 +33,7 @@
             @endcan
 
             @can('delete', $post)
-                <form action="#" 
+                <form action="{{ route('post.delete', $post->id) }}" 
                     method="POST" 
                     onsubmit="return confirm('Are you sure you want to delete this post?');">
                     @csrf

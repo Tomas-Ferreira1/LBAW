@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/post/create', 'create')->name('post.create');
         Route::post('/post/create', 'store')->name('post.store');
         Route::get('/post/{id}/edit', 'edit')->name('post.edit');
+        Route::delete('/post/{id}', 'destroy')->name('post.delete');
         Route::put('/post/{id}', 'update')->name('post.update');
         Route::get('/post/{id}', 'show')->name('post.show');
     });
