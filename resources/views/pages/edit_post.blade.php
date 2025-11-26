@@ -46,7 +46,7 @@
     <div class="mb-3">
       <label for="image" class="form-label">Image</label>
       <input class="form-control" type="file" id="image" name="image">
-      <small class="form-text">Upload a new image if you want to replace the current one.</small>
+      <small class="form-text">Upload a new image if you want to replace the current one. Use .jpg .jpeg or .png files up to 2MB.</small>
     </div>
 
     <div class="mb-3">
@@ -75,6 +75,7 @@
     </div>
 
     <button type="submit" class="btn btn-primary">Update</button>
+    <a class="btn btn-outline-secondary" href="{{ url()->previous() }}">Cancel</a>
   </form>
 </div>
 
