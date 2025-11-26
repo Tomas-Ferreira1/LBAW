@@ -11,7 +11,7 @@
     <div class="profile-header-card">
         @can('update', $user)
             <div class="profile-actions">
-                <a href="{{ route('profile.edit') }}" class="btn btn-outline-primary profile-action-btn">
+                <a href="{{ route('profile.edit', $user -> id)}}" class="btn btn-outline-primary profile-action-btn">
                     <i class="bi bi-pencil-square"></i> Edit Profile
                 </a>
         @endcan
