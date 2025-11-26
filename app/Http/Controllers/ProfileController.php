@@ -10,9 +10,9 @@ use App\Models\User;
 
 class ProfileController extends Controller
 {
-    public function show(): View
+    public function show($id): View
     {
-        $user = Auth::user();
+        $user = User::findOrFail($id);
         
         $posts = $user->posts()->orderBy('datetime', 'desc')->get();
         $postsCount = $user->posts()->count();
@@ -28,18 +28,18 @@ class ProfileController extends Controller
         ]);
     }
 
-    public function edit(): View
+    public function edit($id): View
     {
-        $user = Auth::user();
+        $user = User::findOrFail($id);
 
         $this->authorize('update', $user);
 
         return view('pages.edit_profile', ['user' => $user]);
     }
 
-    public function update(Request $request)
+    public function update($id, Request $request)
     {
-        $user = Auth::user();
+        $user = User::findOrFail($id);
         
         $this->authorize('update', $user);
 
