@@ -57,18 +57,19 @@
                         <i class="bi bi-chat-left-text me-1"></i> 
                         {{ $post->comments_count }}
                     </a>
-                    
-                    <div class="d-flex align-items-center">
-                        <button class="btn btn-link text-secondary p-0 text-decoration-none me-1" title="Upvote">
-                            <i class="bi bi-caret-up-fill fs-4"></i>
-                        </button>
+                    @auth
+                        <div class="d-flex align-items-center">
+                            <button class="btn btn-link text-secondary p-0 text-decoration-none me-1" title="Upvote">
+                                <i class="bi bi-caret-up-fill fs-4"></i>
+                            </button>
                         
-                        <span class="fw-bold mx-2 text-dark">{{ $post->rating }}</span>
+                            <span class="fw-bold mx-2 text-dark">{{ $post->rating }}</span>
                         
-                        <button class="btn btn-link text-secondary p-0 text-decoration-none ms-1" title="Downvote">
-                            <i class="bi bi-caret-down-fill fs-4"></i>
-                        </button>
-                    </div>
+                            <button class="btn btn-link text-secondary p-0 text-decoration-none ms-1" title="Downvote">
+                                <i class="bi bi-caret-down-fill fs-4"></i>
+                            </button>
+                        </div>
+                    @endauth
                 </div>
             </div>
         </div>

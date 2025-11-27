@@ -166,19 +166,12 @@ CREATE FUNCTION post_search_vector_update()
 RETURNS TRIGGER AS $$
 DECLARE
     author_name TEXT;
-    tag_names TEXT;
     comment_texts TEXT;
 BEGIN
     -- Get author name
     SELECT name INTO author_name
     FROM users
     WHERE id = NEW.author_id;
-
-    -- Get all tags for this post
-    SELECT STRING_AGG(t.name, ' ') INTO tag_names
-    FROM tag t
-    INNER JOIN post_tag pt ON pt.tag_id = t.id
-    WHERE pt.post_id = NEW.id;
 
     -- Get all comments for this post
     SELECT STRING_AGG(c.text, ' ') INTO comment_texts
@@ -201,15 +194,19 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- Function to force post search vector update when a comment is inserted/updated/deleted
-CREATE FUNCTION comment_search_update()
+CREATE OR REPLACE FUNCTION comment_search_update()
 RETURNS TRIGGER AS $$
 BEGIN
-
     UPDATE post
     SET search_vector = search_vector -- Force recalculation of tsvector by triggering post_search_vector_trigger
     WHERE id = COALESCE(NEW.post_id, OLD.post_id);
 
-    RETURN NEW;
+    -- Return appropriate value based on operation
+    IF (TG_OP = 'DELETE') THEN
+        RETURN OLD;
+    ELSE
+        RETURN NEW;
+    END IF;
 END;
 $$ LANGUAGE plpgsql;
 
@@ -540,7 +537,7 @@ LANGUAGE plpgsql;
 -----------------------------------------
 
 CREATE TRIGGER post_search_vector_trigger
-    BEFORE INSERT OR UPDATE OF title, text, author_id
+    BEFORE INSERT OR UPDATE OF title, text, search_vector
     ON post
     FOR EACH ROW
     EXECUTE FUNCTION post_search_vector_update();
