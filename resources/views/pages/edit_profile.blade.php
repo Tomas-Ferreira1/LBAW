@@ -3,6 +3,17 @@
 @section('title', 'Editar Perfil')
 
 @section('content')
+
+@if ($errors->any())
+  <div class="alert alert-danger">
+    <ul class="mb-0">
+      @foreach ($errors->all() as $error)
+        <li>{{ $error }}</li>
+      @endforeach
+    </ul>
+  </div>
+@endif
+
 <div class="container">
     <div class="row justify-content-center align-items-center min-vh-75 py-5">
         <div class="col-md-8 col-lg-6">
