@@ -1,20 +1,17 @@
 openapi: 3.1.0
+
 info:
   title: A7 - NewSync API
   description: |-
     This is the API specification for the NewSync LBAW project
-  termsOfService: https://swagger.io/terms/
-  contact:
-    email: apiteam@swagger.io
-  license:
-    name: Apache 2.0
-    url: https://www.apache.org/licenses/LICENSE-2.0.html
-  version: 1.0.12
-externalDocs:
-  description: Find out more about Swagger
-  url: https://swagger.io
+
 servers:
-  - url: http://127.0.0.1:8000/
+  - url: https://lbaw2584.lbaw.fe.up.pt
+    description: Production server
+externalDocs:
+  description: Find more info here.
+  url: https://gitlab.up.pt/lbaw/lbaw2526/lbaw2584/-/wikis/eap
+
 tags:
   - name: Authentication
     description: User authentication operations
@@ -420,7 +417,7 @@ components:
           type: integer
 
 paths:
-  /auth/register:
+  /register:
     post:
       tags:
         - Authentication
@@ -450,8 +447,18 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-
-  /auth/login:
+    get:
+      tags:
+        - Authentication
+      summary: Registration form
+      responses:
+        "200":
+          description: Registration form retrieved successfully
+          content:
+            text/html:
+              schema:
+                type: string
+  /login:
     post:
       tags:
         - Authentication
@@ -475,52 +482,20 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-  /auth/change-password:
-    post:
+  /logout:
+    get:
       tags:
         - Authentication
-      summary: Change user password
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required:
-                - currentPassword
-                - newPassword
-              properties:
-                currentPassword:
-                  type: string
-                  format: password
-                newPassword:
-                  type: string
-                  format: password
-                  minLength: 8
+      summary: Log the current user out (web)
       responses:
+        "302":
+          description: Redirect after logout (typically to login)
         "200":
-          description: Password changed successfully
+          description: Logout page returned
           content:
-            application/json:
+            text/html:
               schema:
-                type: object
-                properties:
-                  message:
-                    type: string
-                    example: Password updated successfully
-        "400":
-          description: Invalid input
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-        "401":
-          description: Current password is incorrect
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Error"
-
+                type: string
   /users:
     get:
       tags:
@@ -580,7 +555,6 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-
     put:
       tags:
         - Users
@@ -642,7 +616,30 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
-
+  /users/{id}/edit:
+    get:
+      tags:
+        - Users
+      summary: Edit user information
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User edit details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "404":
+          description: User not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"  
   /users/{id}/posts:
     get:
       tags:
@@ -678,6 +675,24 @@ paths:
                         type: array
                         items:
                           $ref: "#/components/schemas/Post"
+  /admin:
+    get:
+      tags:
+        - Users
+      summary: Admin dashboard (Admin only)
+      responses:
+        "200":
+          description: Admin page returned
+          content:
+            text/html:
+              schema:
+                type: string
+        "403":
+          description: Forbidden - Admin access required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
 
   /users/{id}/followers:
     get:
@@ -768,49 +783,18 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
-  /posts:
+  /post:
     get:
       tags:
         - Posts
-      summary: Get all posts
-      parameters:
-        - name: page
-          in: query
-          schema:
-            type: integer
-            default: 1
-        - name: pageSize
-          in: query
-          schema:
-            type: integer
-            default: 20
-        - name: search
-          in: query
-          schema:
-            type: string
-        - name: tag
-          in: query
-          schema:
-            type: string
-        - name: group_id
-          in: query
-          schema:
-            type: integer
+      summary: Get post form
       responses:
         "200":
-          description: List of posts
+          description: Post creation form retrieved successfully
           content:
-            application/json:
+            text/html:
               schema:
-                allOf:
-                  - $ref: "#/components/schemas/PaginatedResponse"
-                  - type: object
-                    properties:
-                      data:
-                        type: array
-                        items:
-                          $ref: "#/components/schemas/Post"
-
+                type: string
     post:
       tags:
         - Posts
@@ -835,7 +819,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
-  /posts/{id}:
+  /post/{id}:
     get:
       tags:
         - Posts
@@ -915,6 +899,30 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+        "404":
+          description: Post not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /post/{id}/edit:
+    get:
+      tags:
+        - Posts
+      summary: Edit post form
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Post edit details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Post"
         "404":
           description: Post not found
           content:
@@ -1907,39 +1915,46 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
 
-  /search:
-    get:
+  /file/upload:
+    post:
       tags:
-        - Posts
-      summary: Search posts using full-text search
-      parameters:
-        - name: q
-          in: query
-          required: true
-          schema:
-            type: string
-          description: Search query
-        - name: page
-          in: query
-          schema:
-            type: integer
-            default: 1
-        - name: pageSize
-          in: query
-          schema:
-            type: integer
-            default: 20
+        - Files
+      summary: Upload a file (used by forms)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                metadata:
+                  type: string
+              required:
+                - file
       responses:
-        "200":
-          description: Search results
+        "201":
+          description: File uploaded successfully
           content:
             application/json:
               schema:
-                allOf:
-                  - $ref: "#/components/schemas/PaginatedResponse"
-                  - type: object
-                    properties:
-                      data:
-                        type: array
-                        items:
-                          $ref: "#/components/schemas/Post"
+                type: object
+                properties:
+                  url:
+                    type: string
+                  filename:
+                    type: string
+        "400":
+          description: Invalid upload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "413":
+          description: Payload too large
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
