@@ -17,7 +17,7 @@
                 </div>
 
                 <div class="card-body p-4">
-                    <form method="POST" action="{{ route('profile.update') }}">
+                    <form method="POST" action="{{ route('profile.update', $user -> id) }}">
                         @csrf
                         @method('PUT')
 
@@ -58,7 +58,7 @@
                         </div>
 
                         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                            <a href="{{ route('profile.show') }}" class="btn btn-outline-secondary btn-lg px-4">
+                            <a href="{{ route('profile.show', $user -> id) }}" class="btn btn-outline-secondary btn-lg px-4">
                                 Cancel
                             </a>
                             <button type="submit" class="btn btn-primary btn-lg px-4 fw-bold">

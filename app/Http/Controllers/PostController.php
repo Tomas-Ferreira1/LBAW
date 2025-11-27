@@ -49,13 +49,15 @@ class PostController extends Controller
             $post->tags()->syncWithoutDetaching($validated['tags']);
         }
 
-        // Image upload
-        $file = $request->file('image');
-        $fileName = $file->hashName();
-        $file->storeAs('images/post', $fileName, 'Images');
+        if (isset($request['image'])) {
+            // Image upload
+            $file = $request->file('image');
+            $fileName = $file->hashName();
+            $file->storeAs('images/post', $fileName, 'Images');
 
-        $post->coverphoto = $fileName;
-        $post->save();
+            $post->coverphoto = $fileName;
+            $post->save();
+        }
         // ============
 
         // redirect()->route('upload')->with([
@@ -143,6 +145,24 @@ class PostController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $post = Post::findOrFail($id);
+
+        $this->authorize('delete', arguments: $post);
+
+        if ($post->coverphoto && Storage::disk('Images')->exists('images/post/' . $post->coverphoto)) {
+            Storage::disk('Images')->delete('images/post/' . $post->coverphoto);
+        }
+
+        $post->tags()->detach();
+        try {
+            $post->delete();
+        } catch (\Illuminate\Database\QueryException $e) {
+            $msg = $e->getMessage();
+            if (stripos($msg, 'prevent_post_deletion_with_interactions') !== false) {
+                return redirect()->back()->with('error', 'Cannot delete post: it has comments or votes.');
+            }
+            throw $e;
+        }        
+        return redirect('/')->with('success', 'Post deleted successfully!');
     }
 }

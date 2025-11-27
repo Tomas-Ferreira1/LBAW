@@ -12,8 +12,6 @@ use Illuminate\Auth\Events\Registered;
 
 class RegisterController extends Controller
 {
-    // Define para onde o utilizador vai depois de se registar
-    protected $redirectTo = '/profile';
 
     /**
      * Mostra o formulário de registo.
@@ -41,7 +39,7 @@ class RegisterController extends Controller
         Auth::login($user);
 
         // 5. Redirecionar para o perfil
-        return redirect($this->redirectTo);
+        return redirect()->route('profile.show', $user->id);
     }
 
     /**

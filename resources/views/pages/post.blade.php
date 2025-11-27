@@ -3,6 +3,23 @@
 @section('title', $post->title)
 
 @section('content')
+
+@if (session('error'))
+    <div class="alert alert-danger">
+        {{ session('error') }}
+    </div>
+@endif
+
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 <div class="container">
 
     <div class="d-flex justify-content-between align-items-start mb-4">
@@ -10,7 +27,11 @@
             <h1 class="fw-bold">{{ $post->title }}</h1>
 
             <div class="text-muted">
-                By <strong>{{ $post->author->name }}</strong>
+                By <strong>
+                        <a href="{{ route('profile.show', $post->author->id) }}" class="text-decoration-none text-dark">
+                            {{ $post->author->name }}
+                        </a>
+                    </strong>
                 <span>· {{ \Carbon\Carbon::parse($post->datetime)->format('d M Y, H:i') }}</span>
             </div>
 
@@ -33,7 +54,7 @@
             @endcan
 
             @can('delete', $post)
-                <form action="#" 
+                <form action="{{ route('post.delete', $post->id) }}" 
                     method="POST" 
                     onsubmit="return confirm('Are you sure you want to delete this post?');">
                     @csrf
@@ -113,7 +134,12 @@
         <div class="card mb-3">
             <div class="card-body">
 
-                <p class="mb-1 fw-semibold">{{ $comment->author->name }}</p>
+                <p class="mb-1 fw-semibold">
+                    <a href="{{ route('profile.show', $comment->author->id) }}" 
+                    class="text-decoration-none text-dark">
+                        {{ $comment->author->name }}
+                    </a>
+                </p>
                 <p class="text-muted small mb-2">
                     {{ \Carbon\Carbon::parse($comment->datetime)->diffForHumans() }}
                 </p>

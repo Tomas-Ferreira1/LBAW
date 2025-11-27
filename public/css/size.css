@@ -11,3 +11,14 @@ body {
 main {
     flex: 1; 
 }
+
+.fixed-aside {
+    width: 200px;
+    min-width: 200px;
+}
+
+.avatar-80 {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+}

@@ -13,12 +13,16 @@ use App\Http\Controllers\FileController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+Route::controller(PostController::class)->group(function () {
+        Route::get('/post/{id}', 'show')->name('post.show');
+    });
+
 Route::middleware('auth')->group(function () {
 
     Route::controller(ProfileController::class)->group(function () {
-        Route::get('/profile', 'show')->name('profile.show');
-        Route::get('/profile/edit', 'edit')->name('profile.edit');
-        Route::put('/profile', 'update')->name('profile.update');
+        Route::get('/profile/{id}', 'show')->name('profile.show');
+        Route::get('/profile/{id}/edit', 'edit')->name('profile.edit');
+        Route::put('/profile/{id}', 'update')->name('profile.update');
     });
 
     Route::controller(LogoutController::class)->group(function () {
@@ -34,8 +38,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/post/create', 'create')->name('post.create');
         Route::post('/post/create', 'store')->name('post.store');
         Route::get('/post/{id}/edit', 'edit')->name('post.edit');
+        Route::delete('/post/{id}', 'destroy')->name('post.delete');
         Route::put('/post/{id}', 'update')->name('post.update');
-        Route::get('/post/{id}', 'show')->name('post.show');
     });
 
      Route::controller(AdminController::class)->group(function () {
@@ -55,6 +59,5 @@ Route::middleware('guest')->group(function () {
         Route::post('/register', 'register');
     });
 });
-
 
 Route::post('/file/upload', [FileController::class, 'upload'])->name('upload');

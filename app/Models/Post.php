@@ -61,7 +61,18 @@ class Post extends Model
         return $this->belongsToMany(Tag::class);
     }
 
-    public function getCoverPhoto() {
+    public function getCoverPhoto()
+    {
         return FileController::get('post', $this->id);
+    }
+
+    public function scopeFullTextSearch($query, $input)
+    {
+        if (!$input) {
+            return $query;
+        }
+
+        return $query->whereRaw("search_vector @@ plainto_tsquery('english', ?)", [$input])
+            ->orderByRaw("ts_rank(search_vector, plainto_tsquery('english', ?)) DESC", [$input]);
     }
 }
