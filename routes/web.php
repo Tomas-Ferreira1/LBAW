@@ -13,10 +13,6 @@ use App\Http\Controllers\FileController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::controller(PostController::class)->group(function () {
-        Route::get('/post/{id}', 'show')->name('post.show');
-    });
-
 Route::middleware('auth')->group(function () {
 
     Route::controller(ProfileController::class)->group(function () {
@@ -48,16 +44,20 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware('guest')->group(function () {
-
+    
     Route::controller(LoginController::class)->group(function () {
         Route::get('/login', 'showLoginForm')->name('login');
         Route::post('/login', 'authenticate');
     });
-
+    
     Route::controller(RegisterController::class)->group(function () {
         Route::get('/register', 'showRegistrationForm')->name('register');
         Route::post('/register', 'register');
     });
+});
+
+Route::controller(PostController::class)->group(function () {
+    Route::get('/post/{id}', 'show')->name('post.show');
 });
 
 Route::post('/file/upload', [FileController::class, 'upload'])->name('upload');
