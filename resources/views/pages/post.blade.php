@@ -20,7 +20,7 @@
     </div>
 @endif
 
-<div class="container">
+<div class="container mt-4">
 
     <div class="d-flex justify-content-between align-items-start mb-4">
         <div>
@@ -33,10 +33,6 @@
                         </a>
                     </strong>
                 <span>· {{ \Carbon\Carbon::parse($post->datetime)->format('d M Y, H:i') }}</span>
-            </div>
-
-            <div class="mt-1 text-secondary"> 
-                Reputation: {{$post->rating}} 
             </div>
         </div>
 
@@ -68,7 +64,7 @@
     </div>
 
     <div>
-        <img src="{{ $post->getCoverPhoto() }}">
+        <img src="{{ $post->getCoverPhoto() }}" class="img-fluid">
     </div>
 
     <div class="mb-4">
@@ -90,6 +86,10 @@
                 <i class="bi bi-hand-thumbs-up"></i> Like
             </button>
 
+            <div class="bg-primary text-white rounded px-3 py-1 fw-bold d-inline-flex align-items-center">
+                {{ $post->rating }}
+            </div>
+
             <button type="button" class="btn btn-outline-primary">
                 <i class="bi bi-hand-thumbs-down"></i> Dislike
             </button>
@@ -101,7 +101,7 @@
     <h3 class="mt-4">Comments ({{ $post->comments->count() }})</h3>
 
     @can('interact', $post)
-        <div class="card mt-4">
+        <div class="card mt-4 mb-4">
             <div class="card-body">
 
                 <h5 class="mb-3">Add a Comment</h5>

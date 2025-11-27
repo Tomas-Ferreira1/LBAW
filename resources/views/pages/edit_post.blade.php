@@ -29,6 +29,8 @@
         name="title" 
         value="{{ old('title', $post->title) }}" 
         placeholder="Title"
+        required
+        max="100"
       >
     </div>
 
@@ -40,13 +42,14 @@
         id="text" 
         name="text" 
         placeholder="Post description"
+        required
       >{{ old('text', $post->text) }}</textarea>
     </div>
 
     <div class="mb-3">
       <label for="image" class="form-label">Image</label>
-      <input class="form-control" type="file" id="image" name="image">
-      <small class="form-text">Upload a new image if you want to replace the current one. Use .jpg .jpeg or .png files up to 2MB.</small>
+      <input class="form-control" type="file" id="image" name="image" accept=".jpg, .jpeg, .png">
+      <small class="form-text">Upload a new image if you want to replace the current one. Use .jpg .jpeg or .png files up to 4MB.</small>
     </div>
 
     <div class="mb-3">

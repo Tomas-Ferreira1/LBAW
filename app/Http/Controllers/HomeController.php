@@ -41,7 +41,7 @@ class HomeController extends Controller
             return response()->view('partials.posts-list', compact('posts'));
         }
 
-        $tags = Tag::limit(6)->get();
+        $tags = Tag::get();
 
 
         return view('pages.home', compact('posts', 'sort', 'search', 'tags'));
