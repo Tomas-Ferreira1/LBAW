@@ -38,10 +38,12 @@
 
         <div class="d-flex gap-2">
             
-            <button class="btn btn-outline-danger" title="Report Post">
-                <i class="bi bi-flag-fill"></i>
-            </button>
-
+            @can('interact', $post)
+                <button class="btn btn-outline-danger" title="Report Post">
+                    <i class="bi bi-flag-fill"></i>
+                </button>
+            @endcan
+            
             @can('update', $post)
                 <a href="{{ route('post.edit', $post->id) }}" 
                     class="btn btn-outline-secondary">
