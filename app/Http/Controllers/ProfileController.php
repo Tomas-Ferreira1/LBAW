@@ -63,6 +63,6 @@ class ProfileController extends Controller
 
         $user->save();
 
-        return redirect()->route('profile.show')->with('status', 'Profile updated successfully!');
+        return redirect()->route('profile.show', $user->id)->with('status', 'Profile updated successfully!');
     }
 }
