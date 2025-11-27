@@ -72,6 +72,8 @@ class Post extends Model
             return $query;
         }
 
+        $input = str_replace('!', '', $input);
+
         // $wordCount = str_word_count($input);
 
         // if ($wordCount > 1) {
@@ -85,17 +87,17 @@ class Post extends Model
         ->implode(' & ');
 
         // return $query->whereRaw("search_vector @@ to_tsquery('english', ?)", [$searchTerms])
-        //     ->orderByRaw("ts_rank(search_vector, to_tsquery('english', ?)) DESC", [$searchTerms]);
+        //     ->orderByRaw("ts_rank(search_vector, to_tsquery('english', ?)) DESC", [$searchTerms]);        
 
         $query = $query->whereRaw(
-            "(search_vector @@ to_tsquery('english', ?) OR search_vector @@ phraseto_tsquery('english', ?))",
+            "(search_vector @@ websearch_to_tsquery('english', ?) OR search_vector @@ websearch_to_tsquery('english', ?))",
             [$searchTerms, $input]
         );
 
         $query = $query->orderByRaw(
             "GREATEST(
-                COALESCE(ts_rank(search_vector, to_tsquery('english', ?)), 0),
-                COALESCE(ts_rank(search_vector, phraseto_tsquery('english', ?)), 0)
+                COALESCE(ts_rank(search_vector, websearch_to_tsquery('english', ?)), 0),
+                COALESCE(ts_rank(search_vector, websearch_to_tsquery('english', ?)), 0)
             ) DESC",
             [$searchTerms, $input]
         );
