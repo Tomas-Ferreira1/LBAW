@@ -23,17 +23,24 @@
         <a class="btn btn-primary ms-3 mb-3" href="{{ route('post.create') }}">Create Post</a>
     @endauth
 
-    @forelse($posts as $post)
-        @include('partials.post-card', ['post' => $post])
-    @empty
-        <div class="alert alert-warning text-center">
-            @if($search)
-                Couldn't find results for "<strong>{{ $search }}</strong>".
-            @else
-                No Posts.
-            @endif
+    
+    <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    @forelse($posts as $post)
+                        @include('partials.post-card', ['post' => $post])
+                    @empty
+                        <div class="alert alert-info">
+                            No posts found.
+                        </div>
+                    @endforelse
+                    
+                    <div class="d-flex justify-content-center mt-4 mb-5">
+                        {{ $posts->links() }}
+                    </div>
+                </div>
+            </div>
         </div>
-    @endforelse
     </div>
 </div>
 @endsection
