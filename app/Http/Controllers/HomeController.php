@@ -18,6 +18,11 @@ class HomeController extends Controller
             ->with(['author', 'tags'])
             ->withCount('comments');
 
+        if ($request->has('tag')) {
+            $query->whereHas('tags', function ($q) use ($request) {
+                $q->where('name', $request->tag);
+            });
+        }
 
         if ($search) {
             $query->fullTextSearch($search);
@@ -29,14 +34,15 @@ class HomeController extends Controller
             }
         }
 
-        if ($request->has('tag')) {
-            $query->whereHas('tags', function ($q) use ($request) {
-                $q->where('name', $request->tag);
-            });
+        $posts = $query->paginate(12)->withQueryString();
+
+        if ($request->ajax()) {
+
+            return response()->view('partials.posts-list', compact('posts'));
         }
 
         $tags = Tag::limit(6)->get();
-        $posts = $query->paginate(12)->withQueryString();
+
 
         return view('pages.home', compact('posts', 'sort', 'search', 'tags'));
     }

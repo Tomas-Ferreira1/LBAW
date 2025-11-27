@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="row">
+<div class="row" id="home-page">
     <div class="col-md-8">     
     @if($search)
         <div class="alert alert-light border d-flex justify-content-between align-items-center mb-3">
@@ -27,16 +27,18 @@
     <div class="container">
             <div class="row">
                 <div class="col-12">
-                    @forelse($posts as $post)
-                        @include('partials.post-card', ['post' => $post])
-                    @empty
-                        <div class="alert alert-info">
-                            No posts found.
+                    <div id="posts-container">
+                        @forelse($posts as $post)
+                            @include('partials.post-card', ['post' => $post])
+                        @empty
+                            <div class="alert alert-info">
+                                No posts found.
+                            </div>
+                        @endforelse
+                        
+                        <div class="d-flex justify-content-center mt-4 mb-5">
+                            {{ $posts->links() }}
                         </div>
-                    @endforelse
-                    
-                    <div class="d-flex justify-content-center mt-4 mb-5">
-                        {{ $posts->links() }}
                     </div>
                 </div>
             </div>

@@ -55,9 +55,9 @@
                     </button>
 
                     <div class="collapse navbar-collapse" id="navbarSearch">
-                        <form class="d-flex my-2 my-lg-0" style="min-width: 300px;" action="{{ route('home') }}" method="GET">
+                        <form id="search-form" class="d-flex my-2 my-lg-0" style="min-width: 300px;" action="{{ route('home') }}" method="GET">
                             <div class="input-group">
-                                <input class="form-control" type="search" name="search" 
+                                <input class="form-control" type="search" name="search" id="search-input" 
                                     placeholder="Search posts..." 
                                     value="{{ request('search') }}"> 
                                 <button class="btn btn-primary" type="submit">
