@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm border-bottom">
+<nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm border-bottom mb-3">
     <div class="container">
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSearch">

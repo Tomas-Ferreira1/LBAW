@@ -19,7 +19,7 @@
     <body>
         
         {{-- HEADER (Fora do main para ocupar a largura toda) --}}
-        <header class="d-flex justify-content-between align-items-center p-3 border-bottom mb-4">
+        <header class="d-flex justify-content-between align-items-center p-3 border-bottom">
             <h1 class="m-0">
                 <a href="{{ url('/') }}" class="text-decoration-none text-dark">{{ config('app.name', 'NewSync') }}</a>
             </h1>

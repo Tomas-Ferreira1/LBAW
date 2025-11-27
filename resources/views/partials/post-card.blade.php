@@ -1,4 +1,4 @@
-<div class="card ms-5 mb-4 shadow-sm border-1 overflow-hidden">
+<div class="card mb-4 shadow-sm border-1 overflow-hidden">
     <div class="row g-0">
         <div class="col-auto bg-light d-flex flex-column align-items-center justify-content-start p-3 border-end fixed-aside">
             <a href="{{ route('profile.show', $post->author_id) }}" class="text-decoration-none">
@@ -53,7 +53,7 @@
                 </p>
                 
                 <div class="d-flex align-items-center justify-content-between">
-                    <a href="{{ route('posts.show', $post->id) }}" class="btn btn-sm btn-light text-secondary rounded-2">
+                    <a href="{{ route('post.show', $post->id) }}" class="btn btn-sm btn-light text-secondary rounded-2">
                         <i class="bi bi-chat-left-text me-1"></i> 
                         {{ $post->comments_count }}
                     </a>
