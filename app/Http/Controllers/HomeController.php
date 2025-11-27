@@ -34,7 +34,7 @@ class HomeController extends Controller
             }
         }
 
-        $posts = $query->paginate(12)->withQueryString();
+        $posts = $query->paginate(10)->withQueryString();
 
         if ($request->ajax()) {
 
