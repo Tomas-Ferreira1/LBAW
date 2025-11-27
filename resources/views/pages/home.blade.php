@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
+
+@include('partials.search')
 <div class="row" id="home-page">
     <div class="col-md-8">     
     @if($search)
