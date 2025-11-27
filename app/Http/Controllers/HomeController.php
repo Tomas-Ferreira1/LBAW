@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Tag;
 use App\Models\Post;
 use Illuminate\Http\Request;
 
@@ -13,9 +14,8 @@ class HomeController extends Controller
         $sort = $request->query('sort', 'date');
 
         $query = Post::query()
-            ->where('isactive', 'true');
-
-        $query->with(['author', 'tags'])
+            ->where('isactive', 'true')
+            ->with(['author', 'tags'])
             ->withCount('comments');
 
 
@@ -29,8 +29,15 @@ class HomeController extends Controller
             }
         }
 
+        if ($request->has('tag')) {
+            $query->whereHas('tags', function ($q) use ($request) {
+                $q->where('name', $request->tag);
+            });
+        }
+
+        $tags = Tag::limit(6)->get();
         $posts = $query->paginate(12)->withQueryString();
 
-        return view('pages.home', compact('posts', 'sort', 'search'));
+        return view('pages.home', compact('posts', 'sort', 'search', 'tags'));
     }
 }
