@@ -72,6 +72,13 @@ class Post extends Model
             return $query;
         }
 
+        $wordCount = str_word_count($input);
+
+        if ($wordCount > 1) {
+        return $query->whereRaw("search_vector @@ phraseto_tsquery('english', ?)", [$input])
+            ->orderByRaw("ts_rank(search_vector, phraseto_tsquery('english', ?)) DESC", [$input]);
+        }
+
         $searchTerms = collect(explode(' ', trim($input)))
         ->map(fn($term) => trim($term) . ':*')
         ->filter()
