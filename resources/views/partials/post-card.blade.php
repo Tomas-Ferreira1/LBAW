@@ -1,14 +1,12 @@
 <div class="card ms-5 mb-4 shadow-sm border-1 overflow-hidden">
     <div class="row g-0">
-        <div class="col-auto bg-light d-flex flex-column align-items-center justify-content-start p-3 border-end" style="width: 200px; min-width: 200px;">
+        <div class="col-auto bg-light d-flex flex-column align-items-center justify-content-start p-3 border-end fixed-aside">
             @if($post->author->profilepicture)
                 <img src="" 
-                     alt="{{ $post->author->name }}" 
-                     class="rounded-circle mb-2" 
-                     style="width: 80px; height: 80px; object-fit: cover;">
+                     alt="{{ substr($post->author->name, 0, 1) }}" 
+                     class="d-flex align-items-center justify-content-center rounded-circle mb-2 avatar-80" >
             @else
-                <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mb-2" 
-                     style="width: 80px; height: 80px;">
+                <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mb-2 avatar-80" 
                     <span class="text-white fs-3">{{ substr($post->author->name, 0, 1) }}</span>
                 </div>
             @endif
