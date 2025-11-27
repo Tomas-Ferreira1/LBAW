@@ -483,7 +483,7 @@ paths:
               schema:
                 $ref: "#/components/schemas/Error"
   /logout:
-    post:
+    get:
       tags:
         - Authentication
       summary: Log the current user out (web)
