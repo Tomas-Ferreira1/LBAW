@@ -5,7 +5,7 @@
 @include('partials.search')
 <div class="container">
     <div class="row" id="home-page">
-        <div class="col-md-8">     
+        <div class="col">     
         @if($search)
             <div class="alert alert-light border d-flex justify-content-between align-items-center mb-3">
                 <span>
