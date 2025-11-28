@@ -43,23 +43,18 @@ class ProfileController extends Controller
         
         $this->authorize('update', $user);
 
-        // 1. Validação (Removemos a validação da imagem)
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
             'password' => 'nullable|string|min:8|confirmed',
         ]);
 
-        // 2. Atualizar Texto
         $user->name = $request->input('name');
         $user->email = $request->input('email');
 
-        // 3. Atualizar Password
         if ($request->filled('password')) {
             $user->password = Hash::make($request->input('password'));
         }
-
-        // (Código de upload de imagem foi removido aqui)
 
         $user->save();
 
