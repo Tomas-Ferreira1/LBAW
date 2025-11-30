@@ -39,7 +39,7 @@
         <div class="d-flex gap-2">
             
             @can('interact', $post)
-                <button class="btn btn-outline-danger" title="Report Post">
+                <button class="btn btn-outline-danger" title="Report Post" hidden>
                     <i class="bi bi-flag-fill"></i>
                 </button>
             @endcan

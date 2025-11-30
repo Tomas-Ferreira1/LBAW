@@ -59,13 +59,13 @@
                     </a>
                     @auth
                         <div class="d-flex align-items-center">
-                            <button class="btn btn-link text-secondary p-0 text-decoration-none me-1" title="Upvote">
+                            <button class="btn btn-link text-secondary p-0 text-decoration-none me-1" title="Upvote" hidden>
                                 <i class="bi bi-caret-up-fill fs-4"></i>
                             </button>
                         
-                            <span class="fw-bold mx-2 text-dark">{{ $post->rating }}</span>
+                            <span class="fw-bold mx-2 text-dark" hidden>{{ $post->rating }}</span>
                         
-                            <button class="btn btn-link text-secondary p-0 text-decoration-none ms-1" title="Downvote">
+                            <button class="btn btn-link text-secondary p-0 text-decoration-none ms-1" title="Downvote" hidden>
                                 <i class="bi bi-caret-down-fill fs-4"></i>
                             </button>
                         </div>
