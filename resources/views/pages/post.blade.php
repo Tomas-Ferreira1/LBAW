@@ -108,7 +108,8 @@
 
                 <h5 class="mb-3">Add a Comment</h5>
 
-                <form action="#" method="POST">
+                <form action="{{ route('comment.store') }}" method="POST">
+                    @csrf
                     <div class="mb-3">
                         <textarea 
                             name="text" 
@@ -116,6 +117,8 @@
                             rows="3" 
                             placeholder="Write your comment..." 
                             required></textarea>
+                            <input type="hidden" name="post_id" value="{{ $post->id }}">
+                            <input type="hidden" name="author_id" value="{{ auth()->id() }}">
                     </div>
 
                     <button type="submit" class="btn btn-primary">

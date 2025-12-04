@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\FileController;
 
 
@@ -35,6 +36,10 @@ Route::middleware('auth')->group(function () {
 
     Route::controller(AdminController::class)->group(function () {
         Route::get('/admin', 'show')->name('admin.show');
+    });
+
+    Route::controller(CommentController::class)->group(function () {
+        Route::post('/comment', 'store')->name('comment.store');
     });
 });
 

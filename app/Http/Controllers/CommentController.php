@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Post;
 use Illuminate\Http\Request;
 
 class CommentController extends Controller
@@ -27,7 +28,17 @@ class CommentController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'text' => ['required', 'string', 'max:1000'],
+            'post_id' => ['required', 'integer', 'exists:post,id'],
+            'author_id' => ['required', 'integer', 'exists:users,id']
+        ]);
+
+        $post = Post::findOrFail($validated['post_id']);
+
+        $post->comments()->create($validated);
+
+        return redirect('/post/' . $validated['post_id']);
     }
 
     /**
