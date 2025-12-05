@@ -11,7 +11,7 @@
                     {{-- <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mb-2 avatar-80">
                         <span class="text-white fs-3">{{ substr($post->author->name, 0, 1) }}</span>
                     </div> --}}
-                    <img src="https://ui-avatars.com/api/?name={{ urlencode($post->author->name) }}&background=random&size=150" class="rounded-circle avatar-80 mb-2">
+                    <img src="{{ $post->author->getProfilePicture() }}" class="rounded-circle avatar-80 mb-2">
                 @endif
             </a>
             
