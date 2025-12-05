@@ -139,7 +139,7 @@ class FileController extends Controller
 
         // Validation: file exists
         $fileName = self::getFileName($type, $userId);
-        if ($fileName) {
+        if ($fileName && Storage::disk('Images')->exists('images/' . $type . '/' . $fileName)) {
             return asset('images/' . $type . '/' . $fileName);
         }
 

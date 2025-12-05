@@ -28,7 +28,7 @@
                 </div>
 
                 <div class="card-body p-4">
-                    <form method="POST" action="{{ route('profile.update', $user -> id) }}">
+                    <form method="POST" action="{{ route('profile.update', $user -> id) }}" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
 
@@ -46,6 +46,12 @@
                             <input type="email" id="email" name="email" 
                                    class="form-control form-control-lg"
                                    value="{{ old('email', $user->email) }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="image" class="form-label">Image</label>
+                            <input class="form-control" type="file" id="image" name="image" accept=".jpg, .jpeg, .png">
+                            <small class="form-text">Upload a new image if you want to replace the current one. Use .jpg .jpeg or .png files up to 4MB.</small>
                         </div>
 
                         <hr class="my-4 text-muted">
