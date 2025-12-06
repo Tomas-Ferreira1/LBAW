@@ -4,8 +4,9 @@ namespace App\Http\Controllers;
 
 use Mail;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use App\Mail\MailModel;
-use TransportException;
+use Symfony\Component\Mailer\Exception\TransportException;
 use Exception;
 
 class MailController extends Controller
@@ -19,7 +20,6 @@ class MailController extends Controller
             'MAIL_PORT',
             'MAIL_USERNAME',
             'MAIL_PASSWORD',
-            'MAIL_ENCRYPTION',
             'MAIL_FROM_ADDRESS',
             'MAIL_FROM_NAME',
         ];
@@ -32,30 +32,31 @@ class MailController extends Controller
     
         if (empty($missingVariables)) {
 
+            $encodedEmail = urlencode($request->email);
+
             $mailData = [
-                'email' => $request->email,
+                'email' => $encodedEmail,
             ];
 
             try {
                 Mail::to($request->email)->send(new MailModel($mailData));
+                $message = 'Success! An email has been sent to ' . $request->email;
                 $status = 'Success!';
-                $message ='An email has been sent to ' . $request->email;
             } catch (TransportException $e) {
-                $status = 'Error!';
                 $message = 'SMTP connection error occurred during the email sending process to ' . $request->email;
-            } catch (Exception $e) {
                 $status = 'Error!';
-                $message = 'An unhandled exception occurred during the email sending process to ' . $request->email;
+            } catch (Exception $e) {
+                $message = $e -> getMessage();
+                $status = 'Error!';
             }
-
         } else {
             $status = 'Error!';
             $message = 'The SMTP server cannot be reached due to missing environment variables:';
         }
-
+        
         $request->session()->flash('status', $status);
         $request->session()->flash('message', $message);
         $request->session()->flash('details', $missingVariables);
-        return redirect()->route('home');
+        return redirect()->route('password.forgot');
     }
 }
