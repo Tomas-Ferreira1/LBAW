@@ -64,6 +64,12 @@
                             </button>
                         </div>
 
+                        <div class="text-center mb-3">
+                            <a class="text-decoration-none small fw-bold" href="{{ route('password.forgot') }}">
+                                Forgot Your Password?
+                            </a>
+                        </div>
+
                     
                         <div class="text-center">
                             <p class="small text-muted mb-0">Don't have an account? 

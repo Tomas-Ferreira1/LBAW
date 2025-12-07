@@ -47,12 +47,6 @@
 
         <main>
             <section id="content">
-                @if (session('status'))
-                    <div style="background: #e6fffa; color: #2c7a7b; padding: 10px; margin-bottom: 20px; border: 1px solid #b2f5ea; border-radius: 4px;">
-                        {{ session('status') }}
-                    </div>
-                @endif
-
                 @yield('content')
             </section>
         </main>
