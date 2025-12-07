@@ -37,7 +37,7 @@ class PostController extends Controller
             'text' => ['required', 'string'],
             'tags' => ['nullable', 'array'],
             'tags.*' => ['integer', 'exists:tag,id'],
-            'image' => ['image','mimes:jpeg,png,jpg','max:2048']
+            'image' => ['nullable','image','mimes:jpeg,png,jpg','max:4096']
         ]);
 
         $post = Auth::user()->posts()->create([

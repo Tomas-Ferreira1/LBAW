@@ -22,7 +22,7 @@
         </div>
         @endcan
 
-        <img src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&background=random&size=150" 
+        <img src="{{ $user->getProfilePicture() }}" 
              alt="{{ $user->name }}" 
              class="profile-avatar">
         

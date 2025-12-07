@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 use App\Models\User;
+use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
@@ -48,11 +49,26 @@ class ProfileController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
             'password' => 'nullable|string|min:8|confirmed',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
         // 2. Atualizar Texto
         $user->name = $request->input('name');
         $user->email = $request->input('email');
+
+        if ($request->hasFile('image')) {
+
+            if ($user->profilepicture && Storage::disk('Images')->exists('images/profile/' . $user->profilepicture)) {
+                Storage::disk('Images')->delete('images/profile/' . $user->profilepicture);
+            }
+
+            $file = $request->file('image');
+            $fileName = $file->hashName();
+            $file->storeAs('images/profile', $fileName, 'Images');
+
+            $user->profilepicture = $fileName;
+            $user->save();
+        }
 
         // 3. Atualizar Password
         if ($request->filled('password')) {
