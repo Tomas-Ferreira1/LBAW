@@ -52,22 +52,38 @@
 
             {{-- Edit form (hidden by default) --}}
             @can('update', $comment)
-            <form method="POST" action="{{ route('comment.update', $comment->id) }}" class="comment-edit-form d-none mt-3" id="comment-edit-form-{{ $comment->id }}">
-                @csrf
-                @method('PUT')
-                <div class="mb-2">
-                    <textarea name="text" class="form-control" rows="3" required>{{ $comment->text }}</textarea>
-                </div>
-                <div class="d-flex gap-2">
-                    <button type="submit" class="btn btn-primary btn-sm">Save</button>
-                    <button type="button" class="btn btn-secondary btn-sm btn-cancel-edit" data-id="{{ $comment->id }}">Cancel</button>
-                </div>
-            </form>
-
-                <button type="button" class="btn btn-primary btn-sm btn-edit-toggle position-absolute top-0 end-0 m-2" data-id="{{ $comment->id }}" title="Edit comment">
-                    <i class="bi bi-pencil"></i>
-                </button>
+                <form method="POST" action="{{ route('comment.update', $comment->id) }}" class="comment-edit-form d-none mt-3" id="comment-edit-form-{{ $comment->id }}">
+                    @csrf
+                    @method('PUT')
+                    <div class="mb-2">
+                        <textarea name="text" class="form-control" rows="3" required>{{ $comment->text }}</textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                        <button type="button" class="btn btn-secondary btn-sm btn-cancel-edit" data-id="{{ $comment->id }}">Cancel</button>
+                    </div>
+                </form>
             @endcan
+
+            <div class="position-absolute top-0 end-0 m-2 d-flex gap-2">
+                @can('update', $comment)
+                    <button type="button" class="btn btn-primary btn-sm btn-edit-toggle" data-id="{{ $comment->id }}" title="Edit comment">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                @endcan
+
+                @can('delete', $comment)
+                    <form action="{{ route('comment.delete', $comment->id) }}" 
+                        method="POST" 
+                        onsubmit="return confirm('Are you sure you want to delete this comment?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-sm btn-danger" title="Delete comment">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                @endcan
+            </div>
 
         </div>
     </div>

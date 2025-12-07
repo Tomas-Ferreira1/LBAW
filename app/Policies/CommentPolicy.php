@@ -16,6 +16,15 @@ class CommentPolicy
     public function update(User $user, Comment $comment): bool
     {
         // Authors and admins can update comments
-        return $user->id === $comment->author_id || (bool) ($user->isadmin ?? false);
+        return $user->id === $comment->author_id;
+    }
+
+    /**
+     * Determine whether the user can delete the comment.
+     */
+    public function delete(User $user, Comment $comment): bool
+    {
+        // Authors and admins can update comments
+        return $user->id === $comment->author_id;
     }
 }

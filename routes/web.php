@@ -34,15 +34,14 @@ Route::middleware('auth')->group(function () {
         Route::put('/post/{id}', 'update')->name('post.update');
     });
 
-    // Comments
-    Route::put('/comments/{comment}', [CommentController::class, 'update'])->name('comment.update');
-
     Route::controller(AdminController::class)->group(function () {
         Route::get('/admin', 'show')->name('admin.show');
     });
 
     Route::controller(CommentController::class)->group(function () {
         Route::post('/comment', 'store')->name('comment.store');
+        Route::put('/comment/{id}', 'update')->name('comment.update');
+        Route::delete('/comment/{id}', 'destroy')->name('comment.delete');
     });
 });
 

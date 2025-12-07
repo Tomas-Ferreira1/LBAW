@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use App\Models\Comment;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class CommentController extends Controller
@@ -66,10 +65,7 @@ class CommentController extends Controller
     {
         $comment = Comment::findOrFail($id);
 
-        // Only the comment author may update
-        if (Auth::id() !== $comment->author_id) {
-            abort(403);
-        }
+        $this->authorize('update', $comment);
 
         $validated = $request->validate([
             'text' => ['required', 'string', 'max:1000'],
@@ -86,6 +82,19 @@ class CommentController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $comment = Comment::findOrFail($id);
+
+        $this->authorize('delete', arguments: $comment);
+
+        try {
+            $comment->delete();
+        } catch (\Illuminate\Database\QueryException $e) {
+            $msg = $e->getMessage();
+            if (stripos($msg, 'prevent_post_deletion_with_interactions') !== false) {
+                return redirect()->back()->with('error', 'Cannot delete post: it has comments or votes.');
+            }
+            throw $e;
+        }        
+        return redirect()->route('post.show', $comment->post_id)->with('success', 'Comment deleted.');
     }
 }
