@@ -63,4 +63,22 @@ class ProfilePolicy
     {
         return false;
     }
+
+    /**
+     * Determine whether the user can follow the model.
+     */
+    public function follow(User $user, User $model): bool
+    {
+        if ($user->id === $model->id) return false;
+
+        return !$user->following()->where('followed_id', $model->id)->exists();
+    }
+
+    /**
+     * Determine whether the user can unfollow the model.
+     */
+    public function unfollow(User $user, User $model): bool
+    {
+        return $user->following()->where('followed_id', $model->id)->exists();
+    }
 }
