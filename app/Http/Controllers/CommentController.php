@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Models\Comment;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 
 class CommentController extends Controller
@@ -62,7 +64,21 @@ class CommentController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $comment = Comment::findOrFail($id);
+
+        // Only the comment author may update
+        if (Auth::id() !== $comment->author_id) {
+            abort(403);
+        }
+
+        $validated = $request->validate([
+            'text' => ['required', 'string', 'max:1000'],
+        ]);
+
+        $comment->text = $validated['text'];
+        $comment->save();
+
+        return redirect()->route('post.show', $comment->post_id)->with('success', 'Comment updated.');
     }
 
     /**

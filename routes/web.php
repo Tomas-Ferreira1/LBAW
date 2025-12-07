@@ -7,8 +7,8 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\PostController;
-use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\FileController;
 
 
@@ -33,6 +33,9 @@ Route::middleware('auth')->group(function () {
         Route::delete('/post/{id}', 'destroy')->name('post.delete');
         Route::put('/post/{id}', 'update')->name('post.update');
     });
+
+    // Comments
+    Route::put('/comments/{comment}', [CommentController::class, 'update'])->name('comment.update');
 
     Route::controller(AdminController::class)->group(function () {
         Route::get('/admin', 'show')->name('admin.show');

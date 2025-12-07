@@ -136,30 +136,47 @@
     @endcan
 
     @forelse ($post->comments as $comment)
-        <div class="card mb-3">
+        <div class="card mb-3 position-relative" id="comment-{{ $comment->id }}">
             <div class="card-body">
 
                 <p class="mb-1 fw-semibold">
-                    <a href="{{ route('profile.show', $comment->author->id) }}" 
-                    class="text-decoration-none text-dark">
+                    <a href="{{ route('profile.show', $comment->author->id) }}" class="text-decoration-none text-dark">
                         {{ $comment->author->name }}
                     </a>
                 </p>
-                <p class="text-muted small mb-2">
-                    {{ \Carbon\Carbon::parse($comment->datetime)->diffForHumans() }}
-                </p>
+                <p class="text-muted small mb-2">{{ \Carbon\Carbon::parse($comment->datetime)->diffForHumans() }}</p>
 
-                <p class="mb-0">{{ $comment->text }}</p>
+                {{-- Display text --}}
+                <div class="comment-display" id="comment-text-{{ $comment->id }}">
+                    <p class="mb-0">{{ $comment->text }}</p>
+                    <p class="text-secondary mt-2 mb-0">Reputation: {{ $comment->rating }}</p>
+                </div>
 
-                <p class="text-secondary mt-2 mb-0"> 
-                    Reputation: {{ $comment->rating}} 
-                </p>
+                {{-- Edit form (hidden by default) --}}
+                @if(auth()->check() && auth()->id() === $comment->author_id)
+                <form method="POST" action="{{ route('comment.update', $comment->id) }}" class="comment-edit-form d-none mt-3" id="comment-edit-form-{{ $comment->id }}">
+                    @csrf
+                    @method('PUT')
+                    <div class="mb-2">
+                        <textarea name="text" class="form-control" rows="3" required>{{ $comment->text }}</textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary btn-sm">Save</button>
+                        <button type="button" class="btn btn-secondary btn-sm btn-cancel-edit" data-id="{{ $comment->id }}">Cancel</button>
+                    </div>
+                </form>
+                @endif
+
+                @if(auth()->check() && auth()->id() === $comment->author_id)
+                    <button type="button" class="btn btn-primary btn-sm btn-edit-toggle position-absolute top-0 end-0 m-2" data-id="{{ $comment->id }}" title="Edit comment">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                @endif
 
             </div>
         </div>
     @empty
         <p class="text-muted">No comments yet.</p>
     @endforelse
-
 </div>
 @endsection
