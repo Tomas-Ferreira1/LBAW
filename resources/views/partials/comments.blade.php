@@ -51,7 +51,7 @@
             </div>
 
             {{-- Edit form (hidden by default) --}}
-            @if(auth()->check() && auth()->id() === $comment->author_id)
+            @can('update', $comment)
             <form method="POST" action="{{ route('comment.update', $comment->id) }}" class="comment-edit-form d-none mt-3" id="comment-edit-form-{{ $comment->id }}">
                 @csrf
                 @method('PUT')
@@ -63,13 +63,11 @@
                     <button type="button" class="btn btn-secondary btn-sm btn-cancel-edit" data-id="{{ $comment->id }}">Cancel</button>
                 </div>
             </form>
-            @endif
 
-            @if(auth()->check() && auth()->id() === $comment->author_id)
                 <button type="button" class="btn btn-primary btn-sm btn-edit-toggle position-absolute top-0 end-0 m-2" data-id="{{ $comment->id }}" title="Edit comment">
                     <i class="bi bi-pencil"></i>
                 </button>
-            @endif
+            @endcan
 
         </div>
     </div>
