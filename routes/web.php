@@ -10,6 +10,7 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\FileController;
+use App\Http\Controllers\FollowController;
 use App\Http\Controllers\MailController;
 Use App\Http\Controllers\ResetPasswordController;
 
@@ -23,6 +24,9 @@ Route::middleware('auth')->group(function () {
         Route::put('/users/{id}', 'update')->name('profile.update');
         Route::get('/users/{id}/edit', 'edit')->name('profile.edit');
     });
+
+    Route::post('/users/{id}/follow', [FollowController::class, 'store'])->name('profile.follow');
+    Route::delete('/users/{id}/follow', [FollowController::class, 'destroy'])->name('profile.unfollow');
 
     Route::controller(LogoutController::class)->group(function () {
         Route::get('/logout', 'logout')->name('logout');
