@@ -31,7 +31,9 @@
                 <form method="POST" action="{{ route('profile.unfollow', $user->id) }}" class="d-inline">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="btn btn-outline-danger profile-action-btn">Unfollow</button>
+                    <button type="submit" class="btn btn-outline-danger profile-action-btn">
+                        <i class="bi bi-person-fill-x"></i> Unfollow
+                    </button>
                 </form>
             </div>
         @endcan
@@ -39,7 +41,9 @@
             <div class="mb-2">
                 <form method="POST" action="{{ route('profile.follow', $user->id) }}" class="d-inline">
                     @csrf
-                    <button type="submit" class="btn btn-outline-primary profile-action-btn">Follow</button>
+                    <button type="submit" class="btn btn-outline-primary profile-action-btn">
+                        <i class="bi bi-person-fill-add"></i> Follow
+                    </button>
                 </form>
             </div>
         @endcan
