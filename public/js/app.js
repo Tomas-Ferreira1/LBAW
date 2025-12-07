@@ -49,17 +49,20 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     document.addEventListener('click', function(e) {
-        if (e.target.matches('.btn-edit-toggle')) {
-            const id = e.target.dataset.id;
+        const editToggle = e.target.closest && e.target.closest('.btn-edit-toggle');
+        if (editToggle) {
+            const id = editToggle.dataset.id;
             const form = document.getElementById('comment-edit-form-' + id);
             const display = document.getElementById('comment-text-' + id);
             if (!form || !display) return;
             form.classList.toggle('d-none');
             display.style.display = form.classList.contains('d-none') ? '' : 'none';
+            return;
         }
 
-        if (e.target.matches('.btn-cancel-edit')) {
-            const id = e.target.dataset.id;
+        const cancelBtn = e.target.closest && e.target.closest('.btn-cancel-edit');
+        if (cancelBtn) {
+            const id = cancelBtn.dataset.id;
             const form = document.getElementById('comment-edit-form-' + id);
             const display = document.getElementById('comment-text-' + id);
             if (!form || !display) return;
