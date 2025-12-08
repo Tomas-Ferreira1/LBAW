@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class UserVotesComment extends Model
 {
+    public $incrementing = false;
     protected $table = 'user_votes_comment';
     
     public $timestamps = false;

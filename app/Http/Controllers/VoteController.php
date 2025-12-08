@@ -25,6 +25,6 @@ class VoteController extends Controller
             ]);
         }
 
-        return;
+        return back();
     }
 }
