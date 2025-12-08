@@ -47,6 +47,8 @@ Route::middleware('auth')->group(function () {
 
     Route::controller(VoteController::class)->group(function () {
         Route::post('/vote', 'store')->name('vote.store');
+        Route::put('/vote/{id}', 'update')->name('vote.update');
+        Route::delete('/vote/{id}', 'destroy')->name('vote.delete');
     });
 });
 

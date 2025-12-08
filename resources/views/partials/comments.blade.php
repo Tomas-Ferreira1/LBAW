@@ -84,27 +84,7 @@
                 @endcan
             </div>
 
-            @can('interact', $post)
-                <div class="d-flex gap-2">
-                    <form action="{{ route('vote.store') }}" method="POST">
-                        @csrf
-                        <input type="hidden" name="id" value="{{ $comment->id }}">
-                        <input type="hidden" name="type" value="comment">
-                        <input type="hidden" name="vote" value="up">
-                        <button type="submit" class="btn btn-outline-primary btn-sm">
-                            <i class="bi bi-hand-thumbs-up-fill"></i>
-                        </button>
-                    </form>
-
-                    <div class="bg-primary text-white rounded px-2 py-1 fw-bold d-inline-flex align-items-center">
-                        {{ $comment->rating }}
-                    </div>
-
-                    <button type="submit" class="btn btn-outline-primary btn-sm">
-                        <i class="bi bi-hand-thumbs-down-fill"></i>
-                    </button>
-                </div>
-            @endcan
+            @include('partials.vote-comment', ['comment' => $comment])
 
         </div>
     </div>
