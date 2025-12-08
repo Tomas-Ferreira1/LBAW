@@ -43,6 +43,8 @@ Route::middleware('auth')->group(function () {
 
     Route::controller(AdminController::class)->group(function () {
         Route::get('/admin', 'show')->name('admin.show');
+        Route::patch('/admin/block/{id}', 'blockOrUnblock')->name('admin.block');
+        Route::delete('/admin/delete/{id}', 'destroy')->name('admin.delete');
     });
 
     Route::controller(CommentController::class)->group(function () {
