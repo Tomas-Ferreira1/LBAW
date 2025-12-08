@@ -81,4 +81,26 @@ class ProfileController extends Controller
 
         return redirect()->route('profile.show', $user->id)->with('status', 'Profile updated successfully!');
     }
+
+    public function destroy($id)
+    {
+        $user = User::findOrFail($id);
+
+        $this->authorize('delete', $user);
+
+        Auth::logout();
+
+        if ($user->profilepicture && Storage::disk('Images')->exists('images/profile/' . $user->profilepicture)) {
+            Storage::disk('Images')->delete('images/profile/' . $user->profilepicture);
+        }
+
+        $user->name = 'deleted_user_' . $user->id;
+        $user->email = null;
+        $user->password = null;
+        $user->profilepicture = null;
+
+        $user->save();
+
+        return redirect('login')->with('status', 'Account deleted successfully!');
+    }
 }

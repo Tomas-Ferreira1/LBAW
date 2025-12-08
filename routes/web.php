@@ -23,6 +23,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/users/{id}', 'show')->name('profile.show');
         Route::put('/users/{id}', 'update')->name('profile.update');
         Route::get('/users/{id}/edit', 'edit')->name('profile.edit');
+        Route::delete('/users/{id}', 'destroy')->name('profile.delete');
     });
 
     Route::post('/users/{id}/follow', [FollowController::class, 'store'])->name('profile.follow');

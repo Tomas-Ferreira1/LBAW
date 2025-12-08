@@ -40,22 +40,17 @@ class MailController extends Controller
 
             try {
                 Mail::to($request->email)->send(new MailModel($mailData));
-                $message = 'Success! An email has been sent to ' . $request->email;
-                $status = 'Success!';
+                $status = 'Success! An email has been sent to ' . $request->email;
             } catch (TransportException $e) {
-                $message = 'SMTP connection error occurred during the email sending process to ' . $request->email;
-                $status = 'Error!';
+                $status = 'SMTP connection error occurred during the email sending process to ' . $request->email;
             } catch (Exception $e) {
-                $message = $e -> getMessage();
-                $status = 'Error!';
+                $status = 'An unhandled exception occurred during the email sending process to ' . $request->email;
             }
         } else {
-            $status = 'Error!';
-            $message = 'The SMTP server cannot be reached due to missing environment variables:';
+            $status = 'The SMTP server cannot be reached due to missing environment variables:';
         }
         
         $request->session()->flash('status', $status);
-        $request->session()->flash('message', $message);
         $request->session()->flash('details', $missingVariables);
         return redirect()->route('password.forgot');
     }
