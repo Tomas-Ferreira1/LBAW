@@ -50,24 +50,26 @@
                                 <td>
                                     @if ($user->id !== auth()->id())
                                         <form action="{{ route('admin.block', $user->id) }}" method="POST" class="d-inline">
-                                            @csrf 
+                                            @csrf
                                             @method('PATCH')
-                                            <button class="btn btn-sm {{ $user->isblocked ? 'btn-success' : 'btn-warning' }}">
-                                                {{ $user->isblocked ? 'Unblock' : 'Block' }}
+                                            <button class="btn btn-sm {{ $user->isblocked ? 'btn-success' : 'btn-warning' }}" title="{{ $user->isblocked ? 'Unblock user' : 'Block user' }}">
+                                                <i class="bi {{ $user->isblocked ? 'bi-unlock-fill' : 'bi-lock-fill' }}"></i>
                                             </button>
                                         </form>
 
-                                        <form action="{{ route('admin.delete', $user->id) }}" method="POST"
-                                            class="d-inline"
+                                        <form action="{{ route('admin.delete', $user->id) }}" method="POST" class="d-inline"
                                             onsubmit="return confirm('Are you sure you want to delete this account? This action cannot be undone.');">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="btn btn-sm btn-danger">Delete</button>
+                                            <button class="btn btn-sm btn-danger" title="Delete user">
+                                                <i class="bi bi-trash-fill"></i>
+                                            </button>
                                         </form>
                                     @else
                                         <span class="text-muted">—</span>
                                     @endif
                                 </td>
+
                             </tr>
                         @endforeach
                     </tbody>
