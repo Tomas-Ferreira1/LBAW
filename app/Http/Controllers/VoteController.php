@@ -1,9 +1,9 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Comment;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class VoteController extends Controller
 {
@@ -13,19 +13,18 @@ class VoteController extends Controller
             'type' => ['required', 'in:post,comment'],
             'vote' => ['required', 'in:up,down'],
             'id' => ['required', 'integer', 'exists:comment,id'],
-            'user_id' => ['required', 'integer', 'exists:users,id'],
         ]);
 
-        if ($validated['type'] == 'comment') {
+        if ($validated['type'] === 'comment') {
             $comment = Comment::findOrFail($validated['id']);
 
             $comment->votes()->create([
+                'user_id' => Auth::id(),
                 'comment_id' => $validated['id'],
-                'user_id' => $validated['user_id'],
                 'rating' => $validated['vote'] === 'up',
             ]);
-
-            return;
         }
+
+        return;
     }
 }

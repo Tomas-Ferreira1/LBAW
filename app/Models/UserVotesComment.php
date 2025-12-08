@@ -8,7 +8,19 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class UserVotesComment extends Model
 {
+    protected $table = 'user_votes_comment';
+    
     public $timestamps = false;
+
+    protected $fillable = [
+        'user_id',
+        'comment_id',
+        'rating'
+    ];
+
+    protected $casts = [
+        'rating' => 'boolean'
+    ];
 
     public function comment(): BelongsTo
     {
