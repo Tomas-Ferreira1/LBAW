@@ -10,6 +10,7 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\FileController;
+use App\Http\Controllers\VoteController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -42,6 +43,10 @@ Route::middleware('auth')->group(function () {
         Route::post('/comment', 'store')->name('comment.store');
         Route::put('/comment/{id}', 'update')->name('comment.update');
         Route::delete('/comment/{id}', 'destroy')->name('comment.delete');
+    });
+
+    Route::controller(VoteController::class)->group(function () {
+        Route::post('/comment/{id}/vote', 'store')->name('vote.store');
     });
 });
 
