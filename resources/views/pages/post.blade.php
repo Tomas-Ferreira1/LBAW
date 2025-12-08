@@ -85,7 +85,7 @@
     @can('interact', $post)
         <div class="d-flex gap-2 mb-4">
             <button type="button" class="btn btn-outline-primary">
-                <i class="bi bi-hand-thumbs-up"></i> Like
+                <i class="bi bi-hand-thumbs-up-fill"></i> Like
             </button>
 
             <div class="bg-primary text-white rounded px-3 py-1 fw-bold d-inline-flex align-items-center">
@@ -93,7 +93,7 @@
             </div>
 
             <button type="button" class="btn btn-outline-primary">
-                <i class="bi bi-hand-thumbs-down"></i> Dislike
+                <i class="bi bi-hand-thumbs-down-fill"></i> Dislike
             </button>
         </div>
     @endcan
