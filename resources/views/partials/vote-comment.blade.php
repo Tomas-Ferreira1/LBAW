@@ -71,16 +71,20 @@
     </div>
 @else
     <div class="d-flex gap-2">
-        <button type="button" class="btn btn-outline-primary btn-sm" disabled>
-            <i class="bi bi-hand-thumbs-up-fill"></i>
-        </button>
+        <span title="You cannot like your own comment">
+            <button type="button" class="btn btn-outline-primary btn-sm" style="pointer-events: none;" disabled>
+                <i class="bi bi-hand-thumbs-up-fill"></i>
+            </button>
+        </span>
 
         <div class="bg-primary text-white rounded px-2 py-1 fw-bold d-inline-flex align-items-center">
             {{ $comment->rating }}
         </div>
 
-        <button type="button" class="btn btn-outline-primary btn-sm" disabled>
-            <i class="bi bi-hand-thumbs-down-fill"></i>
-        </button>
+        <span title="You cannot dislike your own comment">
+            <button type="button" class="btn btn-outline-primary btn-sm" style="pointer-events: none;" disabled>
+                <i class="bi bi-hand-thumbs-down-fill"></i>
+            </button>
+        </span>
     </div>
 @endcan

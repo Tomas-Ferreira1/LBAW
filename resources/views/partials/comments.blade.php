@@ -57,7 +57,7 @@
                     <div class="mb-2">
                         <textarea name="text" class="form-control" rows="3" required>{{ $comment->text }}</textarea>
                     </div>
-                    <div class="d-flex gap-2">
+                    <div class="d-flex gap-2 mb-2">
                         <button type="submit" class="btn btn-primary btn-sm">Save</button>
                         <button type="button" class="btn btn-secondary btn-sm btn-cancel-edit" data-id="{{ $comment->id }}">Cancel</button>
                     </div>
@@ -84,8 +84,9 @@
                 @endcan
             </div>
 
-            @include('partials.vote-comment', ['comment' => $comment])
-
+            @auth
+                @include('partials.vote-comment', ['comment' => $comment])
+            @endauth
         </div>
     </div>
 @empty
