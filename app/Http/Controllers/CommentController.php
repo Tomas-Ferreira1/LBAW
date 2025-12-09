@@ -90,8 +90,8 @@ class CommentController extends Controller
             $comment->delete();
         } catch (\Illuminate\Database\QueryException $e) {
             $msg = $e->getMessage();
-            if (stripos($msg, 'prevent_post_deletion_with_interactions') !== false) {
-                return redirect()->back()->with('error', 'Cannot delete post: it has comments or votes.');
+            if (stripos($msg, 'prevent_comment_deletion_with_votes') !== false) {
+                return redirect()->back()->with('error', 'Cannot delete comment: it has likes/dislikes.');
             }
             throw $e;
         }        
