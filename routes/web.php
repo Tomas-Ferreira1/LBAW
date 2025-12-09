@@ -11,6 +11,9 @@ use App\Http\Controllers\CommentController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\VoteController;
+use App\Http\Controllers\FollowController;
+use App\Http\Controllers\MailController;
+Use App\Http\Controllers\ResetPasswordController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -22,6 +25,9 @@ Route::middleware('auth')->group(function () {
         Route::put('/users/{id}', 'update')->name('profile.update');
         Route::get('/users/{id}/edit', 'edit')->name('profile.edit');
     });
+
+    Route::post('/users/{id}/follow', [FollowController::class, 'store'])->name('profile.follow');
+    Route::delete('/users/{id}/follow', [FollowController::class, 'destroy'])->name('profile.unfollow');
 
     Route::controller(LogoutController::class)->group(function () {
         Route::get('/logout', 'logout')->name('logout');
@@ -63,6 +69,12 @@ Route::middleware('guest')->group(function () {
         Route::get('/register', 'showRegistrationForm')->name('register');
         Route::post('/register', 'register');
     });
+
+    Route::controller(ResetPasswordController::class)->group(function () {
+        Route::get('/forgot-password', 'forgotpasswordForm')->name('password.forgot');
+        Route::post('/update-password', 'resetpassword')->name('password.update');
+        Route::get('/reset-password/{email}', 'resetpasswordForm')->name('password.reset');
+    });
 });
 
 Route::controller(PostController::class)->group(function () {
@@ -70,3 +82,5 @@ Route::controller(PostController::class)->group(function () {
 });
 
 Route::post('/file/upload', [FileController::class, 'upload'])->name('upload');
+
+Route::post('/send', [MailController::class, 'send'])->name('mail.send');
