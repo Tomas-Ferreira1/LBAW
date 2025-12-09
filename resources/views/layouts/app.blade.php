@@ -10,13 +10,14 @@
 
         <link rel="stylesheet" href="{{ asset('css/app.css') }}">
         <link rel="stylesheet" href="{{ asset('css/size.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
         @stack('styles')
 
         <script src="{{ asset('js/app.js') }}" defer></script>
         @stack('scripts')
         
     </head>
-    <body>
+    <body class="d-flex flex-column min-vh-100">
         
         {{-- HEADER (Fora do main para ocupar a largura toda) --}}
         <header class="d-flex justify-content-between align-items-center p-3 border-bottom">
@@ -50,5 +51,6 @@
                 @yield('content')
             </section>
         </main>
+        @include('partials.footer')
     </body>
 </html>
