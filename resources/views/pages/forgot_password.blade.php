@@ -4,13 +4,11 @@
 
 @section('content')
 
-@if(session('message'))
-    <div class="alert {{ session('status') === 'Success!' ? 'alert-success' : 'alert-danger' }}">
-        {{ session('message') }}
+@if (session('error'))
+    <div class="alert alert-danger">
+        {{ session('error') }}
     </div>
 @endif
-
-
 
 <div class="container">
 

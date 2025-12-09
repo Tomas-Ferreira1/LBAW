@@ -9,19 +9,24 @@
 <div class="profile-wrapper">
 
     <div class="profile-header-card">
-        @can('update', $user)
-            <div class="profile-actions">
+        <div class="profile-actions">
+            @can('update', $user)
                 <a href="{{ route('profile.edit', $user -> id)}}" class="btn btn-outline-primary profile-action-btn">
                     <i class="bi bi-pencil-square"></i> Edit Profile
                 </a>
-        @endcan
-        @can('delete', $user)
-            <button type="button" class="btn btn-outline-danger profile-action-btn">
-                <i class="bi bi-trash"></i> Delete
-            </button>
-        </div>
-        @endcan
+            @endcan
+            @can('delete', $user)
+                <form action="{{ route('profile.delete', $user->id) }}" method="POST" class="d-inline"
+                    onsubmit="return confirm('Are you sure you want to delete this account? This action cannot be undone.');">
+                    @csrf
+                    @method('DELETE')
 
+                    <button type="submit" class="btn btn-outline-danger profile-action-btn">
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+                </form>
+            @endcan
+        </div>
         <img src="{{ $user->getProfilePicture() }}" 
              alt="{{ $user->name }}" 
              class="profile-avatar">

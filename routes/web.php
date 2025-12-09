@@ -24,6 +24,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/users/{id}', 'show')->name('profile.show');
         Route::put('/users/{id}', 'update')->name('profile.update');
         Route::get('/users/{id}/edit', 'edit')->name('profile.edit');
+        Route::delete('/users/{id}', 'destroy')->name('profile.delete');
     });
 
     Route::post('/users/{id}/follow', [FollowController::class, 'store'])->name('profile.follow');
@@ -43,6 +44,8 @@ Route::middleware('auth')->group(function () {
 
     Route::controller(AdminController::class)->group(function () {
         Route::get('/admin', 'show')->name('admin.show');
+        Route::patch('/admin/block/{id}', 'blockOrUnblock')->name('admin.block');
+        Route::delete('/admin/delete/{id}', 'destroy')->name('admin.delete');
     });
 
     Route::controller(CommentController::class)->group(function () {

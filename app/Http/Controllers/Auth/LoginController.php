@@ -28,6 +28,14 @@ class LoginController extends Controller
             'password' => ['required'],
         ]);
 
+        $user = Auth::getProvider()->retrieveByCredentials($credentials);
+
+        if ($user && $user->isblocked) {
+            return back()->withErrors([
+                'email' => 'Your account has been blocked. Please contact support for assistance.',
+            ])->onlyInput('email');
+        }
+
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
