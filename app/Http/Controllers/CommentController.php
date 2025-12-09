@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use App\Models\Comment;
 use Illuminate\Http\Request;
 
 class CommentController extends Controller
@@ -62,7 +63,18 @@ class CommentController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $comment = Comment::findOrFail($id);
+
+        $this->authorize('update', $comment);
+
+        $validated = $request->validate([
+            'text' => ['required', 'string', 'max:1000'],
+        ]);
+
+        $comment->text = $validated['text'];
+        $comment->save();
+
+        return redirect()->route('post.show', $comment->post_id)->with('success', 'Comment updated.');
     }
 
     /**
@@ -70,6 +82,19 @@ class CommentController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $comment = Comment::findOrFail($id);
+
+        $this->authorize('delete', arguments: $comment);
+
+        try {
+            $comment->delete();
+        } catch (\Illuminate\Database\QueryException $e) {
+            $msg = $e->getMessage();
+            if (stripos($msg, 'prevent_comment_deletion_with_votes') !== false) {
+                return redirect()->back()->with('error', 'Cannot delete comment: it has likes/dislikes.');
+            }
+            throw $e;
+        }        
+        return redirect()->route('post.show', $comment->post_id)->with('success', 'Comment deleted.');
     }
 }

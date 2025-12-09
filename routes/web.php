@@ -7,9 +7,10 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\PostController;
-use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\FileController;
+use App\Http\Controllers\VoteController;
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\MailController;
 Use App\Http\Controllers\ResetPasswordController;
@@ -46,6 +47,14 @@ Route::middleware('auth')->group(function () {
 
     Route::controller(CommentController::class)->group(function () {
         Route::post('/comment', 'store')->name('comment.store');
+        Route::put('/comment/{id}', 'update')->name('comment.update');
+        Route::delete('/comment/{id}', 'destroy')->name('comment.delete');
+    });
+
+    Route::controller(VoteController::class)->group(function () {
+        Route::post('/vote', 'store')->name('vote.store');
+        Route::put('/vote/{id}', 'update')->name('vote.update');
+        Route::delete('/vote/{id}', 'destroy')->name('vote.delete');
     });
 });
 

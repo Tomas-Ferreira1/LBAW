@@ -45,4 +45,9 @@ class Comment extends Model
     {
         return $this->hasMany(Report::class, 'comment_reported_id');
     }
+
+    public function votes() : HasMany
+    {
+        return $this->hasMany(UserVotesComment::class, 'comment_id');
+    }
 }
