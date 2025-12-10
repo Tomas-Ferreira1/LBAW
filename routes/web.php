@@ -20,6 +20,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::view('/about', 'pages.about_us')->name('about');
 Route::view('/contacts', 'pages.contacts')->name('contacts');
+Route::view('/features', 'pages.features')->name('features');
 
 Route::middleware('auth')->group(function () {
 
