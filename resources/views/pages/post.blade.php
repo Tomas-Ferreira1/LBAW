@@ -39,7 +39,7 @@
         <div class="d-flex gap-2">
             
             @can('interact', $post)
-                <button class="btn btn-outline-danger" title="Report Post">
+                <button class="btn btn-outline-danger" title="Report Post" hidden>
                     <i class="bi bi-flag-fill"></i>
                 </button>
             @endcan
@@ -85,7 +85,7 @@
     @can('interact', $post)
         <div class="d-flex gap-2 mb-4">
             <button type="button" class="btn btn-outline-primary">
-                <i class="bi bi-hand-thumbs-up"></i> Like
+                <i class="bi bi-hand-thumbs-up-fill"></i> Like
             </button>
 
             <div class="bg-primary text-white rounded px-3 py-1 fw-bold d-inline-flex align-items-center">
@@ -93,70 +93,13 @@
             </div>
 
             <button type="button" class="btn btn-outline-primary">
-                <i class="bi bi-hand-thumbs-down"></i> Dislike
+                <i class="bi bi-hand-thumbs-down-fill"></i> Dislike
             </button>
         </div>
     @endcan
 
     <hr>
 
-    <h3 class="mt-4">Comments ({{ $post->comments->count() }})</h3>
-
-    @can('interact', $post)
-        <div class="card mt-4 mb-4">
-            <div class="card-body">
-
-                <h5 class="mb-3">Add a Comment</h5>
-
-                <form action="#" method="POST">
-                    <div class="mb-3">
-                        <textarea 
-                            name="text" 
-                            class="form-control" 
-                            rows="3" 
-                            placeholder="Write your comment..." 
-                            required></textarea>
-                    </div>
-
-                    <button type="submit" class="btn btn-primary">
-                        Submit Comment
-                    </button>
-                </form>
-            </div>
-        </div>
-    @else
-        @guest
-        <p class="mt-3 text-muted">
-            <a href="{{ route('login') }}">Login</a> to comment.
-        </p>
-        @endguest
-    @endcan
-
-    @forelse ($post->comments as $comment)
-        <div class="card mb-3">
-            <div class="card-body">
-
-                <p class="mb-1 fw-semibold">
-                    <a href="{{ route('profile.show', $comment->author->id) }}" 
-                    class="text-decoration-none text-dark">
-                        {{ $comment->author->name }}
-                    </a>
-                </p>
-                <p class="text-muted small mb-2">
-                    {{ \Carbon\Carbon::parse($comment->datetime)->diffForHumans() }}
-                </p>
-
-                <p class="mb-0">{{ $comment->text }}</p>
-
-                <p class="text-secondary mt-2 mb-0"> 
-                    Reputation: {{ $comment->rating}} 
-                </p>
-
-            </div>
-        </div>
-    @empty
-        <p class="text-muted">No comments yet.</p>
-    @endforelse
-
+    @include('partials.comments', ['post' => $post])
 </div>
 @endsection

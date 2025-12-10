@@ -72,36 +72,29 @@ class Post extends Model
             return $query;
         }
 
-        $input = str_replace('!', '', $input);
+        // Remove problematic characters that would make tsquery parsing fail
+        $sanitized = preg_replace('/[^\p{L}\p{N}\s]+/u', ' ', $input);
+        $sanitized = trim(preg_replace('/\s+/u', ' ', $sanitized));
 
-        // $wordCount = str_word_count($input);
+        if ($sanitized === '') {
+            return $query;
+        }
 
-        // if ($wordCount > 1) {
-        // return $query->whereRaw("search_vector @@ phraseto_tsquery('english', ?)", [$input])
-        //     ->orderByRaw("ts_rank(search_vector, phraseto_tsquery('english', ?)) DESC", [$input]);
-        // }
+        $tokens = preg_split('/\s+/u', $sanitized, -1, PREG_SPLIT_NO_EMPTY);
 
-        $searchTerms = collect(explode(' ', trim($input)))
-        ->map(fn($term) => trim($term) . ':*')
-        ->filter()
-        ->implode(' & ');
+        $searchTerms = collect($tokens)
+            ->map(fn($term) => $term . ':*')
+            ->implode(' & ');
 
-        // return $query->whereRaw("search_vector @@ to_tsquery('english', ?)", [$searchTerms])
-        //     ->orderByRaw("ts_rank(search_vector, to_tsquery('english', ?)) DESC", [$searchTerms]);        
+        $phrase = $sanitized;
 
-        $query = $query->whereRaw(
-            "(search_vector @@ websearch_to_tsquery('english', ?) OR search_vector @@ websearch_to_tsquery('english', ?))",
-            [$searchTerms, $input]
-        );
+        $where = "(search_vector @@ phraseto_tsquery('english', ?) OR search_vector @@ to_tsquery('english', ?))";
+        $order = "GREATEST(
+            COALESCE(ts_rank(search_vector, phraseto_tsquery('english', ?)), 0),
+            COALESCE(ts_rank(search_vector, to_tsquery('english', ?)), 0)
+        ) DESC";
 
-        $query = $query->orderByRaw(
-            "GREATEST(
-                COALESCE(ts_rank(search_vector, websearch_to_tsquery('english', ?)), 0),
-                COALESCE(ts_rank(search_vector, websearch_to_tsquery('english', ?)), 0)
-            ) DESC",
-            [$searchTerms, $input]
-        );
-
-        return $query;
+        return $query->whereRaw($where, [$phrase, $searchTerms])
+            ->orderByRaw($order, [$phrase, $searchTerms]);
     }
 }

@@ -52,7 +52,6 @@
                         {{ session('status') }}
                     </div>
                 @endif
-
                 @yield('content')
             </section>
         </main>

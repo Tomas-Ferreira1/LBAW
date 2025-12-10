@@ -11,7 +11,7 @@
                     {{-- <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mb-2 avatar-80">
                         <span class="text-white fs-3">{{ substr($post->author->name, 0, 1) }}</span>
                     </div> --}}
-                    <img src="https://ui-avatars.com/api/?name={{ urlencode($post->author->name) }}&background=random&size=150" class="rounded-circle avatar-80 mb-2">
+                    <img src="{{ $post->author->getProfilePicture() }}" class="rounded-circle avatar-80 mb-2">
                 @endif
             </a>
             
@@ -59,13 +59,13 @@
                     </a>
                     @auth
                         <div class="d-flex align-items-center">
-                            <button class="btn btn-link text-secondary p-0 text-decoration-none me-1" title="Upvote">
+                            <button class="btn btn-link text-secondary p-0 text-decoration-none me-1" title="Upvote" hidden>
                                 <i class="bi bi-caret-up-fill fs-4"></i>
                             </button>
                         
-                            <span class="fw-bold mx-2 text-dark">{{ $post->rating }}</span>
+                            <span class="fw-bold mx-2 text-dark" hidden>{{ $post->rating }}</span>
                         
-                            <button class="btn btn-link text-secondary p-0 text-decoration-none ms-1" title="Downvote">
+                            <button class="btn btn-link text-secondary p-0 text-decoration-none ms-1" title="Downvote" hidden>
                                 <i class="bi bi-caret-down-fill fs-4"></i>
                             </button>
                         </div>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'My Profile')
+@section('title', '$user->name Profile')
 
 @section('content')
 
@@ -9,23 +9,50 @@
 <div class="profile-wrapper">
 
     <div class="profile-header-card">
-        @can('update', $user)
-            <div class="profile-actions">
+        <div class="profile-actions">
+            @can('update', $user)
                 <a href="{{ route('profile.edit', $user -> id)}}" class="btn btn-outline-primary profile-action-btn">
                     <i class="bi bi-pencil-square"></i> Edit Profile
                 </a>
-        @endcan
-        @can('delete', $user)
-            <button type="button" class="btn btn-outline-danger profile-action-btn">
-                <i class="bi bi-trash"></i> Delete
-            </button>
-        </div>
-        @endcan
+            @endcan
+            @can('delete', $user)
+                <form action="{{ route('profile.delete', $user->id) }}" method="POST" class="d-inline"
+                    onsubmit="return confirm('Are you sure you want to delete this account? This action cannot be undone.');">
+                    @csrf
+                    @method('DELETE')
 
-        <img src="https://ui-avatars.com/api/?name={{ urlencode($user->name) }}&background=random&size=150" 
+                    <button type="submit" class="btn btn-outline-danger profile-action-btn">
+                        <i class="bi bi-trash"></i> Delete
+                    </button>
+                </form>
+            @endcan
+        </div>
+        <img src="{{ $user->getProfilePicture() }}" 
              alt="{{ $user->name }}" 
              class="profile-avatar">
-        
+
+        @can('unfollow', $user)
+            <div class="mb-2">
+                <form method="POST" action="{{ route('profile.unfollow', $user->id) }}" class="d-inline">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-outline-danger profile-action-btn">
+                        <i class="bi bi-person-fill-x"></i> Unfollow
+                    </button>
+                </form>
+            </div>
+        @endcan
+        @can( 'follow', $user)
+            <div class="mb-2">
+                <form method="POST" action="{{ route('profile.follow', $user->id) }}" class="d-inline">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-primary profile-action-btn">
+                        <i class="bi bi-person-fill-add"></i> Follow
+                    </button>
+                </form>
+            </div>
+        @endcan
+
         <h1 class="mb-2">{{ $user->name }}</h1>
         
         <div class="profile-reputation">

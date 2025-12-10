@@ -45,7 +45,7 @@ class ProfilePolicy
      */
     public function delete(User $user, User $model): bool
     {
-        return $user->id === $model->id;
+        return $user->id === $model->id || $user->isadmin;
     }
 
     /**
@@ -62,5 +62,23 @@ class ProfilePolicy
     public function forceDelete(User $user, User $model): bool
     {
         return false;
+    }
+
+    /**
+     * Determine whether the user can follow the model.
+     */
+    public function follow(User $user, User $model): bool
+    {
+        if ($user->id === $model->id) return false;
+
+        return !$user->following()->where('followed_id', $model->id)->exists();
+    }
+
+    /**
+     * Determine whether the user can unfollow the model.
+     */
+    public function unfollow(User $user, User $model): bool
+    {
+        return $user->following()->where('followed_id', $model->id)->exists();
     }
 }

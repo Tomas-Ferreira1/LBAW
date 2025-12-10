@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let searchTimeout;
 
     const updateFeed = async (url) => {
+        if (!postsContainer) return;
         postsContainer.style.opacity = "0.5";
 
         try {
@@ -28,20 +29,45 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    searchInput.addEventListener("input", () => {
-        clearTimeout(searchTimeout);
+    if (searchInput) {
+        searchInput.addEventListener("input", () => {
+            clearTimeout(searchTimeout);
 
-        searchTimeout = setTimeout(() => {
-            const params = new URLSearchParams(window.location.search);
-            const searchTerm = searchInput.value.trim();
+            searchTimeout = setTimeout(() => {
+                const params = new URLSearchParams(window.location.search);
+                const searchTerm = searchInput.value.trim();
 
-            if (searchTerm) params.set("search", searchTerm);
-            else params.delete("search");
+                if (searchTerm) params.set("search", searchTerm);
+                else params.delete("search");
 
-            params.delete("page");
+                params.delete("page");
 
-            const newUrl = `${window.location.pathname}?${params.toString()}`;
-            updateFeed(newUrl);
-        }, 300);
+                const newUrl = `${window.location.pathname}?${params.toString()}`;
+                updateFeed(newUrl);
+            }, 300);
+        });
+    }
+
+    document.addEventListener('click', function(e) {
+        const editToggle = e.target.closest && e.target.closest('.btn-edit-toggle');
+        if (editToggle) {
+            const id = editToggle.dataset.id;
+            const form = document.getElementById('comment-edit-form-' + id);
+            const display = document.getElementById('comment-text-' + id);
+            if (!form || !display) return;
+            form.classList.toggle('d-none');
+            display.style.display = form.classList.contains('d-none') ? '' : 'none';
+            return;
+        }
+
+        const cancelBtn = e.target.closest && e.target.closest('.btn-cancel-edit');
+        if (cancelBtn) {
+            const id = cancelBtn.dataset.id;
+            const form = document.getElementById('comment-edit-form-' + id);
+            const display = document.getElementById('comment-text-' + id);
+            if (!form || !display) return;
+            form.classList.add('d-none');
+            display.style.display = '';
+        }
     });
 });
