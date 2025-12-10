@@ -20,7 +20,7 @@
                 
                 <div class="mb-4">
                     <h5 class="fw-bold text-dark mb-1">Email Us</h5>
-                    <p class="text-muted mb-0">support@newsync.lbaw.pt</p>
+                    <p class="text-muted mb-0">lbaw2584@fe.up.pt</p>
                 </div>
 
                 <div class="mb-4">
