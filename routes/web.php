@@ -19,6 +19,7 @@ Use App\Http\Controllers\ResetPasswordController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::view('/about', 'pages.about_us')->name('about');
+Route::view('/contacts', 'pages.contacts')->name('contacts');
 
 Route::middleware('auth')->group(function () {
 

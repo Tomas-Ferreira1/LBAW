@@ -18,10 +18,7 @@
                     </li>
                     
                     <li class="mb-2">
-                        <a href="#">
-                            Contacts 
-                            <span class="badge bg-secondary opacity-50 fst-italic ms-1" style="font-size: 0.6em;"></span>
-                        </a>
+                        <a href="{{ route('contacts') }}">Contacts</a>
                     </li>
 
                     <li class="mb-2">
