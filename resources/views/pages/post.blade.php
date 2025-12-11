@@ -39,7 +39,11 @@
         <div class="d-flex gap-2">
             
             @can('interact', $post)
-                <button class="btn btn-outline-danger" title="Report Post" hidden>
+                <button class="btn btn-outline-danger" title="Report Post"
+                        data-bs-toggle="modal" 
+                        data-bs-target="#reportModal"
+                        data-id="{{ $post->id }}" 
+                        data-type="post">
                     <i class="bi bi-flag-fill"></i>
                 </button>
             @endcan

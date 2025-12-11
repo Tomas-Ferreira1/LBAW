@@ -14,6 +14,7 @@
         @stack('styles')
 
         <script src="{{ asset('js/app.js') }}" defer></script>
+        <script src="{{ asset('js/report.js') }}" defer></script>
         @stack('scripts')
         
     </head>
@@ -53,9 +54,20 @@
                         {{ session('status') }}
                     </div>
                 @endif
+
+                @if (session('success'))
+                <div class="alert alert-success m-3">
+                    {{ session('success') }}
+                </div>
+                @endif
+
                 @yield('content')
             </section>
         </main>
         @include('partials.footer')
+
+        @include('partials.report_modal')
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

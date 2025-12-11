@@ -2,21 +2,36 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Report extends Model
 {
-    public $timestamps = false;
+    use HasFactory;
 
-    public function userReport(): BelongsTo
-    {
-        return $this->belongsTo(User::class);
+    protected $table = 'report'; 
+
+    public $timestamps = false; 
+
+    protected $fillable = [
+        'description', 
+        'reportstatus', 
+        'reporttype', 
+        'user_id', 
+        'post_reported_id', 
+        'user_reported_id',
+        'datetime'
+    ];
+
+    public function reporter() {
+        return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function notifications(): HasMany
-    {
-        return $this->hasMany(Notification::class, 'report_notify_id');
+    public function post() {
+        return $this->belongsTo(Post::class, 'post_reported_id');
+    }
+
+    public function reportedUser() {
+        return $this->belongsTo(User::class, 'user_reported_id');
     }
 }

@@ -14,6 +14,7 @@ use App\Http\Controllers\VoteController;
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\MailController;
 Use App\Http\Controllers\ResetPasswordController;
+use App\Http\Controllers\ReportController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -63,6 +64,8 @@ Route::middleware('auth')->group(function () {
         Route::put('/vote/{id}', 'update')->name('vote.update');
         Route::delete('/vote/{id}', 'destroy')->name('vote.delete');
     });
+
+    Route::post('/report', [ReportController::class, 'store'])->name('report.store');
 });
 
 Route::middleware('guest')->group(function () {
