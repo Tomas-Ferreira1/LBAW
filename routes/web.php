@@ -49,6 +49,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/comment', 'store')->name('comment.store');
         Route::put('/comment/{id}', 'update')->name('comment.update');
         Route::delete('/comment/{id}', 'destroy')->name('comment.delete');
+        Route::get('/comment/{id}/text', 'getText')->name('comment.getText');
     });
 
     Route::controller(VoteController::class)->group(function () {
