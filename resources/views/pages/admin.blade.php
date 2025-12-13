@@ -49,7 +49,7 @@
 
                                 <td>
                                     @if ($user->id !== auth()->id())
-                                        <form action="{{ route('admin.block', $user->id) }}" method="POST" class="d-inline">
+                                        <form action="{{ route('admin.block', $user) }}" method="POST" class="d-inline">
                                             @csrf
                                             @method('PATCH')
                                             <button class="btn btn-sm {{ $user->isblocked ? 'btn-success' : 'btn-warning' }}" title="{{ $user->isblocked ? 'Unblock user' : 'Block user' }}">
