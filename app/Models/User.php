@@ -88,4 +88,21 @@ class User extends Authenticatable
             return $photo;
         return "https://ui-avatars.com/api/?name=" . urlencode($this->name) . "&background=random&size=150";
     }
+
+    public function toggleBlocked()
+    {
+        $this->isblocked = ! $this->isblocked;
+        $this->save();
+    }
+
+    public function deleteAccount()
+    {
+        $this->update([
+            'name' => 'deleted_user_' . $this->id,
+            'email' => null,
+            'password' => null,
+            'profilepicture' => null,
+        ]);
+
+    }
 }
