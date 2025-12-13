@@ -35,22 +35,15 @@ class AdminController extends Controller
         return redirect()->route('admin.show')->with('status', $status);
     }
 
-    public function destroy($id)
+    public function destroy(User $user)
     {
         Gate::authorize('access-admin');
-
-        $user = User::findOrFail($id);
         
         if ($user->profilepicture && Storage::disk('Images')->exists('images/profile/' . $user->profilepicture)) {
             Storage::disk('Images')->delete('images/profile/' . $user->profilepicture);
         }
 
-        $user->name = 'deleted_user_' . $user->id;
-        $user->email = null;
-        $user->password = null;
-        $user->profilepicture = null;
-
-        $user->save();
+        $user->deleteAccount();
 
         return redirect()->route('admin.show')->with('status', 'User deleted successfully.');
     }

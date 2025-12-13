@@ -11,12 +11,12 @@
     <div class="profile-header-card">
         <div class="profile-actions">
             @can('update', $user)
-                <a href="{{ route('profile.edit', $user -> id)}}" class="btn btn-outline-primary profile-action-btn">
+                <a href="{{ route('profile.edit', $user)}}" class="btn btn-outline-primary profile-action-btn">
                     <i class="bi bi-pencil-square"></i> Edit Profile
                 </a>
             @endcan
             @can('delete', $user)
-                <form action="{{ route('profile.delete', $user->id) }}" method="POST" class="d-inline"
+                <form action="{{ route('profile.delete', $user) }}" method="POST" class="d-inline"
                     onsubmit="return confirm('Are you sure you want to delete this account? This action cannot be undone.');">
                     @csrf
                     @method('DELETE')

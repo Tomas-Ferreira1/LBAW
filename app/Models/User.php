@@ -94,4 +94,15 @@ class User extends Authenticatable
         $this->isblocked = ! $this->isblocked;
         $this->save();
     }
+
+    public function deleteAccount()
+    {
+        $this->update([
+            'name' => 'deleted_user_' . $this->id,
+            'email' => null,
+            'password' => null,
+            'profilepicture' => null,
+        ]);
+
+    }
 }

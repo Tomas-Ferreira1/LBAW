@@ -32,7 +32,7 @@
                     </a>
                 @endcan
                 @auth
-                    <a href="{{ route('profile.show', Auth::user()->id) }}" class="fw-bold text-purple text-decoration-none me-2">
+                    <a href="{{ route('profile.show', Auth::user()) }}" class="fw-bold text-purple text-decoration-none me-2">
                         {{ Auth::user()->name }}
                     </a>
                     <a class="btn btn-outline-purple" href="{{ route('logout') }}">Logout</a>
