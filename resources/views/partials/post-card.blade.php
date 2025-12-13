@@ -16,7 +16,7 @@
             </a>
             
             <span class="text-center small mb-2">Posted by<br>
-                <a href="{{ route('profile.show', $post->author_id) }}" class="text-decoration-none text-dark fw-bold">
+                <a href="{{ route('profile.show', $post->author) }}" class="text-decoration-none text-dark fw-bold">
                     {{ $post->author->name }}
                 </a>
             </span>

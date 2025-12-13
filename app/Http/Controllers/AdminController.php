@@ -24,40 +24,26 @@ class AdminController extends Controller
         return view('pages.admin', compact('users'));
     }
 
-    public function blockOrUnblock($id)
+    public function blockOrUnblock(User $user)
     {
         Gate::authorize('access-admin');
 
-        $user = User::findOrFail($id);
+        $user->toggleBlocked();
 
-        if ($user->isblocked) {
-            $user->isblocked = false;
-            $user->save();
+        $status = $user->isblocked ? 'User blocked successfully.' : 'User unblocked successfully.';
 
-            return redirect()->route('admin.show')->with('status', 'User unblocked successfully.');
-        }
-
-        $user->isblocked = true;
-        $user->save();
-        return redirect()->route('admin.show')->with('status', 'User blocked successfully.');
+        return redirect()->route('admin.show')->with('status', $status);
     }
 
-    public function destroy($id)
+    public function destroy(User $user)
     {
         Gate::authorize('access-admin');
-
-        $user = User::findOrFail($id);
         
         if ($user->profilepicture && Storage::disk('Images')->exists('images/profile/' . $user->profilepicture)) {
             Storage::disk('Images')->delete('images/profile/' . $user->profilepicture);
         }
 
-        $user->name = 'deleted_user_' . $user->id;
-        $user->email = null;
-        $user->password = null;
-        $user->profilepicture = null;
-
-        $user->save();
+        $user->deleteAccount();
 
         return redirect()->route('admin.show')->with('status', 'User deleted successfully.');
     }
