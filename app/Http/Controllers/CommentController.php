@@ -97,4 +97,11 @@ class CommentController extends Controller
         }        
         return redirect()->route('post.show', $comment->post_id)->with('success', 'Comment deleted.');
     }
+
+    public function getText($id)
+    {
+        $comment = Comment::findOrFail($id);
+        $this->authorize('update', $comment);
+        return response()->json(['text' => $comment->text]);
+    }
 }

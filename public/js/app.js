@@ -48,13 +48,31 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    document.addEventListener('click', function(e) {
+    document.addEventListener('click', async function(e) {
         const editToggle = e.target.closest && e.target.closest('.btn-edit-toggle');
         if (editToggle) {
             const id = editToggle.dataset.id;
             const form = document.getElementById('comment-edit-form-' + id);
             const display = document.getElementById('comment-text-' + id);
             if (!form || !display) return;
+
+            if (form.classList.contains('d-none')) {
+                try {
+                    const response = await fetch(`/comment/${id}/text`);
+                    if (!response.ok) {
+                        console.error('Failed to fetch comment text');
+                        return;
+                    }
+                    const data = await response.json();
+                    const textarea = form.querySelector('textarea');
+                    if (textarea) {
+                        textarea.value = data.text;
+                    }
+                } catch (error) {
+                    console.error('Error fetching comment text:', error);
+                }
+            }
+
             form.classList.toggle('d-none');
             display.style.display = form.classList.contains('d-none') ? '' : 'none';
             return;
