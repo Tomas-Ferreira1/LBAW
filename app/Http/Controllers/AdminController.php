@@ -10,19 +10,27 @@ use App\Models\User;
 class AdminController extends Controller
 {
 
-    public function show()
+    public function show(Request $request)
     {
-
         Gate::authorize('access-admin');
-        
+
+        $search = $request->input('search');
+
         $users = User::query()
             ->whereNotNull('email')
+            ->when($search, fn($q) => $q->where('email', 'ILIKE', "%{$search}%"))
             ->orderBy('name')
             ->paginate(10)
             ->withQueryString();
 
+        if ($request->ajax()) {
+            return view('partials.admin-users-table', compact('users'))->render();
+        }
+
         return view('pages.admin', compact('users'));
     }
+
+
 
     public function blockOrUnblock($id)
     {
