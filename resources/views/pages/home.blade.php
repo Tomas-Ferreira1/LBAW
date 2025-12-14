@@ -25,7 +25,7 @@
         @auth
             <div class="d-flex mb-3 gap-2">
                 <a class="btn btn-primary" href="{{ route('post.create') }}">Create Post</a>
-                <a class="btn btn-success" href="{{ route('tag.propose') }}">Propose Topic</a>
+                <a class="btn btn-primary" href="{{ route('tag.propose') }}">Propose Topic</a>
             </div>
         @endauth
 

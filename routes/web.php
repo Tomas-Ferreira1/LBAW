@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\TagController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\VoteController;
@@ -55,6 +56,11 @@ Route::middleware(['auth', UserBlocked::class])->group(function () {
         Route::get('/admin/tags', 'showTags')->name('admin-tags.show');
         Route::patch('/admin/tags/approve/{tag}', 'approveTags')->name('admin-tags.approve');
         Route::delete('/admin/tags/reject/{tag}', 'rejectTag')->name('admin-tags.reject');
+    });
+
+    Route::controller(TagController::class) -> group(function () {
+        Route::get('/tags/propose', 'create')->name('tag.propose');
+        Route::post('/tags/propose', 'store')->name('tag.store');
     });
 
     Route::controller(CommentController::class)->group(function () {
