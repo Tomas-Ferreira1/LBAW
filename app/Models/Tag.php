@@ -10,13 +10,21 @@ class Tag extends Model
     protected $table = "tag";
     public $timestamps = false;
 
+    protected $fillable = [
+        'name',
+        'status',
+    ];
+
+    protected $attributes = [
+        'status' => 'pending',
+    ];
+
 
     public function tagFollower(): BelongsToMany
     {
         return $this->belongsToMany(User::class);
     }
 
-    //Many to Many relation with posts
     public function posts(): BelongsToMany
     {
         return $this->belongsToMany(Post::class);

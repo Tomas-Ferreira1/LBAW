@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\UserBlocked;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\LoginController;
@@ -22,7 +23,7 @@ Route::view('/about', 'pages.about_us')->name('about');
 Route::view('/contacts', 'pages.contacts')->name('contacts');
 Route::view('/features', 'pages.features')->name('features');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', UserBlocked::class])->group(function () {
 
     Route::controller(ProfileController::class)->group(function () {
         Route::get('/users/{user}', 'show')->name('profile.show');
