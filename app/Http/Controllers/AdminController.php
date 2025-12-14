@@ -6,11 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use App\Models\User;
+use App\Models\Tag;
 
 class AdminController extends Controller
 {
 
-    public function show(Request $request)
+    public function showUsers(Request $request)
     {
         Gate::authorize('access-admin');
 
@@ -27,8 +28,30 @@ class AdminController extends Controller
             return view('partials.admin-users-table', compact('users'))->render();
         }
 
-        return view('pages.admin', compact('users'));
+        return view('pages.admin-user-manage', compact('users'));
     }
+
+    public function showTags(Request $request)
+    {
+        Gate::authorize('access-admin');
+
+        $search = $request->input('search');
+
+        $tags = Tag::query()
+            ->when($search, fn ($q) =>
+                $q->where('name', 'ILIKE', "%{$search}%")
+            )
+            ->orderBy('name')
+            ->paginate(7)
+            ->withQueryString();
+
+        if ($request->ajax()) {
+            return view('partials.admin-tags-table', compact('tags'))->render();
+        }
+
+        return view('pages.admin-tag-manage', compact('tags'));
+    }
+
 
     public function blockOrUnblock(User $user)
     {
@@ -52,5 +75,21 @@ class AdminController extends Controller
         $user->deleteAccount();
 
         return redirect()->route('admin.show')->with('status', 'User deleted successfully.');
+    }
+
+    public function approveTags(Tag $tag) {
+        Gate::authorize('access-admin');
+
+        $tag->approve();
+
+        return redirect()->route('admin-tags.show')->with('status', 'Tag approved successfully.');
+    }
+
+    public function rejectTags(Tag $tag) {
+        Gate::authorize('access-admin');
+
+        $tag->reject();
+
+        return redirect()->route('admin-tags.show')->with('status', 'Tag rejected successfully.');
     }
 }

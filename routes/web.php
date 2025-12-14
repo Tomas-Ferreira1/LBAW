@@ -48,9 +48,13 @@ Route::middleware(['auth', UserBlocked::class])->group(function () {
     });
 
     Route::controller(AdminController::class)->group(function () {
-        Route::get('/admin', 'show')->name('admin.show');
-        Route::patch('/admin/block/{user}', 'blockOrUnblock')->name('admin.block');
-        Route::delete('/admin/delete/{user}', 'destroy')->name('admin.delete');
+        Route::get('/admin/users', 'showUsers')->name('admin-users.show');
+        Route::patch('/admin/users/block/{user}', 'blockOrUnblock')->name('admin-users.block');
+        Route::delete('/admin/users/delete/{user}', 'destroy')->name('admin-users.delete');
+
+        Route::get('/admin/tags', 'showTags')->name('admin-tags.show');
+        Route::patch('/admin/tags/approve/{tag}', 'approveTags')->name('admin-tags.approve');
+        Route::delete('/admin/tags/reject/{tag}', 'rejectTag')->name('admin-tags.reject');
     });
 
     Route::controller(CommentController::class)->group(function () {

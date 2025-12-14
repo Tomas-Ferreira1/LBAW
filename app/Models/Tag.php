@@ -29,4 +29,15 @@ class Tag extends Model
     {
         return $this->belongsToMany(Post::class);
     }
+
+    public function approve()
+    {
+        $this->status = 'approved';
+        $this->save();
+    }
+
+    public function reject()
+    {
+        $this->delete();
+    }
 }

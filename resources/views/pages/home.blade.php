@@ -23,10 +23,12 @@
         @endif
 
         @auth
-            <div>
-                <a class="btn btn-primary mb-3 ml-auto" href="{{ route('post.create') }}">Create Post</a>
+            <div class="d-flex mb-3 gap-2">
+                <a class="btn btn-primary" href="{{ route('post.create') }}">Create Post</a>
+                <a class="btn btn-success" href="{{ route('tag.propose') }}">Propose Topic</a>
             </div>
         @endauth
+
 
 
         <div class="row">

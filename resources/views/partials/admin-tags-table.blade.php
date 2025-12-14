@@ -1,0 +1,19 @@
+<table class="table table-striped mb-0">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach ($tags as $tag)
+            @include('partials.admin-tags', ['tag' => $tag])
+        @endforeach
+    </tbody>
+</table>
+
+<div class="mt-3">
+    {{ $tags->links() }}
+</div>

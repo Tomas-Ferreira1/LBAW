@@ -21,7 +21,7 @@
 
     <td>
         @if ($user->id !== auth()->id())
-            <form action="{{ route('admin.block', $user->id) }}" method="POST" class="d-inline">
+            <form action="{{ route('admin-users.block', $user) }}" method="POST" class="d-inline">
                 @csrf
                 @method('PATCH')
                 <button class="btn btn-sm {{ $user->isblocked ? 'btn-success' : 'btn-warning' }}" 
@@ -30,7 +30,7 @@
                 </button>
             </form>
 
-            <form action="{{ route('admin.delete', $user->id) }}" method="POST" class="d-inline"
+            <form action="{{ route('admin-users.delete', $user) }}" method="POST" class="d-inline"
                 onsubmit="return confirm('Are you sure you want to delete this account? This action cannot be undone.');">
                 @csrf
                 @method('DELETE')
