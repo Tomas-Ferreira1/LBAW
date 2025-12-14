@@ -28,7 +28,7 @@
 
             <div class="header-actions">
                 @can('access-admin')
-                    <a href="{{ route('admin.show') }}" class="btn btn-outline-warning me-2">
+                    <a href="{{ route('admin-users.show') }}" class="btn btn-outline-warning me-2">
                         Admin Dashboard
                     </a>
                 @endcan
