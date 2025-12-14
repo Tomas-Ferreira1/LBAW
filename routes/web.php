@@ -82,7 +82,7 @@ Route::middleware('guest')->group(function () {
     Route::controller(ResetPasswordController::class)->group(function () {
         Route::get('/forgot-password', 'forgotpasswordForm')->name('password.forgot');
         Route::post('/update-password', 'resetpassword')->name('password.update');
-        Route::get('/reset-password/{email}', 'resetpasswordForm')->name('password.reset');
+        Route::get('/reset-password/{token}', 'resetpasswordForm')->name('password.reset');
     });
 });
 

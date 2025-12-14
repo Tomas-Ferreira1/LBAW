@@ -106,4 +106,10 @@ class User extends Authenticatable
         ]);
 
     }
+
+    public function updatePassword(string $password)
+    {
+        $this->password = $password;
+        $this->save();
+    }
 }
