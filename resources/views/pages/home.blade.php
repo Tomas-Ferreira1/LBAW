@@ -6,28 +6,34 @@
 <div class="container">
     <div class="row" id="home-page">
         <div class="col">     
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+    <div>
         @if($search)
-            <div class="alert alert-light border d-flex justify-content-between align-items-center mb-3">
-                <span>
-                    Results for: <strong>"{{ $search }}"</strong>
+            <div class="alert alert-light border d-flex align-items-center m-0 p-2">
+                <span class="me-3">
+                    Results: <strong>"{{ $search }}"</strong>
                 </span>
                 <a href="{{ route('home') }}" class="btn btn-sm btn-outline-danger">
-                    <i class="bi bi-x-circle"></i> Clean Search
+                    <i class="bi bi-x-circle"></i> Clean
                 </a>
             </div>
         @else
-            <div class="mb-2 mt-2 gap-2 btn-group" role="group" aria-label="Sort">
-                <a href="{{ route('home', ['sort' => 'popular']) }}" class="btn btn-sm... btn-outline-primary {{ $sort == 'popular' ? 'active' : '' }}">Popular</a>
-                <a href="{{ route('home', ['sort' => 'date']) }}" class="btn btn-sm... btn-outline-primary {{ $sort == 'date' ? 'active' : '' }}">New</a>
+            <div class="btn-group" role="group" aria-label="Sort">
+                <a href="{{ route('home', ['sort' => 'popular']) }}" class="btn btn-sm btn-outline-primary {{ $sort == 'popular' ? 'active' : '' }}">Popular</a>
+                <a href="{{ route('home', ['sort' => 'date']) }}" class="btn btn-sm btn-outline-primary {{ $sort == 'date' ? 'active' : '' }}">New</a>
             </div>
         @endif
+    </div>
 
-        @auth
-            <div class="d-flex mb-3 gap-2">
-                <a class="btn btn-primary" href="{{ route('post.create') }}">Create Post</a>
-                <a class="btn btn-primary" href="{{ route('tag.propose') }}">Propose Topic</a>
-            </div>
-        @endauth
+    @auth
+        <div class="d-flex gap-2"> {{-- gap-2 cria o espaço entre os dois botões --}}
+            <a class="btn btn-primary" href="{{ route('post.create') }}">Create Post</a>
+            <a class="btn btn-primary" href="{{ route('tag.propose') }}">Propose Topic</a>
+        </div>
+    @endauth
+
+</div>
 
 
 
