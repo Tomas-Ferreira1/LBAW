@@ -72,7 +72,7 @@
                                 @if(Auth::user()->following->contains($user->id)) 
                                     <form method="POST" action="{{ route('profile.unfollow', $user->id) }}">
                                         @csrf @method('DELETE')
-                                        <button type="submit" class="btn btn-outline-danger w-100">
+                                        <button type="submit" class="btn btn-outline-dark w-100">
                                             <i class="bi bi-person-dash me-2"></i>Unfollow
                                         </button>
                                     </form>
@@ -85,12 +85,12 @@
                                     </form>
                                 @endif
 
-                                <button class="btn btn-sm btn-link text-secondary mt-2 text-decoration-none" 
+                                <button type="button" class="btn btn-outline-danger w-100" 
                                         data-bs-toggle="modal" 
                                         data-bs-target="#reportModal"
                                         data-id="{{ $user->id }}" 
                                         data-type="user">
-                                    <i class="bi bi-flag me-1"></i> Report User
+                                    <i class="bi bi-flag me-2"></i>Report User
                                 </button>
                             @endif
                         @endauth
@@ -134,8 +134,12 @@
 
                             <div class="d-flex align-items-center justify-content-between pt-3 border-top mt-2">
                                 <div class="d-flex gap-3 text-muted small">
-                                    <span title="Votes"><i class="bi bi-hand-thumbs-up me-1"></i> {{ $post->votes_count ?? 0 }}</span>
-                                    <span title="Comments"><i class="bi bi-chat me-1"></i> {{ $post->comments_count ?? 0 }} comments</span>
+                                    <span title="Votes">
+                                        <i class="bi bi-hand-thumbs-up me-1"></i> {{ $post->rating }}
+                                    </span>
+                                    <span title="Comments">
+                                        <i class="bi bi-chat me-1"></i> {{ $post->comments()->count() }} comments
+                                    </span>
                                 </div>
                                 <a href="{{ route('post.show', $post->id) }}" class="fw-bold text-primary text-decoration-none small">
                                     Read Full Story <i class="bi bi-arrow-right ms-1"></i>
@@ -151,7 +155,6 @@
                 @endforelse
             </div>
 
-            {{-- <div class="mt-5 d-flex justify-content-center"> {{ $posts->links() }} </div> --}}
         </div>
     </div>
 </div>
