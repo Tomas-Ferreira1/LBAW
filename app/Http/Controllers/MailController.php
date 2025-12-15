@@ -6,6 +6,7 @@ use Mail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use App\Mail\MailModel;
+use App\Models\PasswordReset;
 use Symfony\Component\Mailer\Exception\TransportException;
 use Exception;
 
@@ -32,10 +33,10 @@ class MailController extends Controller
     
         if (empty($missingVariables)) {
 
-            $encodedEmail = urlencode($request->email);
+            $token = PasswordReset::generateToken($request->email);
 
             $mailData = [
-                'email' => $encodedEmail,
+                'token' => $token,
             ];
 
             try {

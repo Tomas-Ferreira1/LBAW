@@ -11,9 +11,8 @@ use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
 {
-    public function show($id): View
+    public function show(User $user)
     {
-        $user = User::findOrFail($id);
         
         $posts = $user->posts()->orderBy('datetime', 'desc')->get();
         $postsCount = $user->posts()->count();
@@ -29,22 +28,18 @@ class ProfileController extends Controller
         ]);
     }
 
-    public function edit($id): View
+    public function edit(User $user)
     {
-        $user = User::findOrFail($id);
 
         $this->authorize('update', $user);
 
         return view('pages.edit_profile', ['user' => $user]);
     }
 
-    public function update($id, Request $request)
-    {
-        $user = User::findOrFail($id);
-        
+    public function update(User $user, Request $request)
+    {   
         $this->authorize('update', $user);
 
-        // 1. Validação (Removemos a validação da imagem)
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users,email,' . $user->id,
@@ -52,7 +47,7 @@ class ProfileController extends Controller
             'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
-        // 2. Atualizar Texto
+        
         $user->name = $request->input('name');
         $user->email = $request->input('email');
 
@@ -70,21 +65,17 @@ class ProfileController extends Controller
             $user->save();
         }
 
-        // 3. Atualizar Password
         if ($request->filled('password')) {
             $user->password = Hash::make($request->input('password'));
         }
-
-        // (Código de upload de imagem foi removido aqui)
 
         $user->save();
 
         return redirect()->route('profile.show', $user->id)->with('status', 'Profile updated successfully!');
     }
 
-    public function destroy($id)
+    public function destroy(User $user)
     {
-        $user = User::findOrFail($id);
 
         $this->authorize('delete', $user);
 
@@ -94,12 +85,7 @@ class ProfileController extends Controller
             Storage::disk('Images')->delete('images/profile/' . $user->profilepicture);
         }
 
-        $user->name = 'deleted_user_' . $user->id;
-        $user->email = null;
-        $user->password = null;
-        $user->profilepicture = null;
-
-        $user->save();
+        $user->deleteAccount();
 
         return redirect('login')->with('status', 'Account deleted successfully!');
     }

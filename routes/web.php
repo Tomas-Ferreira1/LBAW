@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\UserBlocked;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Auth\LoginController;
@@ -8,12 +9,14 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\TagController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\VoteController;
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\MailController;
 Use App\Http\Controllers\ResetPasswordController;
+use App\Http\Controllers\ReportController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -22,13 +25,13 @@ Route::view('/about', 'pages.about_us')->name('about');
 Route::view('/contacts', 'pages.contacts')->name('contacts');
 Route::view('/features', 'pages.features')->name('features');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', UserBlocked::class])->group(function () {
 
     Route::controller(ProfileController::class)->group(function () {
-        Route::get('/users/{id}', 'show')->name('profile.show');
-        Route::put('/users/{id}', 'update')->name('profile.update');
-        Route::get('/users/{id}/edit', 'edit')->name('profile.edit');
-        Route::delete('/users/{id}', 'destroy')->name('profile.delete');
+        Route::get('/users/{user}', 'show')->name('profile.show');
+        Route::put('/users/{user}', 'update')->name('profile.update');
+        Route::get('/users/{user}/edit', 'edit')->name('profile.edit');
+        Route::delete('/users/{user}', 'destroy')->name('profile.delete');
     });
 
     Route::post('/users/{id}/follow', [FollowController::class, 'store'])->name('profile.follow');
@@ -47,15 +50,25 @@ Route::middleware('auth')->group(function () {
     });
 
     Route::controller(AdminController::class)->group(function () {
-        Route::get('/admin', 'show')->name('admin.show');
-        Route::patch('/admin/block/{id}', 'blockOrUnblock')->name('admin.block');
-        Route::delete('/admin/delete/{id}', 'destroy')->name('admin.delete');
+        Route::get('/admin/users', 'showUsers')->name('admin-users.show');
+        Route::patch('/admin/users/block/{user}', 'blockOrUnblock')->name('admin-users.block');
+        Route::delete('/admin/users/delete/{user}', 'destroy')->name('admin-users.delete');
+
+        Route::get('/admin/tags', 'showTags')->name('admin-tags.show');
+        Route::patch('/admin/tags/approve/{tag}', 'approveTags')->name('admin-tags.approve');
+        Route::delete('/admin/tags/reject/{tag}', 'rejectTag')->name('admin-tags.reject');
+    });
+
+    Route::controller(TagController::class) -> group(function () {
+        Route::get('/tags/propose', 'create')->name('tag.propose');
+        Route::post('/tags/propose', 'store')->name('tag.store');
     });
 
     Route::controller(CommentController::class)->group(function () {
         Route::post('/comment', 'store')->name('comment.store');
         Route::put('/comment/{id}', 'update')->name('comment.update');
         Route::delete('/comment/{id}', 'destroy')->name('comment.delete');
+        Route::get('/comment/{id}/text', 'getText')->name('comment.getText');
     });
 
     Route::controller(VoteController::class)->group(function () {
@@ -63,6 +76,8 @@ Route::middleware('auth')->group(function () {
         Route::put('/vote/{id}', 'update')->name('vote.update');
         Route::delete('/vote/{id}', 'destroy')->name('vote.delete');
     });
+
+    Route::post('/report', [ReportController::class, 'store'])->name('report.store');
 });
 
 Route::middleware('guest')->group(function () {
@@ -80,7 +95,7 @@ Route::middleware('guest')->group(function () {
     Route::controller(ResetPasswordController::class)->group(function () {
         Route::get('/forgot-password', 'forgotpasswordForm')->name('password.forgot');
         Route::post('/update-password', 'resetpassword')->name('password.update');
-        Route::get('/reset-password/{email}', 'resetpasswordForm')->name('password.reset');
+        Route::get('/reset-password/{token}', 'resetpasswordForm')->name('password.reset');
     });
 });
 

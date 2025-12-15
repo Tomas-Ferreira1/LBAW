@@ -14,6 +14,7 @@
         @stack('styles')
 
         <script src="{{ asset('js/app.js') }}" defer></script>
+        <script src="{{ asset('js/report.js') }}" defer></script>
         @stack('scripts')
         
     </head>
@@ -27,12 +28,12 @@
 
             <div class="header-actions">
                 @can('access-admin')
-                    <a href="{{ route('admin.show') }}" class="btn btn-outline-warning me-2">
+                    <a href="{{ route('admin-users.show') }}" class="btn btn-outline-warning me-2">
                         Admin Dashboard
                     </a>
                 @endcan
                 @auth
-                    <a href="{{ route('profile.show', Auth::user()->id) }}" class="fw-bold text-purple text-decoration-none me-2">
+                    <a href="{{ route('profile.show', Auth::user()) }}" class="fw-bold text-purple text-decoration-none me-2">
                         {{ Auth::user()->name }}
                     </a>
                     <a class="btn btn-outline-purple" href="{{ route('logout') }}">Logout</a>
@@ -53,9 +54,20 @@
                         {{ session('status') }}
                     </div>
                 @endif
+
+                @if (session('success'))
+                <div class="alert alert-success m-3">
+                    {{ session('success') }}
+                </div>
+                @endif
+
                 @yield('content')
             </section>
         </main>
         @include('partials.footer')
+
+        @include('partials.report_modal')
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     </body>
 </html>

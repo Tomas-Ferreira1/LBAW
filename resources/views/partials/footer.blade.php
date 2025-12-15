@@ -24,10 +24,6 @@
                     <li class="mb-2">
                         <a href="{{ route('features') }}">Features</a>
                     </li>
-                    
-                    <li class="mb-2">
-                        <a href="#">Help Center</a>
-                    </li>
                 </ul>
             </div>
 

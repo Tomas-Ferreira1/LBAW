@@ -5,9 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use App\Http\Controllers\FileController;
+use Illuminate\Support\Facades\Storage;
 
 class User extends Authenticatable
 {
@@ -83,9 +84,32 @@ class User extends Authenticatable
     }
 
     public function getProfilePicture() {
-        $photo = FileController::get('profile', $this->id);
-        if ($photo)
-            return $photo;
+        if ($this->profilepicture && Storage::disk('Images')->exists('images/profile/' . $this->profilepicture)) {
+            return Storage::disk('Images')->url('images/profile/' . $this->profilepicture);
+        }
         return "https://ui-avatars.com/api/?name=" . urlencode($this->name) . "&background=random&size=150";
+    }
+
+    public function toggleBlocked()
+    {
+        $this->isblocked = ! $this->isblocked;
+        $this->save();
+    }
+
+    public function deleteAccount()
+    {
+        $this->update([
+            'name' => 'deleted_user_' . $this->id,
+            'email' => null,
+            'password' => null,
+            'profilepicture' => null,
+        ]);
+
+    }
+
+    public function updatePassword(string $password)
+    {
+        $this->password = $password;
+        $this->save();
     }
 }
