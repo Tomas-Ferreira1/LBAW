@@ -23,15 +23,15 @@ class TagController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:20|unique:tags,name',
+            'name' => 'required|string|max:255|unique:tag,name',
         ]);
 
-        $tag = Tag::create([
+        Tag::create([
             'name' => $validated['name'],
             'status' => 'pending',
         ]);
 
-        return redirect()->back()->with('success', 'Topic proposed successfully!');
+        return back()->with('success', 'Topic proposed successfully! It is pending approval.');
     }
 
 }
