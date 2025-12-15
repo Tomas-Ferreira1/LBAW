@@ -117,12 +117,10 @@ class Post extends Model
 
     public function scopeApplySorting($query, ?string $sort, ?string $search): void
     {
-        // Only apply sorting if no search term is present
         if (!$search) {
             if ($sort === 'popular') {
                 $query->orderBy('rating', 'desc');
             } else {
-                // Default to date sorting
                 $query->orderBy('datetime', 'desc');
             }
         }

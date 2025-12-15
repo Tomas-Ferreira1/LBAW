@@ -41,7 +41,6 @@
                     @endforelse
                     
                     <div class="d-flex justify-content-center mt-4 mb-5">
-                        {{ $posts->links() }}
                     </div>
                 </div>
             </div>

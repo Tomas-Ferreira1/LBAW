@@ -12,12 +12,13 @@ class HomeController extends Controller
     {
         $search = $request->query('search');
         $sort = $request->query('sort', 'date');
+        $tag = $request->query('tag');
 
         $postsQuery = Post::query();
 
         $postsQuery->activeWithRelations()
             ->byTag($request->query('tag'))
-            ->search($search)
+            ->FullTextSearch($search)
             ->applySorting($sort, $search);
 
         $posts = $postsQuery->paginate(10)->withQueryString();

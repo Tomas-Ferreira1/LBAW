@@ -10,7 +10,8 @@
                 <div class="input-group">
                     <input class="form-control" type="search" name="search" id="search-input" 
                         placeholder="Search posts..." 
-                        value="{{ request('search') }}"> 
+                        value="{{ request('search') }}">
+                    <input type="hidden" name="tag" value="{{ request('tag') }}">
                     <button class="btn btn-primary" type="submit">
                         <i class="bi bi-search"></i>
                     </button>
@@ -21,7 +22,7 @@
                 <div class="d-flex gap-2 overflow-x-auto" style="scrollbar-width: none; -ms-overflow-style: none;">
                 @if(isset($tags))
                     @foreach($tags as $tag)
-                        <a href="{{ route('home', ['tag' => $tag->name]) }}" 
+                        <a href="{{ route('home', ['tag' => $tag->name, 'search' => request('search')]) }}" 
                         class="btn btn-sm {{ request('tag') == $tag->name ? 'btn-primary' : 'btn-outline-secondary' }} rounded-pill text-nowrap">
                             {{ $tag->name }}
                         </a>
