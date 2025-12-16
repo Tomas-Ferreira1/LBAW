@@ -34,7 +34,8 @@ document.addEventListener("DOMContentLoaded", () => {
             clearTimeout(searchTimeout);
 
             searchTimeout = setTimeout(() => {
-                const params = new URLSearchParams(window.location.search);
+                const url = new URL(window.location.href);
+                const params = url.searchParams;
                 const searchTerm = searchInput.value.trim();
                 const tag = params.get("tag");
 
@@ -46,15 +47,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 params.delete("page");
 
-                const newUrl = `${
-                    window.location.pathname
-                }?${params.toString()}`;
-                updateFeed(newUrl);
+                updateFeed(url.toString());
             }, 800);
         });
     }
-
-    //when tag is selected I set the variables of search
 
     document.addEventListener("click", async function (e) {
         const editToggle =
@@ -99,5 +95,28 @@ document.addEventListener("DOMContentLoaded", () => {
             form.classList.add("d-none");
             display.style.display = "";
         }
+    });
+});
+
+//when tag is selected I set the variables of search
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("search-input");
+    const tagLinks = document.querySelectorAll('.d-flex.gap-2 a[href*="tag="]');
+
+    tagLinks.forEach((link) => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            console.log("Tag link clicked(Before):", this.href);
+            const url = new URL(this.href);
+            const currentSearchValue = searchInput.value.trim();
+
+            if (currentSearchValue) {
+                url.searchParams.set("search", currentSearchValue);
+            } else {
+                url.searchParams.delete("search");
+            }
+            console.log("Tag link clicked(After):", this.href);
+            window.location.href = url.toString();
+        });
     });
 });
