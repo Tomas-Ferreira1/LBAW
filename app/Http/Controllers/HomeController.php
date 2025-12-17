@@ -27,7 +27,7 @@ class HomeController extends Controller
             return response()->view('partials.posts-list', compact('posts'));
         }
 
-        $tags = Tag::get();
+        $tags = Tag::approvedTags();
 
         return view('pages.home', compact('posts', 'sort', 'search', 'tags'));
     }

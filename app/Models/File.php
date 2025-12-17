@@ -72,4 +72,26 @@ class File extends Model
                 return null;
         }
     }
+
+    public static function deleteFile(string $type, int $id)
+    {
+        if (!self::isValidType($type)) {
+            return false;
+        }
+
+        $model = self::getModelInstance($type, $id);
+        if (!$model) {
+            return false;
+        }
+
+        $fileName = $model->{self::getForeignKeyName($type)};
+        if ($fileName && Storage::disk(self::$diskName)->exists('images/' . $type . '/' . $fileName)) {
+            Storage::disk(self::$diskName)->delete('images/' . $type . '/' . $fileName);
+            $model->{self::getForeignKeyName($type)} = null;
+            $model->save();
+            return true;
+        }
+
+        return false;
+    }
 }

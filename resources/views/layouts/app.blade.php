@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>NewSync</title>
 
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
         <link rel="stylesheet" href="{{ asset('css/app.css') }}">
@@ -20,31 +19,31 @@
     </head>
     <body class="d-flex flex-column min-vh-100">
         
-        {{-- HEADER (Fora do main para ocupar a largura toda) --}}
-        <header class="d-flex justify-content-between align-items-center p-3 border-bottom">
-            <h1 class="m-0">
-                <a href="{{ url('/') }}" class="text-decoration-none text-dark">{{ config('app.name', 'NewSync') }}</a>
-            </h1>
+    <header class="d-flex align-items-center p-3 border-bottom position-relative">
 
-            <div class="header-actions">
-                @can('access-admin')
-                    <a href="{{ route('admin-users.show') }}" class="btn btn-outline-warning me-2">
-                        Admin Dashboard
-                    </a>
-                @endcan
-                @auth
-                    <a href="{{ route('profile.show', Auth::user()) }}" class="fw-bold text-purple text-decoration-none me-2">
-                        {{ Auth::user()->name }}
-                    </a>
-                    <a class="btn btn-outline-purple" href="{{ route('logout') }}">Logout</a>
-                @endauth
+        <h1 class="m-0 position-absolute start-50 translate-middle-x">
+            <a href="{{ url('/') }}" class="text-decoration-none text-dark">{{ config('app.name', 'NewSync') }}</a>
+        </h1>
 
-                @guest
-                    <a href="{{ route('login') }}" class="btn btn-primary me-2">Login</a>
-                    <a href="{{ route('register') }}" class="btn btn-outline-primary">Register</a>
-                @endguest
-            </div>
-        </header>
+        <div class="header-actions ms-auto">
+            @can('access-admin')
+                <a href="{{ route('admin-users.show') }}" class="btn btn-outline-warning me-2">
+                    Admin Dashboard
+                </a>
+            @endcan
+            @auth
+                <a href="{{ route('profile.show', Auth::user()) }}" class="fw-bold text-purple text-decoration-none me-2">
+                    {{ Auth::user()->name }}
+                </a>
+                <a class="btn btn-outline-purple" href="{{ route('logout') }}">Logout</a>
+            @endauth
+
+            @guest
+                <a href="{{ route('login') }}" class="btn btn-primary me-2">Login</a>
+                <a href="{{ route('register') }}" class="btn btn-outline-primary">Register</a>
+            @endguest
+        </div>
+    </header>
 
 
         <main>

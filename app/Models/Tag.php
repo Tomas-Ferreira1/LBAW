@@ -40,4 +40,9 @@ class Tag extends Model
     {
         $this->delete();
     }
+
+    public static function approvedTags()
+    {
+        return self::where('status', 'approved')->get();
+    }
 }

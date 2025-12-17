@@ -25,7 +25,7 @@ Route::view('/about', 'pages.about_us')->name('about');
 Route::view('/contacts', 'pages.contacts')->name('contacts');
 Route::view('/features', 'pages.features')->name('features');
 
-Route::middleware(['auth', UserBlocked::class])->group(function () {
+Route::middleware(['auth', 'blocked'])->group(function () {
 
     Route::controller(ProfileController::class)->group(function () {
         Route::get('/users/{user}', 'show')->name('profile.show');
@@ -57,6 +57,9 @@ Route::middleware(['auth', UserBlocked::class])->group(function () {
         Route::get('/admin/tags', 'showTags')->name('admin-tags.show');
         Route::patch('/admin/tags/approve/{tag}', 'approveTags')->name('admin-tags.approve');
         Route::delete('/admin/tags/reject/{tag}', 'rejectTag')->name('admin-tags.reject');
+
+        Route::get('/admin/reports', 'showReports')->name('admin-reports.show');
+
     });
 
     Route::controller(TagController::class) -> group(function () {
@@ -77,7 +80,13 @@ Route::middleware(['auth', UserBlocked::class])->group(function () {
         Route::delete('/vote/{id}', 'destroy')->name('vote.delete');
     });
 
-    Route::post('/report', [ReportController::class, 'store'])->name('report.store');
+    
+    Route::controller(ReportController::class)->group(function () {
+        Route::get('/report/{report}', 'show')->name('report.show');
+        Route::post('/report', 'store')->name('report.store');
+    });
+    
+
 });
 
 Route::middleware('guest')->group(function () {
