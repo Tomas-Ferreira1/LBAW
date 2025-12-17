@@ -19,5 +19,15 @@
         >
             Users
         </a>
+
+        <a
+            href="{{ route('admin-reports.show') }}"
+            class="btn
+                {{ request()->routeIs('admin-reports.*')
+                    ? 'btn-primary'
+                    : 'btn-outline-primary' }}"
+        >
+            Reports
+        </a>
     </div>
 </nav>

@@ -8,13 +8,20 @@ use Illuminate\Support\Facades\Auth;
 
 class ReportController extends Controller
 {
+
+    public function show(Report $report)
+    {
+        return view('pages.report-details', $report);
+    }
+
+
     public function store(Request $request)
     {
        
         $request->validate([
             'reason' => 'required|string|max:500',
             'id' => 'required|integer',           
-            'type' => 'required|in:post,user,comment,group',
+            'type' => 'required|in:post,user,comment',
         ]);
 
         $data = [
@@ -31,9 +38,7 @@ class ReportController extends Controller
             $data['user_reported_id'] = $request->id;
         } elseif ($request->type === 'comment') {
             $data['comment_reported_id'] = $request->id; 
-        } elseif ($request->type === 'group') {
-            $data['group_reported_id'] = $request->id;
-        }
+        } 
 
         Report::create($data);
 

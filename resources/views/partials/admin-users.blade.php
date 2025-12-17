@@ -9,11 +9,11 @@
     <td>{{ $user->reputation }}</td>
 
     <td>
-        @if ($user->isadmin)
+        @can('access-admin')
             <span class="badge bg-primary">Admin</span>
         @else
             <span class="badge bg-secondary">User</span>
-        @endif
+        @endcan
     </td>
 
     <td>

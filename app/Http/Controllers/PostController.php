@@ -139,11 +139,9 @@ class PostController extends Controller
     {
         $post = Post::findOrFail($id);
 
-        $this->authorize('delete', arguments: $post);
+        $this->authorize('delete', $post);
 
-        if ($post->coverphoto && Storage::disk('Images')->exists('images/post/' . $post->coverphoto)) {
-            Storage::disk('Images')->delete('images/post/' . $post->coverphoto);
-        }
+        File::deleteFile('post', $post->id);
 
         $post->tags()->detach();
         try {
@@ -154,7 +152,8 @@ class PostController extends Controller
                 return redirect()->back()->with('error', 'Cannot delete post: it has comments or votes.');
             }
             throw $e;
-        }        
+        }
+                
         return redirect('/')->with('success', 'Post deleted successfully!');
     }
 }

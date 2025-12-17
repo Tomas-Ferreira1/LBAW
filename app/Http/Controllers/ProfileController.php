@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
@@ -79,13 +80,12 @@ class ProfileController extends Controller
 
         $this->authorize('delete', $user);
 
-        Auth::logout();
-
-        if ($user->profilepicture && Storage::disk('Images')->exists('images/profile/' . $user->profilepicture)) {
-            Storage::disk('Images')->delete('images/profile/' . $user->profilepicture);
-        }
-
-        $user->deleteAccount();
+        DB::beginTransaction( function () use ($user) {
+            File::deleteFile('profile', $user->id);
+            Auth::logout();
+            $user->delete();
+            }
+        );
 
         return redirect('login')->with('status', 'Account deleted successfully!');
     }
