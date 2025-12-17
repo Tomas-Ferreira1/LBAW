@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use App\Http\Controllers\FileController;
+use App\Models\File;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -64,7 +64,7 @@ class Post extends Model
 
     public function getCoverPhoto()
     {
-        return FileController::get('post', $this->id);
+        return File::get('post', $this->id);
     }
 
     public function scopeFullTextSearch($query, $input)
