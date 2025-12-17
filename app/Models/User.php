@@ -84,8 +84,9 @@ class User extends Authenticatable
     }
 
     public function getProfilePicture() {
-        if ($this->profilepicture && Storage::disk('Images')->exists('images/profile/' . $this->profilepicture)) {
-            return Storage::disk('Images')->url('images/profile/' . $this->profilepicture);
+        $picture = File::get('profile', $this->id);
+        if ($picture) {
+            return $picture;
         }
         return "https://ui-avatars.com/api/?name=" . urlencode($this->name) . "&background=random&size=150";
     }

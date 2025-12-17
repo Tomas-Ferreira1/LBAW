@@ -34,58 +34,89 @@ document.addEventListener("DOMContentLoaded", () => {
             clearTimeout(searchTimeout);
 
             searchTimeout = setTimeout(() => {
-                const params = new URLSearchParams(window.location.search);
+                const url = new URL(window.location.href);
+                const params = url.searchParams;
                 const searchTerm = searchInput.value.trim();
+                const tag = params.get("tag");
 
                 if (searchTerm) params.set("search", searchTerm);
                 else params.delete("search");
 
+                if (tag) params.set("tag", tag);
+                else params.delete("tag");
+
                 params.delete("page");
 
-                const newUrl = `${window.location.pathname}?${params.toString()}`;
-                updateFeed(newUrl);
-            }, 300);
+                updateFeed(url.toString());
+            }, 800);
         });
     }
 
-    document.addEventListener('click', async function(e) {
-        const editToggle = e.target.closest && e.target.closest('.btn-edit-toggle');
+    document.addEventListener("click", async function (e) {
+        const editToggle =
+            e.target.closest && e.target.closest(".btn-edit-toggle");
         if (editToggle) {
             const id = editToggle.dataset.id;
-            const form = document.getElementById('comment-edit-form-' + id);
-            const display = document.getElementById('comment-text-' + id);
+            const form = document.getElementById("comment-edit-form-" + id);
+            const display = document.getElementById("comment-text-" + id);
             if (!form || !display) return;
 
-            if (form.classList.contains('d-none')) {
+            if (form.classList.contains("d-none")) {
                 try {
                     const response = await fetch(`/comment/${id}/text`);
                     if (!response.ok) {
-                        console.error('Failed to fetch comment text');
+                        console.error("Failed to fetch comment text");
                         return;
                     }
                     const data = await response.json();
-                    const textarea = form.querySelector('textarea');
+                    const textarea = form.querySelector("textarea");
                     if (textarea) {
                         textarea.value = data.text;
                     }
                 } catch (error) {
-                    console.error('Error fetching comment text:', error);
+                    console.error("Error fetching comment text:", error);
                 }
             }
 
-            form.classList.toggle('d-none');
-            display.style.display = form.classList.contains('d-none') ? '' : 'none';
+            form.classList.toggle("d-none");
+            display.style.display = form.classList.contains("d-none")
+                ? ""
+                : "none";
             return;
         }
 
-        const cancelBtn = e.target.closest && e.target.closest('.btn-cancel-edit');
+        const cancelBtn =
+            e.target.closest && e.target.closest(".btn-cancel-edit");
         if (cancelBtn) {
             const id = cancelBtn.dataset.id;
-            const form = document.getElementById('comment-edit-form-' + id);
-            const display = document.getElementById('comment-text-' + id);
+            const form = document.getElementById("comment-edit-form-" + id);
+            const display = document.getElementById("comment-text-" + id);
             if (!form || !display) return;
-            form.classList.add('d-none');
-            display.style.display = '';
+            form.classList.add("d-none");
+            display.style.display = "";
         }
+    });
+});
+
+//when tag is selected I set the variables of search
+document.addEventListener("DOMContentLoaded", function () {
+    const searchInput = document.getElementById("search-input");
+    const tagLinks = document.querySelectorAll('.d-flex.gap-2 a[href*="tag="]');
+
+    tagLinks.forEach((link) => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            console.log("Tag link clicked(Before):", this.href);
+            const url = new URL(this.href);
+            const currentSearchValue = searchInput.value.trim();
+
+            if (currentSearchValue) {
+                url.searchParams.set("search", currentSearchValue);
+            } else {
+                url.searchParams.delete("search");
+            }
+            console.log("Tag link clicked(After):", this.href);
+            window.location.href = url.toString();
+        });
     });
 });

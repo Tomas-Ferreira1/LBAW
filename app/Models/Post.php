@@ -3,10 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\File;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use App\Http\Controllers\FileController;
 
 class Post extends Model
 {
@@ -63,7 +64,7 @@ class Post extends Model
 
     public function getCoverPhoto()
     {
-        return FileController::get('post', $this->id);
+        return File::get('post', $this->id);
     }
 
     public function scopeFullTextSearch($query, $input)
@@ -96,5 +97,44 @@ class Post extends Model
 
         return $query->whereRaw($where, [$phrase, $searchTerms])
             ->orderByRaw($order, [$phrase, $searchTerms]);
+    }
+
+    public function scopeActiveWithRelations($query): void
+    {
+        $query->where('isactive', 'true')
+            ->with(['author', 'tags'])
+            ->withCount('comments');
+    }
+
+    public function scopeByTag($query, ?string $tagName): void
+    {
+        if ($tagName) {
+            $query->whereHas('tags', function ($q) use ($tagName) {
+                $q->where('name', $tagName);
+            });
+        }
+    }
+
+    public function scopeApplySorting($query, ?string $sort, ?string $search): void
+    {
+        if (!$search) {
+            if ($sort === 'popular') {
+                $query->orderBy('rating', 'desc');
+            } else {
+                $query->orderBy('datetime', 'desc');
+            }
+        }
+    }
+
+    public function scopeFilteredAndSorted($query, $request): void
+    {
+        $search = $request->query('search');
+        $sort = $request->query('sort', 'date');
+        $tag = $request->query('tag');
+
+        $query->activeWithRelations()
+            ->byTag($tag)
+            ->search($search)
+            ->applySorting($sort, $search);
     }
 }

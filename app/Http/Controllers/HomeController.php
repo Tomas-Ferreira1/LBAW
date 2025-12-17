@@ -12,37 +12,22 @@ class HomeController extends Controller
     {
         $search = $request->query('search');
         $sort = $request->query('sort', 'date');
+        $tag = $request->query('tag');
 
-        $query = Post::query()
-            ->where('isactive', 'true')
-            ->with(['author', 'tags'])
-            ->withCount('comments');
+        $postsQuery = Post::query();
 
-        if ($request->has('tag')) {
-            $query->whereHas('tags', function ($q) use ($request) {
-                $q->where('name', $request->tag);
-            });
-        }
+        $postsQuery->activeWithRelations()
+            ->byTag($request->query('tag'))
+            ->FullTextSearch($search)
+            ->applySorting($sort, $search);
 
-        if ($search) {
-            $query->fullTextSearch($search);
-        } else {
-            if ($sort === 'popular') {
-                $query->orderBy('rating', 'desc');
-            } else {
-                $query->orderBy('datetime', 'desc');
-            }
-        }
-
-        $posts = $query->paginate(10)->withQueryString();
+        $posts = $postsQuery->paginate(10)->withQueryString();
 
         if ($request->ajax()) {
-
             return response()->view('partials.posts-list', compact('posts'));
         }
 
         $tags = Tag::get();
-
 
         return view('pages.home', compact('posts', 'sort', 'search', 'tags'));
     }

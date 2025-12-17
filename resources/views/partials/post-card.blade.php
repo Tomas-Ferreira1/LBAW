@@ -2,17 +2,7 @@
     <div class="row g-0">
         <div class="col-auto bg-light d-flex flex-column align-items-center justify-content-start p-3 border-end fixed-aside">
             <a href="{{ route('profile.show', $post->author_id) }}" class="text-decoration-none">
-                {{-- @if($post->author->profilepicture) --}}
-                @if (false)
-                    <img src="" 
-                        alt="{{ substr($post->author->name, 0, 1) }}" 
-                        class="d-flex align-items-center justify-content-center rounded-circle mb-2 avatar-80" >
-                @else
-                    {{-- <div class="rounded-circle bg-secondary d-flex align-items-center justify-content-center mb-2 avatar-80">
-                        <span class="text-white fs-3">{{ substr($post->author->name, 0, 1) }}</span>
-                    </div> --}}
-                    <img src="{{ $post->author->getProfilePicture() }}" class="rounded-circle avatar-80 mb-2">
-                @endif
+                <img src="{{ $post->author->getProfilePicture() }}" class="rounded-circle avatar-80 mb-2">
             </a>
             
             <span class="text-center small mb-2">Posted by<br>
