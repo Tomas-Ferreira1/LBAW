@@ -71,6 +71,8 @@ Route::middleware(['auth', UserBlocked::class])->group(function () {
         Route::put('/comment/{id}', 'update')->name('comment.update');
         Route::delete('/comment/{id}', 'destroy')->name('comment.delete');
         Route::get('/comment/{id}/text', 'getText')->name('comment.getText');
+        Route::patch('/comment/{id}/hide', 'hide')->name('comment.hide');
+        Route::patch('/comment/{id}/unhide', 'unhide')->name('comment.unhide');
     });
 
     Route::controller(VoteController::class)->group(function () {

@@ -11,6 +11,30 @@ class CommentPolicy
     use HandlesAuthorization;
 
     /**
+     * Determine whether the user can view the comment.
+     */
+    public function view(?User $user, Comment $comment): bool
+    {
+        if ($comment->isactive) {
+            return true;
+        }
+
+        if ($user) {
+            return $this->viewhidden($user, $comment);
+        }
+
+        return false;
+    }
+
+    /**
+     * Determine whether the user can view a hidden comment.
+     */
+    public function viewhidden(User $user, Comment $comment): bool
+    {
+        return $user->id === $comment->author_id || (bool) $user->is_admin;
+    }
+
+    /**
      * Determine whether the user can update the comment.
      */
     public function update(User $user, Comment $comment): bool

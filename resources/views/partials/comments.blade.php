@@ -34,6 +34,7 @@
 @endcan
 
 @forelse ($post->comments as $comment)
+    @can('view', $comment)
     <div class="card mb-3 position-relative" id="comment-{{ $comment->id }}">
         <div class="card-body">
 
@@ -46,7 +47,12 @@
 
             {{-- Display text --}}
             <div class="comment-display" id="comment-text-{{ $comment->id }}">
-                <p class="mb-2">{{ $comment->text }}</p>
+                <p class="mb-2">
+                    @if(!$comment->isactive)
+                        [Hidden]
+                    @endif
+                    {{ $comment->text }}
+                </p>
             </div>
 
             {{-- Edit form (hidden by default) --}}
@@ -65,6 +71,24 @@
             @endcan
 
             <div class="position-absolute top-0 end-0 m-2 d-flex gap-2">
+                @can('hide', $comment)
+                    <form action="{{ route('comment.hide', $comment->id) }}" method="POST">
+                        @csrf
+                        @method('PATCH')
+                        <button type="submit" class="btn btn-sm btn-warning" title="Hide comment">
+                            <i class="bi bi-eye-slash"></i>
+                        </button>
+                    </form>
+                @endcan
+                @can('unhide', $comment)
+                    <form action="{{ route('comment.unhide', $comment->id) }}" method="POST">
+                        @csrf
+                        @method('PATCH')
+                        <button type="submit" class="btn btn-sm btn-success" title="Unhide comment">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </form>
+                @endcan
                 @can('update', $comment)
                     <button type="button" class="btn btn-primary btn-sm btn-edit-toggle" data-id="{{ $comment->id }}" title="Edit comment">
                         <i class="bi bi-pencil"></i>
@@ -89,6 +113,7 @@
             @endauth
         </div>
     </div>
+    @endcan
 @empty
     <p class="text-muted">No comments yet.</p>
 @endforelse
