@@ -104,24 +104,31 @@
 
         <div class="posts-list">
             @forelse($posts as $post)
-                <div class="card mb-3 border shadow-sm">
-                    <div class="card-body p-4">
-                        <div class="d-flex justify-content-between align-items-start mb-2">
-                            <h4 class="card-title h5 fw-bold mb-0">{{ $post->title }}</h4>
-                            <span class="text-muted small">
-                                {{ \Carbon\Carbon::parse($post->datetime)->diffForHumans() }}
-                            </span>
-                        </div>
-                        
-                        <p class="card-text text-muted">
-                            {{ Str::limit($post->text, 150) }}
-                        </p>
-                        
-                        <div class="text-end mt-3">
-                            <a href="{{ route('post.show', $post->id) }}" class="btn btn-sm btn-outline-secondary">Read More</a>
+                @can('view', $post)
+                    <div class="card mb-3 border shadow-sm">
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h4 class="card-title h5 fw-bold mb-0">
+                                    @if(!$post->isactive)
+                                        [Hidden]
+                                    @endif
+                                    {{ $post->title }}
+                                </h4>
+                                <span class="text-muted small">
+                                    {{ \Carbon\Carbon::parse($post->datetime)->diffForHumans() }}
+                                </span>
+                            </div>
+                            
+                            <p class="card-text text-muted">
+                                {{ Str::limit($post->text, 150) }}
+                            </p>
+                            
+                            <div class="text-end mt-3">
+                                <a href="{{ route('post.show', $post->id) }}" class="btn btn-sm btn-outline-secondary">Read More</a>
+                            </div>
                         </div>
                     </div>
-                </div>
+                @endcan
             @empty
                 <div class="alert alert-light text-center">
                     <p class="mb-0 text-muted">You haven't posted anything yet.</p>
