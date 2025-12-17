@@ -23,7 +23,7 @@ class PostController extends Controller
      */
     public function create()
     {
-        $tags = Tag::orderBy('name')->get();
+        $tags = Tag::approvedTags();
         return view('pages.create_post', compact('tags'));
     }
 
@@ -58,14 +58,6 @@ class PostController extends Controller
             $post->coverphoto = $fileName;
             $post->save();
         }
-        // ============
-
-        // redirect()->route('upload')->with([
-        //     'file' => $request['image'],
-        //     'id' => $post->id,
-        //     'type' => 'profile',
-        // ]);
-
         return redirect('/');
     }
 

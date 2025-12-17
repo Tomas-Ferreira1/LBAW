@@ -1,7 +1,12 @@
 <tr>
-    <td>{{ $user->name }}</td>
+    <td>
+        <a href="{{ route('profile.show', $user) }}"
+        class="text-reset text-decoration-none">
+            {{ $user->name }}
+        </a>
+    </td>
     <td>{{ $user->email }}</td>
-    <td>{{ $user->reputation ?? 0 }}</td>
+    <td>{{ $user->reputation }}</td>
 
     <td>
         @if ($user->isadmin)
