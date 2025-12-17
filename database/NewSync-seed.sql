@@ -23,7 +23,8 @@ CREATE TABLE users (
     profilePicture TEXT,
     reputation INTEGER NOT NULL DEFAULT 0,
     isAdmin BOOLEAN NOT NULL,
-    isBlocked BOOLEAN NOT NULL
+    isBlocked BOOLEAN NOT NULL,
+    remember_token VARCHAR(255)
 );
 
 CREATE TABLE tag (

@@ -61,7 +61,7 @@ class AdminController extends Controller
 
         $status = $user->isblocked ? 'User blocked successfully.' : 'User unblocked successfully.';
 
-        return redirect()->route('admin.show')->with('status', $status);
+        return redirect()->route('admin-users.show')->with('status', $status);
     }
 
     public function destroy(User $user)
@@ -74,7 +74,7 @@ class AdminController extends Controller
 
         $user->deleteAccount();
 
-        return redirect()->route('admin.show')->with('status', 'User deleted successfully.');
+        return redirect()->route('admin-users.show')->with('status', 'User deleted successfully.');
     }
 
     public function approveTags(Tag $tag) {
