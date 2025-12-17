@@ -47,6 +47,8 @@ Route::middleware(['auth', UserBlocked::class])->group(function () {
         Route::get('/post/{id}/edit', 'edit')->name('post.edit');
         Route::delete('/post/{id}', 'destroy')->name('post.delete');
         Route::put('/post/{id}', 'update')->name('post.update');
+        Route::post('/post/{id}/hide', 'hide')->name('post.hide');
+        Route::post('/post/{id}/unhide', 'unhide')->name('post.unhide');
     });
 
     Route::controller(AdminController::class)->group(function () {
