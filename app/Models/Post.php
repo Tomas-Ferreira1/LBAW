@@ -101,7 +101,13 @@ class Post extends Model
 
     public function scopeActiveWithRelations($query): void
     {
-        //$query->where('isactive', 'true')
+        $query->where('isactive', 'true')
+            ->with(['author', 'tags'])
+            ->withCount('comments');
+    }
+
+    public function scopeWithRelations($query): void
+    {
         $query->with(['author', 'tags'])
             ->withCount('comments');
     }
