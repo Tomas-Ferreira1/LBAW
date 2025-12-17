@@ -20,6 +20,8 @@ class Report extends Model
         'user_id', 
         'post_reported_id', 
         'user_reported_id',
+        'comment_reported_id',
+        'group_reported_id',
         'datetime'
     ];
 

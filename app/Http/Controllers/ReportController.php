@@ -14,7 +14,7 @@ class ReportController extends Controller
         $request->validate([
             'reason' => 'required|string|max:500',
             'id' => 'required|integer',           
-            'type' => 'required|in:post,user',    
+            'type' => 'required|in:post,user,comment,group',
         ]);
 
         $data = [
@@ -29,6 +29,10 @@ class ReportController extends Controller
             $data['post_reported_id'] = $request->id;
         } elseif ($request->type === 'user') {
             $data['user_reported_id'] = $request->id;
+        } elseif ($request->type === 'comment') {
+            $data['comment_reported_id'] = $request->id; 
+        } elseif ($request->type === 'group') {
+            $data['group_reported_id'] = $request->id;
         }
 
         Report::create($data);
