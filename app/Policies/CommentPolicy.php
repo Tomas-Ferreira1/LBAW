@@ -59,13 +59,13 @@ class CommentPolicy
     {
         if (!$comment->isactive) return false;
 
-        return $user->is_admin;
+        return $user->isadmin;
     }
 
     public function unhide(User $user, Comment $comment): bool
     {
         if ($comment->isactive) return false;
 
-        return $user->is_admin;
+        return $user->isadmin;
     }
 }
