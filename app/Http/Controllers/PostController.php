@@ -183,6 +183,7 @@ class PostController extends Controller
                 'date' => now(),
             ]);
         }
+    }
 
     public function hide(string $id)
     {

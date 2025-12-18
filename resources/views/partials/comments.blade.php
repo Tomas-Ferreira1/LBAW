@@ -42,6 +42,9 @@
 
             <p class="mb-1 fw-semibold">
                 <a href="{{ route('profile.show', $comment->author->id) }}" class="text-decoration-none text-dark">
+                    @if(!$comment->isactive)
+                        [Hidden]
+                    @endif
                     {{ $comment->author->name }}
                 </a>
             </p>
@@ -50,9 +53,6 @@
             {{-- Display text --}}
             <div class="comment-display" id="comment-text-{{ $comment->id }}">
                 <p class="mb-2">
-                    @if(!$comment->isactive)
-                        [Hidden]
-                    @endif
                     {{ $comment->text }}
                 </p>
             </div>
