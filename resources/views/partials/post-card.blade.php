@@ -30,7 +30,7 @@
                     <div class="mb-3">
                         @foreach($post->tags as $tag)
                             <a href="{{ route('home', ['tag' => $tag->name]) }}" 
-                               class="badge rounded-pill bg-light text-secondary border text-decoration-none fw-normal me-1" 
+                               class="badge rounded-pill bg-light text-dark border text-decoration-none fw-normal me-1" 
                                id="tag_button_{{ $tag->id }}">
                                 {{ $tag->name }}
                             </a>
@@ -38,12 +38,12 @@
                     </div>
                 @endif
                 
-                <p class="card-text text-secondary mb-3">
+                <p class="card-text text-dark mb-3">
                     {{ Str::limit($post->text, 150) }}
                 </p>
                 
                 <div class="d-flex align-items-center justify-content-between">
-                    <a href="{{ route('post.show', $post->id) }}" class="btn btn-sm btn-light text-secondary rounded-2">
+                    <a href="{{ route('post.show', $post->id) }}" class="btn btn-sm btn-light text-dark rounded-2">
                         <i class="bi bi-chat-left-text me-1"></i> 
                         {{ $post->comments_count }}
                     </a>
