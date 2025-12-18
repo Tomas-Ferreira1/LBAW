@@ -27,15 +27,15 @@
 
         <div class="header-actions ms-auto">
             @can('access-admin')
-                <a href="{{ route('admin-users.show') }}" class="btn btn-outline-warning me-2">
-                    Admin Dashboard
+                <a href="{{ route('admin-users.show') }}" class="btn btn-primary me-2">
+                    <i class="bi bi-sliders2"></i> Admin Dashboard
                 </a>
             @endcan
             @auth
-                <a href="{{ route('profile.show', Auth::user()) }}" class="fw-bold text-purple text-decoration-none me-2">
-                    {{ Auth::user()->name }}
+                <a href="{{ route('profile.show', Auth::user()) }}" class="btn btn-primary me-2 text-decoration-none">
+                    <i class="bi bi-person-fill"></i> {{ Auth::user()->name }}
                 </a>
-                <a class="btn btn-outline-purple" href="{{ route('logout') }}">Logout</a>
+                <a class="btn btn-outline-primary text-decoration-none" href="{{ route('logout') }}"><i class="bi bi-door-closed-fill"></i> Logout</a>
             @endauth
 
             @guest
