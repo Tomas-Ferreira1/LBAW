@@ -29,9 +29,9 @@
             <form action="{{ route('admin-users.block', $user) }}" method="POST" class="d-inline">
                 @csrf
                 @method('PATCH')
-                <button class="btn btn-sm {{ $user->isblocked ? 'btn-success' : 'btn-warning' }}" 
-                        title="{{ $user->isblocked ? 'Unblock user' : 'Block user' }}">
-                    <i class="bi {{ $user->isblocked ? 'bi-unlock-fill' : 'bi-lock-fill' }}"></i>
+                <button class="btn btn-sm {{ $user->isblocked ? 'btn-success' : 'btn-warning' }}">
+                    <i class="bi {{ $user->isblocked ? 'bi-unlock-fill' : 'bi-lock-fill' }} me-1"></i>
+                    {{ $user->isblocked ? 'Unblock' : 'Block' }}
                 </button>
             </form>
 
@@ -39,8 +39,9 @@
                 onsubmit="return confirm('Are you sure you want to delete this account? This action cannot be undone.');">
                 @csrf
                 @method('DELETE')
-                <button class="btn btn-sm btn-danger" title="Delete user">
-                    <i class="bi bi-trash-fill"></i>
+                <button class="btn btn-sm btn-danger ms-1">
+                    <i class="bi bi-trash-fill me-1"></i>
+                    Delete
                 </button>
             </form>
         @else

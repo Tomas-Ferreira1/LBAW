@@ -16,7 +16,6 @@ class Comment extends Model
         'datetime',
         'author_id',
         'post_id',
-        'author_id',
         'rating',
         'isactive'
     ];
@@ -35,6 +34,12 @@ class Comment extends Model
     {
         return $this->belongsTo(User::class, 'author_id');
     }
+
+    public function post(): BelongsTo
+    {
+        return $this->belongsTo(Post::class, 'post_id');
+    }
+
 
     public function notifications(): HasMany
     {
