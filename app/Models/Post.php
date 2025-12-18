@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\File;
-use Illuminate\Database\Eloquent\Builder;
+use App\Http\Controllers\FileController;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -142,5 +142,17 @@ class Post extends Model
             ->byTag($tag)
             ->search($search)
             ->applySorting($sort, $search);
+    }
+
+    public function addRating(Post $post)
+    {
+        $post->rating += 1;
+        $post->save();
+    }
+
+    public function lessRating(Post $post)
+    {
+        $post->rating -= 1;
+        $post->save();
     }
 }

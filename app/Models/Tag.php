@@ -13,10 +13,15 @@ class Tag extends Model
     protected $fillable = [
         'name',
         'status',
+        'created_at'
     ];
 
     protected $attributes = [
         'status' => 'pending',
+    ];
+
+    protected $casts = [
+        'created_at' => 'datetime'
     ];
 
 
@@ -39,5 +44,10 @@ class Tag extends Model
     public function reject()
     {
         $this->delete();
+    }
+
+    public static function approvedTags()
+    {
+        return self::where('status', 'approved')->get();
     }
 }

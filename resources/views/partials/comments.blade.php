@@ -1,3 +1,5 @@
+<script src="{{ asset('js/report_comment.js') }}" defer></script>
+
 <h3 class="mt-4">Comments ({{ $post->comments->count() }})</h3>
 
 @can('interact', $post)
@@ -71,6 +73,20 @@
             @endcan
 
             <div class="position-absolute top-0 end-0 m-2 d-flex gap-2">
+
+                @auth
+                    @if(Auth::id() !== $comment->author_id)
+                        <button type="button" 
+                                class="btn btn-sm btn-outline-danger" 
+                                data-bs-toggle="modal" 
+                                data-bs-target="#reportCommentModal" 
+                                data-id="{{ $comment->id }}"
+                                title="Report comment">
+                            <i class="bi bi-flag-fill"></i>
+                        </button>
+                    @endif
+                @endauth
+
                 @can('hide', $comment)
                     <form action="{{ route('comment.hide', $comment->id) }}" method="POST">
                         @csrf
@@ -89,6 +105,7 @@
                         </button>
                     </form>
                 @endcan
+
                 @can('update', $comment)
                     <button type="button" class="btn btn-primary btn-sm btn-edit-toggle" data-id="{{ $comment->id }}" title="Edit comment">
                         <i class="bi bi-pencil"></i>
@@ -117,3 +134,5 @@
 @empty
     <p class="text-muted">No comments yet.</p>
 @endforelse
+
+@include('partials.report_comment_modal')

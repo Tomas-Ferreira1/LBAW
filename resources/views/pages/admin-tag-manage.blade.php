@@ -6,6 +6,9 @@
 
 <div class="container mt-5">
     <div class="card border-0 rounded-4 p-4">
+
+        @include('partials.admin-navbar')
+
         <h1 class="fw-bold mb-4">Topic Proposal Management</h1>
 
         @include('partials.admin-search', [

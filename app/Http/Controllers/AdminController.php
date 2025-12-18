@@ -5,8 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 use App\Models\User;
 use App\Models\Tag;
+use App\Models\Report;
+use App\Models\File;
 
 class AdminController extends Controller
 {
@@ -41,7 +44,7 @@ class AdminController extends Controller
             ->when($search, fn ($q) =>
                 $q->where('name', 'ILIKE', "%{$search}%")
             )
-            ->orderBy('name')
+            ->orderBy('created_at', 'desc')
             ->paginate(7)
             ->withQueryString();
 
@@ -50,6 +53,27 @@ class AdminController extends Controller
         }
 
         return view('pages.admin-tag-manage', compact('tags'));
+    }
+
+    public function showReports(Request $request)
+    {
+        Gate::authorize('access-admin');
+
+        $search = $request->input('search');
+
+        $reports = Report::query()
+            ->when($search, fn ($q) =>
+                $q->where('reporttype', 'ILIKE', "%{$search}%")
+            )
+            ->orderBy('datetime', 'desc')
+            ->paginate(10)
+            ->withQueryString();
+
+        if ($request->ajax()) {
+            return view('partials.admin-reports-table', compact('reports'))->render();
+        }
+
+        return view('pages.admin-report-manage', compact('reports'));
     }
 
 
@@ -61,20 +85,25 @@ class AdminController extends Controller
 
         $status = $user->isblocked ? 'User blocked successfully.' : 'User unblocked successfully.';
 
-        return redirect()->route('admin.show')->with('status', $status);
+        return redirect()->route('admin-users.show')->with('status', $status);
     }
 
     public function destroy(User $user)
     {
         Gate::authorize('access-admin');
-        
-        if ($user->profilepicture && Storage::disk('Images')->exists('images/profile/' . $user->profilepicture)) {
-            Storage::disk('Images')->delete('images/profile/' . $user->profilepicture);
+
+        DB::beginTransaction();
+        try {
+            File::deleteFile('profile', $user->id);
+            $user->deleteAccount();
+            DB::commit();
+            return redirect()->route('admin-users.show')->with('status', 'User deleted successfully.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('status', 'Failed to delete account:');
         }
 
-        $user->deleteAccount();
-
-        return redirect()->route('admin.show')->with('status', 'User deleted successfully.');
+        
     }
 
     public function approveTags(Tag $tag) {
@@ -92,4 +121,14 @@ class AdminController extends Controller
 
         return redirect()->route('admin-tags.show')->with('status', 'Tag rejected successfully.');
     }
+
+    public function markReportAsResolved(Report $report) {
+        Gate::authorize('access-admin');
+
+        $report->markAsResolved();
+
+        return redirect()->route('admin-reports.show')->with('status', 'Report resolved.');
+
+    }
+
 }

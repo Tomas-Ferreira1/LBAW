@@ -4,138 +4,160 @@
 
 @section('content')
 
-<link href="{{ asset('css/profile.css') }}" rel="stylesheet">
+    <div class="container py-5">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <div class="position-sticky" style="top: 2rem;">
 
-<div class="profile-wrapper">
+                    <div class="text-center mb-4">
+                        <div class="position-relative d-inline-block mb-3">
+                            <img src="{{ $user->getProfilePicture() }}" alt="{{ $user->name }}"
+                                class="rounded-circle shadow-sm border border-4 border-white"
+                                style="width: 150px; height: 150px; object-fit: cover;">
 
-    <div class="profile-card">
-        
-        @auth
-            @if(Auth::id() !== $user->id)
-                <div class="btn-pos-top-left">
-                    <button class="btn btn-outline-danger btn-icon-square" 
-                            title="Report User"
-                            data-bs-toggle="modal" 
-                            data-bs-target="#reportModal"
-                            data-id="{{ $user->id }}" 
-                            data-type="user">
-                        <i class="bi bi-flag-fill"></i>
-                    </button>
-                </div>
-            @endif
-        @endauth
-
-        <div class="btn-pos-top-right">
-            @can('update', $user)
-                <a href="{{ route('profile.edit', $user)}}" class="btn btn-outline-primary profile-action-btn">
-                    <i class="bi bi-pencil-square"></i> Edit Profile
-                </a>
-            @endcan
-            @can('delete', $user)
-                <form action="{{ route('profile.delete', $user) }}" method="POST" class="d-inline"
-                    onsubmit="return confirm('Are you sure you want to delete this account? This action cannot be undone.');">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn-outline-danger btn-pill-sm">
-                        <i class="bi bi-trash"></i> Delete
-                    </button>
-                </form>
-            @endcan
-        </div>
-
-
-        <img src="{{ $user->getProfilePicture() }}" 
-             alt="{{ $user->name }}" 
-             class="profile-avatar">
-
-
-        @can('unfollow', $user)
-            <div class="mb-3">
-                <form method="POST" action="{{ route('profile.unfollow', $user->id) }}" class="d-inline">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="btn btn-outline-danger btn-pill-sm px-4">
-                        <i class="bi bi-person-fill-x"></i> Unfollow
-                    </button>
-                </form>
-            </div>
-        @endcan
-        @can('follow', $user)
-            <div class="mb-3">
-                <form method="POST" action="{{ route('profile.follow', $user->id) }}" class="d-inline">
-                    @csrf
-                    <button type="submit" class="btn btn-outline-primary btn-pill-sm px-4">
-                        <i class="bi bi-person-fill-add"></i> Follow
-                    </button>
-                </form>
-            </div>
-        @endcan
-
-        <h1 class="mb-2 fw-bold">{{ $user->name }}</h1>
-        
-        <div class="mb-4">
-            <span class="badge bg-success rounded-pill px-3 py-2">
-                Reputation: {{ $user->reputation ?? 0 }}
-            </span>
-        </div>
-
-        <div class="d-flex justify-content-center gap-3">
-            <div class="stat-box">
-                <span class="stat-number">{{ $postsCount ?? 0 }}</span>
-                <span class="stat-label">Posts</span>
-            </div>
-            <div class="stat-box">
-                <span class="stat-number">{{ $followersCount ?? 0 }}</span>
-                <span class="stat-label">Followers</span>
-            </div>
-            <div class="stat-box">
-                <span class="stat-number">{{ $followingCount ?? 0 }}</span>
-                <span class="stat-label">Following</span>
-            </div>
-        </div>
-    </div>
-
-    <hr class="my-5 text-secondary">
-
-    <div class="posts-section">
-        <div class="text-center mb-4">
-            <h3 class="fw-bold">My Posts</h3>
-        </div>
-
-        <div class="posts-list">
-            @forelse($posts as $post)
-                @can('view', $post)
-                    <div class="card mb-3 border shadow-sm">
-                        <div class="card-body p-4">
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <h4 class="card-title h5 fw-bold mb-0">
-                                    @if(!$post->isactive)
-                                        [Hidden]
-                                    @endif
-                                    {{ $post->title }}
-                                </h4>
-                                <span class="text-muted small">
-                                    {{ \Carbon\Carbon::parse($post->datetime)->diffForHumans() }}
+                            @if ($user->isadmin)
+                                <span
+                                    class="position-absolute bottom-0 end-0 badge bg-warning text-dark border border-white rounded-pill shadow-sm">
+                                    Admin
                                 </span>
+                            @endif
+                        </div>
+
+                        <h1 class="h2 fw-bold text-dark mb-1 font-serif">{{ $user->name }}</h1>
+                        <p class="text-muted mb-3">{{ $user->email }}</p>
+
+                        <div class="d-flex justify-content-center gap-2 mb-4">
+                            <span class="badge bg-primary rounded-pill px-3 py-2 fs-6 shadow-sm">
+                                <i class="bi bi-star-fill me-1"></i> {{ $user->reputation ?? 0 }} Rep
+                            </span>
+                        </div>
+
+                        <div class="d-flex justify-content-center text-center bg-white rounded-3 p-3 mb-4 shadow-sm border">
+                            <div class="px-3 border-end">
+                                <span class="d-block h5 fw-bold mb-0 text-primary">{{ $postsCount ?? 0 }}</span>
+                                <small class="text-muted text-uppercase" style="font-size: 0.7rem;">Articles</small>
                             </div>
-                            
-                            <p class="card-text text-muted">
-                                {{ Str::limit($post->text, 150) }}
-                            </p>
-                            
-                            <div class="text-end mt-3">
-                                <a href="{{ route('post.show', $post->id) }}" class="btn btn-sm btn-outline-secondary">Read More</a>
+                            <div class="px-3 border-end">
+                                <span class="d-block h5 fw-bold mb-0 text-primary">{{ $followersCount ?? 0 }}</span>
+                                <small class="text-muted text-uppercase" style="font-size: 0.7rem;">Followers</small>
+                            </div>
+                            <div class="px-3">
+                                <span class="d-block h5 fw-bold mb-0 text-primary">{{ $followingCount ?? 0 }}</span>
+                                <small class="text-muted text-uppercase" style="font-size: 0.7rem;">Following</small>
                             </div>
                         </div>
+
+                        <div class="d-grid gap-2">
+                            @auth
+                                @if (Auth::id() === $user->id)
+                                    @can('update', $user)
+                                        <a href="{{ route('profile.edit', $user) }}" class="btn btn-outline-dark">
+                                            <i class="bi bi-pencil-square me-2"></i>Edit Profile
+                                        </a>
+                                    @endcan
+
+                                    @can('delete', $user)
+                                        <form action="{{ route('profile.delete', $user) }}" method="POST"
+                                            onsubmit="return confirm('Are you sure you want to permanently delete this account?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-outline-danger w-100">
+                                                <i class="bi bi-trash3 me-2"></i>Delete Account
+                                            </button>
+                                        </form>
+                                    @endcan
+                                @else
+                                    @if (Auth::user()->following->contains($user->id))
+                                        <form method="POST" action="{{ route('profile.unfollow', $user->id) }}">
+                                            @csrf @method('DELETE')
+                                            <button type="submit" class="btn btn-outline-dark w-100">
+                                                <i class="bi bi-person-dash me-2"></i>Unfollow
+                                            </button>
+                                        </form>
+                                    @else
+                                        <form method="POST" action="{{ route('profile.follow', $user->id) }}">
+                                            @csrf
+                                            <button type="submit" class="btn btn-primary w-100 shadow-sm">
+                                                <i class="bi bi-person-plus me-2"></i>Follow
+                                            </button>
+                                        </form>
+                                    @endif
+
+                                    <button type="button" class="btn btn-outline-danger w-100" data-bs-toggle="modal"
+                                        data-bs-target="#reportModal" data-id="{{ $user->id }}" data-type="user">
+                                        <i class="bi bi-flag me-2"></i>Report User
+                                    </button>
+                                @endif
+                            @endauth
+                        </div>
                     </div>
-                @endcan
-            @empty
-                <div class="alert alert-light text-center">
-                    <p class="mb-0 text-muted">You haven't posted anything yet.</p>
+
                 </div>
-            @endforelse
+            </div>
+
+            <div class="col-lg-8">
+
+                <div class="d-flex align-items-center mb-4 pb-2 border-bottom border-2 border-primary">
+                    <h3 class="h4 fw-bold text-dark mb-0 font-serif">
+                        <i class="bi bi-newspaper me-2 text-primary"></i>Published Articles
+                    </h3>
+                </div>
+
+                <div class="d-flex flex-column gap-4">
+                    @forelse($posts as $post)
+                        @can('view', $post)
+                            <div class="card border-0 shadow-sm overflow-hidden h-100 bg-white">
+                                <div class="card-body p-4">
+
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span
+                                            class="badge bg-light text-primary border border-primary-subtle rounded-pill text-uppercase"
+                                            style="font-size: 0.75rem; letter-spacing: 0.5px;">
+                                            News
+                                        </span>
+                                        <small class="text-muted">
+                                            {{ \Carbon\Carbon::parse($post->datetime)->format('F j, Y') }}
+                                        </small>
+                                    </div>
+
+                                    <h3 class="h4 fw-bold mb-2 font-serif">
+                                        <a href="{{ route('post.show', $post->id) }}"
+                                            class="text-decoration-none text-dark hover-primary">
+                                            {{ $post->title }}
+                                        </a>
+                                    </h3>
+
+                                    <p class="text-secondary mb-3">
+                                        {{ Str::limit($post->text, 200) }}
+                                    </p>
+
+                                    <div class="d-flex align-items-center justify-content-between pt-3 border-top mt-2">
+                                        <div class="d-flex gap-3 text-muted small">
+                                            <span title="Votes">
+                                                <i class="bi bi-hand-thumbs-up me-1"></i> {{ $post->rating }}
+                                            </span>
+                                            <span title="Comments">
+                                                <i class="bi bi-chat me-1"></i> {{ $post->comments()->count() }} comments
+                                            </span>
+                                        </div>
+                                        <a href="{{ route('post.show', $post->id) }}"
+                                            class="fw-bold text-primary text-decoration-none small">
+                                            Read Full Story <i class="bi bi-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        @endcan
+                    @empty
+                        <div class="text-center py-5 bg-light rounded-3 border border-dashed">
+                            <i class="bi bi-journal-x display-4 text-secondary mb-3 opacity-50"></i>
+                            <p class="h5 text-muted fw-normal">This reporter hasn't published any news yet.</p>
+                        </div>
+                    @endforelse
+                </div>
+
+            </div>
         </div>
     </div>
 
-</div>
 @endsection
