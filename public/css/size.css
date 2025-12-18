@@ -26,3 +26,18 @@ main {
 .dropdown-menu {
     z-index: 1055;
 }
+
+.notification-item {
+    transition: background-color 0.2s ease;
+    padding: 10px 15px;
+    border-bottom: 1px solid #f8f9fa;
+}
+
+.notification-item:hover {
+    background-color: #f1f1f1 !important;
+}
+
+.unread-bold {
+    font-weight: 700;
+    color: #212529;
+}

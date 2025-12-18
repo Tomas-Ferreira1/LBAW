@@ -126,7 +126,17 @@ function loadNotifications() {
         .then((response) => response.json())
         .then((data) => {
             const list = document.getElementById("notification-list");
+            const badge = document.getElementById("notification-badge");
             list.innerHTML = "";
+
+            const unreadCount = data.filter((n) => !n.notificationRead).length;
+
+            if (unreadCount > 0) {
+                badge.innerText = unreadCount > 9 ? "9+" : unreadCount;
+                badge.classList.remove("d-none");
+            } else {
+                badge.classList.add("d-none");
+            }
 
             list.classList.remove("show");
 
@@ -137,16 +147,19 @@ function loadNotifications() {
             }
 
             data.forEach((notif) => {
-                let link = "#";
-                if (notif.post_notify_id)
-                    link = `/posts/${notif.post_notify_id}`;
+                let link = notif.post_notify_id
+                    ? `/post/${notif.post_notify_id}`
+                    : "#";
 
                 const item = document.createElement("div");
-                item.className = `dropdown-item cursor-pointer ${
-                    notif.notificationRead ? "opacity-75" : "fw-bold bg-light"
+                item.className = `notification-item cursor-pointer ${
+                    notif.notificationRead
+                        ? "opacity-75"
+                        : "unread-bold bg-light"
                 }`;
-                item.style.cursor = "pointer";
+
                 item.onclick = () => markRead(notif.id, link);
+
                 item.innerHTML = `
                     <p class="mb-1 small">${notif.title}</p>
                     <span class="text-muted" style="font-size: 0.75rem;">${notif.date}</span>
@@ -160,10 +173,12 @@ function loadNotifications() {
 }
 
 function markRead(id, link) {
+    console.log("Marking notification as read:", id);
     fetch(`/notifications/${id}/read`, {
         method: "POST",
         headers: {
-            "X-CSRF-TOKEN": "{{ csrf_token() }}",
+            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]')
+                .content,
             "Content-Type": "application/json",
         },
     }).then(() => {
@@ -178,6 +193,8 @@ function toggleNotifications() {
         loadNotifications();
     }
 }
+//Initial load
+loadNotifications();
 setInterval(loadNotifications, 30000);
 
 document.addEventListener("click", function (event) {
