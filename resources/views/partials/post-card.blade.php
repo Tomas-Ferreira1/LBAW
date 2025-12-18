@@ -22,7 +22,7 @@
             <div class="p-3">
                 <h5 class="card-title mb-2">
                     <a href="{{ route('post.show', $post) }}" class="text-decoration-none text-dark fw-bold">
-                        {{ $post->title }}
+                        @if (!$post->isactive) [Hidden] @endif {{ $post->title }}
                     </a>
                 </h5>
                 

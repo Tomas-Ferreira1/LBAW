@@ -105,47 +105,49 @@
 
                 <div class="d-flex flex-column gap-4">
                     @forelse($posts as $post)
-                        <div class="card border-0 shadow-sm overflow-hidden h-100 bg-white">
-                            <div class="card-body p-4">
+                        @can('view', $post)
+                            <div class="card border-0 shadow-sm overflow-hidden h-100 bg-white">
+                                <div class="card-body p-4">
 
-                                <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span
-                                        class="badge bg-light text-primary border border-primary-subtle rounded-pill text-uppercase"
-                                        style="font-size: 0.75rem; letter-spacing: 0.5px;">
-                                        News
-                                    </span>
-                                    <small class="text-muted">
-                                        {{ \Carbon\Carbon::parse($post->datetime)->format('F j, Y') }}
-                                    </small>
-                                </div>
-
-                                <h3 class="h4 fw-bold mb-2 font-serif">
-                                    <a href="{{ route('post.show', $post->id) }}"
-                                        class="text-decoration-none text-dark hover-primary">
-                                        {{ $post->title }}
-                                    </a>
-                                </h3>
-
-                                <p class="text-secondary mb-3">
-                                    {{ Str::limit($post->text, 200) }}
-                                </p>
-
-                                <div class="d-flex align-items-center justify-content-between pt-3 border-top mt-2">
-                                    <div class="d-flex gap-3 text-muted small">
-                                        <span title="Votes">
-                                            <i class="bi bi-hand-thumbs-up me-1"></i> {{ $post->rating }}
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span
+                                            class="badge bg-light text-primary border border-primary-subtle rounded-pill text-uppercase"
+                                            style="font-size: 0.75rem; letter-spacing: 0.5px;">
+                                            News
                                         </span>
-                                        <span title="Comments">
-                                            <i class="bi bi-chat me-1"></i> {{ $post->comments()->count() }} comments
-                                        </span>
+                                        <small class="text-muted">
+                                            {{ \Carbon\Carbon::parse($post->datetime)->format('F j, Y') }}
+                                        </small>
                                     </div>
-                                    <a href="{{ route('post.show', $post->id) }}"
-                                        class="fw-bold text-primary text-decoration-none small">
-                                        Read Full Story <i class="bi bi-arrow-right ms-1"></i>
-                                    </a>
+
+                                    <h3 class="h4 fw-bold mb-2 font-serif">
+                                        <a href="{{ route('post.show', $post->id) }}"
+                                            class="text-decoration-none text-dark hover-primary">
+                                            {{ $post->title }}
+                                        </a>
+                                    </h3>
+
+                                    <p class="text-secondary mb-3">
+                                        {{ Str::limit($post->text, 200) }}
+                                    </p>
+
+                                    <div class="d-flex align-items-center justify-content-between pt-3 border-top mt-2">
+                                        <div class="d-flex gap-3 text-muted small">
+                                            <span title="Votes">
+                                                <i class="bi bi-hand-thumbs-up me-1"></i> {{ $post->rating }}
+                                            </span>
+                                            <span title="Comments">
+                                                <i class="bi bi-chat me-1"></i> {{ $post->comments()->count() }} comments
+                                            </span>
+                                        </div>
+                                        <a href="{{ route('post.show', $post->id) }}"
+                                            class="fw-bold text-primary text-decoration-none small">
+                                            Read Full Story <i class="bi bi-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        @endcan
                     @empty
                         <div class="text-center py-5 bg-light rounded-3 border border-dashed">
                             <i class="bi bi-journal-x display-4 text-secondary mb-3 opacity-50"></i>

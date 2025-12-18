@@ -183,5 +183,22 @@ class PostController extends Controller
                 'date' => now(),
             ]);
         }
+
+    public function hide(string $id)
+    {
+        $post = Post::findOrFail($id);
+        $this->authorize('hide', $post);
+        $post->isactive = false;
+        $post->save();
+        return redirect()->back()->with('success', 'Post hidden successfully!');
+    }
+
+    public function unhide(string $id)
+    {
+        $post = Post::findOrFail($id);
+        $this->authorize('unhide', $post);
+        $post->isactive = true;
+        $post->save();
+        return redirect()->back()->with('success', 'Post unhidden successfully!');
     }
 }

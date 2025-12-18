@@ -48,6 +48,8 @@ Route::middleware(['auth', 'blocked'])->group(function () {
         Route::get('/post/{post}/edit', 'edit')->name('post.edit');
         Route::delete('/post/{post}', 'destroy')->name('post.delete');
         Route::put('/post/{post}', 'update')->name('post.update');
+        Route::post('/post/{id}/hide', 'hide')->name('post.hide');
+        Route::post('/post/{id}/unhide', 'unhide')->name('post.unhide');
     });
 
     Route::controller(AdminController::class)->group(function () {
@@ -74,6 +76,8 @@ Route::middleware(['auth', 'blocked'])->group(function () {
         Route::put('/comment/{id}', 'update')->name('comment.update');
         Route::delete('/comment/{id}', 'destroy')->name('comment.delete');
         Route::get('/comment/{id}/text', 'getText')->name('comment.getText');
+        Route::patch('/comment/{id}/hide', 'hide')->name('comment.hide');
+        Route::patch('/comment/{id}/unhide', 'unhide')->name('comment.unhide');
     });
 
     Route::controller(VoteController::class)->group(function () {

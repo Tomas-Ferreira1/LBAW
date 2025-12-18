@@ -106,6 +106,12 @@ class Post extends Model
             ->withCount('comments');
     }
 
+    public function scopeWithRelations($query): void
+    {
+        $query->with(['author', 'tags'])
+            ->withCount('comments');
+    }
+
     public function scopeByTag($query, ?string $tagName): void
     {
         if ($tagName) {

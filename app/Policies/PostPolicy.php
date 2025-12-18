@@ -19,9 +19,17 @@ class PostPolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, Post $post): bool
+    public function view(?User $user, Post $post): bool
     {
-        return true;
+        if ($post->isactive) {
+            return true;
+        }
+
+        if ($user) {
+            return $this->viewhidden($user, $post);
+        }
+
+        return false;
     }
 
     /**
@@ -67,6 +75,25 @@ class PostPolicy
     public function interact(User $user, Post $post): bool
     {
         return $user->id !== $post->author_id;
+    }
+
+    public function hide(User $user, Post $post): bool
+    {
+        if (!$post->isactive) return false;
+
+        return $user->isadmin;
+    }
+
+    public function unhide(User $user, Post $post): bool
+    {
+        if ($post->isactive) return false;
+
+        return $user->isadmin;
+    }
+
+    public function viewhidden(User $user, Post $post): bool
+    {
+        return $user->id === $post->author_id || (bool) $user->isadmin;
     }
 
 }

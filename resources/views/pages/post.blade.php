@@ -51,6 +51,22 @@
                     </button>
                 </form>
             @endcan
+
+            @can('hide', $post)
+                <form action="{{ route('post.hide', $post->id) }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-warning">
+                        <i class="bi bi-eye-slash"></i> Hide
+                    </button>
+                </form>
+            @elsecan('unhide', $post)
+                <form action="{{ route('post.unhide', $post->id) }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-success">
+                        <i class="bi bi-eye"></i> Unhide
+                    </button>
+                </form>
+            @endcan
         </div>
     </div>
 

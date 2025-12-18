@@ -16,7 +16,7 @@ class HomeController extends Controller
 
         $postsQuery = Post::query();
 
-        $postsQuery->activeWithRelations()
+        $postsQuery->withRelations()
             ->byTag($request->query('tag'))
             ->FullTextSearch($search)
             ->applySorting($sort, $search);
