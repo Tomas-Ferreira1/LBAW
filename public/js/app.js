@@ -173,19 +173,18 @@ function markRead(id, link) {
 
 function toggleNotifications() {
     const list = document.getElementById("notification-list");
-    list.classList.toggle("hidden");
-    if (!list.classList.contains("hidden")) {
+    list.classList.toggle("show");
+    if (!list.classList.contains("show")) {
         loadNotifications();
     }
 }
 setInterval(loadNotifications, 30000);
 
-// Close dropdown when clicking outside
 document.addEventListener("click", function (event) {
     const list = document.getElementById("notification-list");
     const button = document.getElementById("notificationButton");
+    //Clicking outside hiddens the noti dropdown
     if (!button.contains(event.target) && !list.contains(event.target)) {
-        list.classList.add("hidden");
         list.classList.remove("show");
     }
 });
