@@ -8,17 +8,10 @@ use App\Models\Post;
 use App\Models\Tag;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 class PostController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
     /**
      * Show the form for creating a new resource.
      */
@@ -28,9 +21,6 @@ class PostController extends Controller
         return view('pages.create_post', compact('tags'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -41,47 +31,49 @@ class PostController extends Controller
             'image' => ['nullable','image','mimes:jpeg,png,jpg','max:4096']
         ]);
 
-        $post = Auth::user()->posts()->create([
-            'title' => $validated['title'],
-            'text' => $validated['text'],
-        ]);
-
-        if (! empty($validated['tags'])) {
-            $post->tags()->syncWithoutDetaching($validated['tags']);
-        }
-
-        if (isset($request['image'])) {
-            // Image upload
-            $file = $request->file('image');
-            $fileName = $file->hashName();
-            $file->storeAs('images/post', $fileName, 'Images');
-
-            $post->coverphoto = $fileName;
-            $post->save();
-        }
-
-        $followers = auth()->user()->followers; 
-
-        foreach ($followers as $follower) {
-            Notification::create([
-                'title' => auth()->user()->name . ' posted something new.',
-                'notificationType' => 'post',
-                'user_id' => $follower->id, 
-                'actor_id' => auth()->id(),
-                'post_notify_id' => $post->id,
-                'date' => now(),
+        DB::beginTransaction();
+        try {
+            $post = Auth::user()->posts()->create([
+                'title' => $validated['title'],
+                'text' => $validated['text'],
             ]);
+
+            if (! empty($validated['tags'])) {
+                $post->tags()->syncWithoutDetaching($validated['tags']);
+            }
+
+            if ($request->hasFile('image')) {
+                $file = $request->file('image');
+                $fileName = $file->hashName();
+                $file->storeAs('images/post', $fileName, 'Images');
+
+                $post->coverphoto = $fileName;
+                $post->save();
+            }
+
+            $followers = auth()->user()->followers; 
+
+            foreach ($followers as $follower) {
+                Notification::create([
+                    'title' => auth()->user()->name . ' posted something new.',
+                    'notificationType' => 'post',
+                    'user_id' => $follower->id, 
+                    'actor_id' => auth()->id(),
+                    'post_notify_id' => $post->id,
+                    'date' => now(),
+                ]);
+            }
+
+            DB::commit();
+            return redirect('/');
+        } catch (\Exception $e) {
+            DB::rollBack();
+
+
+            return redirect()->back()->with('error', 'Failed to create post.');
         }
-        // ============
-
-        // redirect()->route('upload')->with([
-        //     'file' => $request['image'],
-        //     'id' => $post->id,
-        //     'type' => 'profile',
-        // ]);
-
-        return redirect('/');
     }
+
 
     /**
      * Display the specified resource.

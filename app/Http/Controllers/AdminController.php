@@ -92,12 +92,18 @@ class AdminController extends Controller
     {
         Gate::authorize('access-admin');
 
-        DB::beginTransaction(function () use ($user) {
+        DB::beginTransaction();
+        try {
             File::deleteFile('profile', $user->id);
             $user->deleteAccount();
-        });
+            DB::commit();
+            return redirect()->route('admin-users.show')->with('status', 'User deleted successfully.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('status', 'Failed to delete account:');
+        }
 
-        return redirect()->route('admin-users.show')->with('status', 'User deleted successfully.');
+        
     }
 
     public function approveTags(Tag $tag) {
