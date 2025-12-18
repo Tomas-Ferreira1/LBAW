@@ -41,8 +41,8 @@
   --bs-secondary: #aaa;
   --bs-success: #22b24c;
   --bs-info: #369;
-  --bs-warning: #f5e625;
-  --bs-danger: #f57a00;
+  --bs-warning: #ffc107;
+  --bs-danger: #dc3545;
   --bs-light: #f8f9fa;
   --bs-dark: #222;
   --bs-primary-rgb: 235, 104, 100;
@@ -3132,38 +3132,38 @@ textarea.form-control-lg {
 }
 
 .btn-warning {
-  --bs-btn-color: #fff;
-  --bs-btn-bg: #f5e625;
-  --bs-btn-border-color: #f5e625;
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #d0c41f;
-  --bs-btn-hover-border-color: #c4b81e;
-  --bs-btn-focus-shadow-rgb: 247, 234, 70;
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #c4b81e;
-  --bs-btn-active-border-color: #b8ad1c;
-  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
-  --bs-btn-disabled-color: #fff;
-  --bs-btn-disabled-bg: #f5e625;
-  --bs-btn-disabled-border-color: #f5e625;
+  --bs-btn-color: #000;
+  --bs-btn-bg: #ffc107;
+  --bs-btn-border-color: #ffc107;
+  --bs-btn-hover-color: #000;
+  --bs-btn-hover-bg: #e0a800;
+  --bs-btn-hover-border-color: #d39e00;
+  --bs-btn-focus-shadow-rgb: 255, 193, 7;
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: #d39e00;
+  --bs-btn-active-border-color: #c69500;
+  --bs-btn-disabled-color: #000;
+  --bs-btn-disabled-bg: #ffc107;
+  --bs-btn-disabled-border-color: #ffc107;
 }
+
 
 .btn-danger {
   --bs-btn-color: #fff;
-  --bs-btn-bg: #f57a00;
-  --bs-btn-border-color: #f57a00;
+  --bs-btn-bg: #dc3545;
+  --bs-btn-border-color: #dc3545;
   --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #d06800;
-  --bs-btn-hover-border-color: #c46200;
-  --bs-btn-focus-shadow-rgb: 247, 142, 38;
+  --bs-btn-hover-bg: #bb2d3b;
+  --bs-btn-hover-border-color: #b02a37;
+  --bs-btn-focus-shadow-rgb: 220, 53, 69;
   --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #c46200;
-  --bs-btn-active-border-color: #b85c00;
-  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-active-bg: #b02a37;
+  --bs-btn-active-border-color: #a52834;
   --bs-btn-disabled-color: #fff;
-  --bs-btn-disabled-bg: #f57a00;
-  --bs-btn-disabled-border-color: #f57a00;
+  --bs-btn-disabled-bg: #dc3545;
+  --bs-btn-disabled-border-color: #dc3545;
 }
+
 
 .btn-light {
   --bs-btn-color: #000;

@@ -29,11 +29,20 @@ class Report extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-    public function post() {
+    public function reportedUser() {
+        return $this->belongsTo(User::class, 'user_reported_id');
+    }
+
+    public function reportedPost() {
         return $this->belongsTo(Post::class, 'post_reported_id');
     }
 
-    public function reportedUser() {
-        return $this->belongsTo(User::class, 'user_reported_id');
+    public function reportedComment() {
+        return $this->belongsTo(Comment::class, 'comment_reported_id');
+    }
+
+    public function markAsResolved() {
+        $this->reportstatus = 'resolved';
+        $this->save();
     }
 }

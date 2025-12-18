@@ -70,6 +70,7 @@ class ProfilePolicy
     public function follow(User $user, User $model): bool
     {
         if ($user->id === $model->id) return false;
+        if ($model->deleted) return false;
 
         return !$user->following()->where('followed_id', $model->id)->exists();
     }
@@ -79,6 +80,9 @@ class ProfilePolicy
      */
     public function unfollow(User $user, User $model): bool
     {
+        if ($user->id === $model->id) return false;
+        if ($model->deleted) return false;
+
         return $user->following()->where('followed_id', $model->id)->exists();
     }
 }

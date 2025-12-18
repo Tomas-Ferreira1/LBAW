@@ -13,10 +13,15 @@ class Tag extends Model
     protected $fillable = [
         'name',
         'status',
+        'created_at'
     ];
 
     protected $attributes = [
         'status' => 'pending',
+    ];
+
+    protected $casts = [
+        'created_at' => 'datetime'
     ];
 
 

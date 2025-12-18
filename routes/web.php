@@ -56,9 +56,10 @@ Route::middleware(['auth', 'blocked'])->group(function () {
 
         Route::get('/admin/tags', 'showTags')->name('admin-tags.show');
         Route::patch('/admin/tags/approve/{tag}', 'approveTags')->name('admin-tags.approve');
-        Route::delete('/admin/tags/reject/{tag}', 'rejectTag')->name('admin-tags.reject');
+        Route::delete('/admin/tags/reject/{tag}', 'rejectTags')->name('admin-tags.reject');
 
         Route::get('/admin/reports', 'showReports')->name('admin-reports.show');
+        Route::patch('/admin/reports/resolve/{report}', 'markReportAsResolved')->name('admin-reports.resolve');
 
     });
 
