@@ -1,25 +1,29 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
     <title>NewSync</title>
 
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
-        <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-        <link rel="stylesheet" href="{{ asset('css/size.css') }}">
-        <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
-        @stack('styles')
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/size.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
+    @stack('styles')
 
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-        <script src="{{ asset('js/app.js') }}" defer></script>
-        <script src="{{ asset('js/report.js') }}" defer></script>
-        @stack('scripts')
-        
-    </head>
-    <body class="d-flex flex-column min-vh-100">
-        
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('js/app.js') }}" defer></script>
+    <script src="{{ asset('js/report.js') }}" defer></script>
+    @stack('scripts')
+
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
     <header class="d-flex align-items-center p-3 border-bottom position-relative">
 
         <h1 class="m-0 position-absolute start-50 translate-middle-x">
@@ -47,25 +51,26 @@
     </header>
 
 
-        <main>
-            <section id="content">
-                @if (session('status'))
-                    <div style="background: #e6fffa; color: #2c7a7b; padding: 10px; margin-bottom: 20px; border: 1px solid #b2f5ea; border-radius: 4px;">
-                        {{ session('status') }}
-                    </div>
-                @endif
+    <main>
+        <section id="content">
+            @if (session('status'))
+                <div
+                    style="background: #e6fffa; color: #2c7a7b; padding: 10px; margin-bottom: 20px; border: 1px solid #b2f5ea; border-radius: 4px;">
+                    {{ session('status') }}
+                </div>
+            @endif
 
-                @if (session('success'))
+            @if (session('success'))
                 <div class="alert alert-success m-3">
                     {{ session('success') }}
                 </div>
-                @endif
+            @endif
 
-                @yield('content')
-            </section>
-        </main>
-        @include('partials.footer')
+            @yield('content')
+        </section>
+    </main>
+    @include('partials.footer')
+    @include('partials.report_modal')
+</body>
 
-        @include('partials.report_modal')
-    </body>
 </html>

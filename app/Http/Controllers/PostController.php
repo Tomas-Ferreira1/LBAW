@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Notification;
 use Illuminate\Http\Request;
 use App\Models\Post;
 use App\Models\Tag;
@@ -58,6 +59,27 @@ class PostController extends Controller
             $post->coverphoto = $fileName;
             $post->save();
         }
+
+        $followers = auth()->user()->followers; 
+
+        foreach ($followers as $follower) {
+            Notification::create([
+                'title' => auth()->user()->name . ' posted something new.',
+                'notificationType' => 'post',
+                'user_id' => $follower->id, 
+                'actor_id' => auth()->id(),
+                'post_notify_id' => $post->id,
+                'date' => now(),
+            ]);
+        }
+        // ============
+
+        // redirect()->route('upload')->with([
+        //     'file' => $request['image'],
+        //     'id' => $post->id,
+        //     'type' => 'profile',
+        // ]);
+
         return redirect('/');
     }
 
@@ -155,5 +177,19 @@ class PostController extends Controller
         }
                 
         return redirect('/')->with('success', 'Post deleted successfully!');
+    }
+
+    public function likePost(Request $request, Post $post)
+    {
+        if ($post->user_id != auth()->id()) {
+            Notification::create([
+                'title' => auth()->user() . ' liked your post.',
+                'notificationtype' => 'rate',
+                'user_id' => $post->user_id,
+                'actor_id' => auth()->id(),
+                'post_notify_id' => $post->id,
+                'date' => now(),
+            ]);
+        }
     }
 }

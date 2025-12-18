@@ -120,3 +120,72 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 });
+
+function loadNotifications() {
+    fetch("/notifications")
+        .then((response) => response.json())
+        .then((data) => {
+            const list = document.getElementById("notification-list");
+            list.innerHTML = "";
+
+            list.classList.remove("show");
+
+            if (data.length === 0) {
+                list.innerHTML =
+                    '<div class="p-4 text-center text-muted small">No notifications</div>';
+                return;
+            }
+
+            data.forEach((notif) => {
+                let link = "#";
+                if (notif.post_notify_id)
+                    link = `/posts/${notif.post_notify_id}`;
+
+                const item = document.createElement("div");
+                item.className = `dropdown-item cursor-pointer ${
+                    notif.notificationRead ? "opacity-75" : "fw-bold bg-light"
+                }`;
+                item.style.cursor = "pointer";
+                item.onclick = () => markRead(notif.id, link);
+                item.innerHTML = `
+                    <p class="mb-1 small">${notif.title}</p>
+                    <span class="text-muted" style="font-size: 0.75rem;">${notif.date}</span>
+                `;
+                list.appendChild(item);
+            });
+        })
+        .catch((error) => {
+            console.error("Error loading notifications:", error);
+        });
+}
+
+function markRead(id, link) {
+    fetch(`/notifications/${id}/read`, {
+        method: "POST",
+        headers: {
+            "X-CSRF-TOKEN": "{{ csrf_token() }}",
+            "Content-Type": "application/json",
+        },
+    }).then(() => {
+        window.location.href = link;
+    });
+}
+
+function toggleNotifications() {
+    const list = document.getElementById("notification-list");
+    list.classList.toggle("hidden");
+    if (!list.classList.contains("hidden")) {
+        loadNotifications();
+    }
+}
+setInterval(loadNotifications, 30000);
+
+// Close dropdown when clicking outside
+document.addEventListener("click", function (event) {
+    const list = document.getElementById("notification-list");
+    const button = document.getElementById("notificationButton");
+    if (!button.contains(event.target) && !list.contains(event.target)) {
+        list.classList.add("hidden");
+        list.classList.remove("show");
+    }
+});
