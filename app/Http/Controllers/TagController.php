@@ -29,6 +29,7 @@ class TagController extends Controller
         Tag::create([
             'name' => $validated['name'],
             'status' => 'pending',
+            'created_at' => now()
         ]);
 
         return back()->with('success', 'Topic proposed successfully! It is pending approval.');

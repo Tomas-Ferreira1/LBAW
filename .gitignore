@@ -23,7 +23,8 @@ Homestead.yaml
 Thumbs.db
 composer.*
 /storage/debugbar
-
+_ide_helper.php
+.phpstorm.meta.php
 
 
 

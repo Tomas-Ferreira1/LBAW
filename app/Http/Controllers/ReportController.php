@@ -5,13 +5,16 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Report;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class ReportController extends Controller
 {
 
     public function show(Report $report)
     {
-        return view('pages.report-details', $report);
+        Gate::authorize('access-admin');
+        
+        return view('pages.report-details', compact('report'));
     }
 
 

@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use App\Models\User;
+use App\Models\File;
 use Illuminate\Support\Facades\Storage;
 
 class ProfileController extends Controller
@@ -80,13 +81,17 @@ class ProfileController extends Controller
 
         $this->authorize('delete', $user);
 
-        DB::beginTransaction( function () use ($user) {
+        DB::beginTransaction();
+        try {
             File::deleteFile('profile', $user->id);
             Auth::logout();
-            $user->delete();
-            }
-        );
+            $user->deleteAccount();
+            DB::commit();
 
-        return redirect('login')->with('status', 'Account deleted successfully!');
+            return redirect('login')->with('status', 'Account deleted successfully!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('error', 'Failed to delete account.');
+        }
     }
 }

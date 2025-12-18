@@ -15,6 +15,7 @@ use App\Http\Controllers\FileController;
 use App\Http\Controllers\VoteController;
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\MailController;
+use App\Http\Controllers\NotificationController;
 Use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\ReportController;
 
@@ -34,8 +35,8 @@ Route::middleware(['auth', 'blocked'])->group(function () {
         Route::delete('/users/{user}', 'destroy')->name('profile.delete');
     });
 
-    Route::post('/users/{id}/follow', [FollowController::class, 'store'])->name('profile.follow');
-    Route::delete('/users/{id}/follow', [FollowController::class, 'destroy'])->name('profile.unfollow');
+    Route::post('/users/{user}/follow', [FollowController::class, 'store'])->name('profile.follow');
+    Route::delete('/users/{user}/follow', [FollowController::class, 'destroy'])->name('profile.unfollow');
 
     Route::controller(LogoutController::class)->group(function () {
         Route::get('/logout', 'logout')->name('logout');
@@ -44,9 +45,11 @@ Route::middleware(['auth', 'blocked'])->group(function () {
     Route::controller(PostController::class)->group(function () {
         Route::get('/post', 'create')->name('post.create');
         Route::post('/post', 'store')->name('post.store');
-        Route::get('/post/{id}/edit', 'edit')->name('post.edit');
-        Route::delete('/post/{id}', 'destroy')->name('post.delete');
-        Route::put('/post/{id}', 'update')->name('post.update');
+        Route::get('/post/{post}/edit', 'edit')->name('post.edit');
+        Route::delete('/post/{post}', 'destroy')->name('post.delete');
+        Route::put('/post/{post}', 'update')->name('post.update');
+        Route::post('/post/{id}/hide', 'hide')->name('post.hide');
+        Route::post('/post/{id}/unhide', 'unhide')->name('post.unhide');
     });
 
     Route::controller(AdminController::class)->group(function () {
@@ -56,9 +59,10 @@ Route::middleware(['auth', 'blocked'])->group(function () {
 
         Route::get('/admin/tags', 'showTags')->name('admin-tags.show');
         Route::patch('/admin/tags/approve/{tag}', 'approveTags')->name('admin-tags.approve');
-        Route::delete('/admin/tags/reject/{tag}', 'rejectTag')->name('admin-tags.reject');
+        Route::delete('/admin/tags/reject/{tag}', 'rejectTags')->name('admin-tags.reject');
 
         Route::get('/admin/reports', 'showReports')->name('admin-reports.show');
+        Route::patch('/admin/reports/resolve/{report}', 'markReportAsResolved')->name('admin-reports.resolve');
 
     });
 
@@ -72,6 +76,8 @@ Route::middleware(['auth', 'blocked'])->group(function () {
         Route::put('/comment/{id}', 'update')->name('comment.update');
         Route::delete('/comment/{id}', 'destroy')->name('comment.delete');
         Route::get('/comment/{id}/text', 'getText')->name('comment.getText');
+        Route::patch('/comment/{id}/hide', 'hide')->name('comment.hide');
+        Route::patch('/comment/{id}/unhide', 'unhide')->name('comment.unhide');
     });
 
     Route::controller(VoteController::class)->group(function () {
@@ -85,8 +91,10 @@ Route::middleware(['auth', 'blocked'])->group(function () {
         Route::get('/report/{report}', 'show')->name('report.show');
         Route::post('/report', 'store')->name('report.store');
     });
-    
 
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.list');
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.readAll');
 });
 
 Route::middleware('guest')->group(function () {

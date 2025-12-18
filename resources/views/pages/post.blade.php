@@ -4,6 +4,7 @@
 
 @section('content')
 
+
 <div class="container mt-4">
 
     <div class="d-flex justify-content-between align-items-start mb-4">
@@ -47,6 +48,22 @@
                     @method('DELETE')
                     <button type="submit" class="btn btn-outline-danger">
                         <i class="bi bi-trash"></i> Delete
+                    </button>
+                </form>
+            @endcan
+
+            @can('hide', $post)
+                <form action="{{ route('post.hide', $post->id) }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-warning">
+                        <i class="bi bi-eye-slash"></i> Hide
+                    </button>
+                </form>
+            @elsecan('unhide', $post)
+                <form action="{{ route('post.unhide', $post->id) }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-success">
+                        <i class="bi bi-eye"></i> Unhide
                     </button>
                 </form>
             @endcan

@@ -104,4 +104,26 @@ class CommentController extends Controller
         $this->authorize('update', $comment);
         return response()->json(['text' => $comment->text]);
     }
+
+    public function hide(string $id)
+    {
+        $comment = Comment::findOrFail($id);
+        $this->authorize('hide', $comment);
+
+        $comment->isactive = false;
+        $comment->save();
+
+        return redirect()->route('post.show', $comment->post_id)->with('success', 'Comment hidden.');
+    }
+
+    public function unhide(string $id)
+    {
+        $comment = Comment::findOrFail($id);
+        $this->authorize('unhide', $comment);
+
+        $comment->isactive = true;
+        $comment->save();
+
+        return redirect()->route('post.show', $comment->post_id)->with('success', 'Comment now visible.');
+    }
 }
