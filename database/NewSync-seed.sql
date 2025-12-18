@@ -713,8 +713,12 @@ INSERT INTO tag (name, status) VALUES
 ('Health', 'approved'),
 ('Design', 'approved'),
 ('Technology', 'approved'),
-('Entertainment', 'approved');
-
+('Entertainment', 'approved'),
+('Photography', 'pending'),
+('Art', 'pending'),
+('Music', 'pending'),
+('Education', 'pending'),
+('Finance', 'pending');
 
 
 INSERT INTO groups (name, description, creator_id, isActive) VALUES
@@ -1261,16 +1265,45 @@ INSERT INTO user_follows_tag (user_id, tag_id) VALUES
 (5, 5);
 
 INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
-('This post contains inappropriate language.', 'pending', 'post', 2, 5);
+('This post contains offensive or inappropriate language.', 'pending', 'post', 2, 5);
 
 INSERT INTO report (description, reportStatus, reportType, user_id, user_reported_id) VALUES
-('User BobTheBuilder is spamming other users.', 'resolved', 'user', 1, 3);
+('User BobTheBuilder is spamming other users repeatedly.', 'resolved', 'user', 1, 3);
 
 INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
-('Misleading scientific claims.', 'pending', 'post', 3, 6);
+('This post contains misleading scientific claims.', 'pending', 'post', 3, 6);
 
 INSERT INTO report (description, reportStatus, reportType, user_id, comment_reported_id) VALUES
-('Inappropriate comment tone.', 'pending', 'comment', 4, 7);
+('Comment contains inappropriate tone or harassment.', 'pending', 'comment', 4, 7);
 
-INSERT INTO report (description, reportStatus, reportType, user_id, group_reported_id) VALUES
-('Group contains spam links.', 'pending', 'group', 6, 5);
+INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
+('This post provides misleading information about science.', 'pending', 'post', 6, 6);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
+('This post promotes hate speech or discrimination.', 'pending', 'post', 5, 8);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, user_reported_id) VALUES
+('User is constantly commenting slurs on my posts.', 'pending', 'user', 7, 9);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, comment_reported_id) VALUES
+('Comment includes personal attacks on another user.', 'pending', 'comment', 2, 10);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
+('This post contains false or misleading financial advice.', 'pending', 'post', 8, 11);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
+('Post contains explicit content not suitable for minors.', 'pending', 'post', 4, 12);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, user_reported_id) VALUES
+('He is harassing members in comments.', 'pending', 'user', 6, 13);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, comment_reported_id) VALUES
+('Comment contains offensive language and threats.', 'pending', 'comment', 1, 14);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
+('This post contains copyrighted material without permission.', 'pending', 'post', 9, 15);
+
+
+INSERT INTO report (description, reportStatus, reportType, user_id, comment_reported_id) VALUES
+('Comment is irrelevant and spammy in nature.', 'pending', 'comment', 5, 17);
+
