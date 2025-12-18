@@ -4,12 +4,6 @@
 
 @section('content')
 
-@if (session('error'))
-    <div class="alert alert-danger">
-        {{ session('error') }}
-    </div>
-@endif
-
 <div class="container">
 
     <div class="row justify-content-center align-items-center min-vh-75 py-5">

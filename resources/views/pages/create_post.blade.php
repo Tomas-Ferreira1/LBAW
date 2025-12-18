@@ -4,17 +4,7 @@
 
 @section('content')
 
-@if ($errors->any())
-  <div class="alert alert-danger">
-    <ul class="mb-0">
-      @foreach ($errors->all() as $error)
-        <li>{{ $error }}</li>
-      @endforeach
-    </ul>
-  </div>
-@endif
-
-<div class="card shadow-lg border-0 rounded-4 p-4 container mt-5">
+<div class="card shadow-lg border-0 rounded-4 p-4 container mt-5 mb-5">
   <h1 class="fw-bold mb-4">Create Post</h1>
   <form method="POST" action="{{ route('post.store') }}" enctype="multipart/form-data">
     @csrf
@@ -35,7 +25,7 @@
     <div class="mb-3">
       <label for="tags" class="form-label">Tags</label>
       <details class="mb-0">
-        <summary class="btn btn-outline-secondary">Select tags</summary>
+        <summary class="btn btn-outline-primary">Select tags</summary>
         <div class="p-2">
           @isset($tags)
             @foreach($tags as $tag)

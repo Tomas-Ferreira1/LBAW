@@ -35,7 +35,7 @@
             
             @can('update', $post)
                 <a href="{{ route('post.edit', $post->id) }}" 
-                    class="btn btn-outline-secondary">
+                    class="btn btn-outline-primary">
                     <i class="bi bi-pencil-square"></i> Edit
                 </a>
             @endcan
