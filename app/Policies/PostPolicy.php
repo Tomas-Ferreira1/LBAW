@@ -81,14 +81,14 @@ class PostPolicy
     {
         if (!$post->isactive) return false;
 
-        return $user->id === $post->author_id || $user->isadmin;
+        return $user->isadmin;
     }
 
     public function unhide(User $user, Post $post): bool
     {
         if ($post->isactive) return false;
 
-        return $user->id === $post->author_id || (bool) $user->isadmin;
+        return $user->isadmin;
     }
 
     public function viewhidden(User $user, Post $post): bool
