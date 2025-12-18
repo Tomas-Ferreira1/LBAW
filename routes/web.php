@@ -44,9 +44,9 @@ Route::middleware(['auth', 'blocked'])->group(function () {
     Route::controller(PostController::class)->group(function () {
         Route::get('/post', 'create')->name('post.create');
         Route::post('/post', 'store')->name('post.store');
-        Route::get('/post/{id}/edit', 'edit')->name('post.edit');
-        Route::delete('/post/{id}', 'destroy')->name('post.delete');
-        Route::put('/post/{id}', 'update')->name('post.update');
+        Route::get('/post/{post}/edit', 'edit')->name('post.edit');
+        Route::delete('/post/{post}', 'destroy')->name('post.delete');
+        Route::put('/post/{post}', 'update')->name('post.update');
     });
 
     Route::controller(AdminController::class)->group(function () {

@@ -99,6 +99,10 @@ class User extends Authenticatable
 
     public function deleteAccount()
     {
+
+        $this->following()->detach();
+        $this->followers()->detach();
+
         $this->update([
             'name' => 'deleted_user_' . $this->id,
             'email' => null,
