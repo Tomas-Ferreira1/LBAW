@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
     const searchInput = document.getElementById("search-input");
     const postsContainer = document.getElementById("posts-container");
+    const badge = document.getElementById("notification-badge");
     let searchTimeout;
 
     const updateFeed = async (url) => {
@@ -12,15 +13,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 headers: { "X-Requested-With": "XMLHttpRequest" },
             });
 
-            if (!response.ok) {
-                console.error("Error getting posts:", response.statusText);
-                return;
-            }
+            if (!response.ok) throw new Error(response.statusText);
+
             postsContainer.innerHTML = await response.text();
-            /*
-            pushstate("state", "title", "url")
-            The new URL can be any URL in the same origin as the current URL. In contrast, setting window.location keeps you at the same document only if you modify only the hash.
-            */
             window.history.pushState(null, "", url);
         } catch (error) {
             console.error("Network error:", error);
@@ -32,25 +27,33 @@ document.addEventListener("DOMContentLoaded", () => {
     if (searchInput) {
         searchInput.addEventListener("input", () => {
             clearTimeout(searchTimeout);
-
             searchTimeout = setTimeout(() => {
                 const url = new URL(window.location.href);
-                const params = url.searchParams;
                 const searchTerm = searchInput.value.trim();
-                const tag = params.get("tag");
 
-                if (searchTerm) params.set("search", searchTerm);
-                else params.delete("search");
+                if (searchTerm) url.searchParams.set("search", searchTerm);
+                else url.searchParams.delete("search");
 
-                if (tag) params.set("tag", tag);
-                else params.delete("tag");
-
-                params.delete("page");
-
+                url.searchParams.delete("page");
                 updateFeed(url.toString());
             }, 800);
         });
     }
+
+    const tagLinks = document.querySelectorAll('.d-flex.gap-2 a[href*="tag="]');
+    tagLinks.forEach((link) => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            const url = new URL(this.href);
+            const currentSearchValue = searchInput?.value.trim();
+
+            if (currentSearchValue)
+                url.searchParams.set("search", currentSearchValue);
+            else url.searchParams.delete("search");
+
+            window.location.href = url.toString();
+        });
+    });
 
     document.addEventListener("click", async function (e) {
         const editToggle =
@@ -64,10 +67,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (form.classList.contains("d-none")) {
                 try {
                     const response = await fetch(`/comment/${id}/text`);
-                    if (!response.ok) {
-                        console.error("Failed to fetch comment text");
-                        return;
-                    }
                     const data = await response.json();
                     const textarea = form.querySelector("textarea");
                     if (textarea) {
@@ -77,16 +76,12 @@ document.addEventListener("DOMContentLoaded", () => {
                     console.error("Error fetching comment text:", error);
                 }
             }
-
             form.classList.toggle("d-none");
             display.style.display = form.classList.contains("d-none")
                 ? ""
                 : "none";
-            return;
         }
 
-        const cancelBtn =
-            e.target.closest && e.target.closest(".btn-cancel-edit");
         if (cancelBtn) {
             const id = cancelBtn.dataset.id;
             const form = document.getElementById("comment-edit-form-" + id);
@@ -96,39 +91,40 @@ document.addEventListener("DOMContentLoaded", () => {
             display.style.display = "";
         }
     });
-});
 
-//when tag is selected I set the variables of search
-document.addEventListener("DOMContentLoaded", function () {
-    const searchInput = document.getElementById("search-input");
-    const tagLinks = document.querySelectorAll('.d-flex.gap-2 a[href*="tag="]');
-
-    tagLinks.forEach((link) => {
-        link.addEventListener("click", function (e) {
-            e.preventDefault();
-            console.log("Tag link clicked(Before):", this.href);
-            const url = new URL(this.href);
-            const currentSearchValue = searchInput.value.trim();
-
-            if (currentSearchValue) {
-                url.searchParams.set("search", currentSearchValue);
-            } else {
-                url.searchParams.delete("search");
-            }
-            console.log("Tag link clicked(After):", this.href);
-            window.location.href = url.toString();
-        });
+    // --- Notification Dropdown Auto-Close ---
+    document.addEventListener("click", function (event) {
+        const list = document.getElementById("notification-list");
+        const button = document.getElementById("notificationButton");
+        if (
+            list &&
+            button &&
+            !button.contains(event.target) &&
+            !list.contains(event.target)
+        ) {
+            list.classList.remove("show");
+        }
     });
+
+    //Removing the bug where fater login/register the notifications would load before home page
+    const isAuthPage =
+        window.location.pathname.includes("login") ||
+        window.location.pathname.includes("register");
+    if (badge && !isAuthPage) {
+        loadNotifications();
+        setInterval(loadNotifications, 30000);
+    }
 });
 
 function loadNotifications() {
+    const list = document.getElementById("notification-list");
+    const badge = document.getElementById("notification-badge");
+    if (!badge) return; // Guard clause
+
     fetch("/notifications")
         .then((response) => response.json())
         .then((data) => {
-            const list = document.getElementById("notification-list");
-            const badge = document.getElementById("notification-badge");
             list.innerHTML = "";
-
             const unreadCount = data.filter((n) => !n.notificationRead).length;
 
             if (unreadCount > 0) {
@@ -138,8 +134,6 @@ function loadNotifications() {
                 badge.classList.add("d-none");
             }
 
-            list.classList.remove("show");
-
             if (data.length === 0) {
                 list.innerHTML =
                     '<div class="p-4 text-center text-muted small">No notifications</div>';
@@ -147,17 +141,16 @@ function loadNotifications() {
             }
 
             data.forEach((notif) => {
-                let link = notif.post_notify_id
+                const link = notif.post_notify_id
                     ? `/post/${notif.post_notify_id}`
                     : "#";
-
                 const item = document.createElement("div");
                 item.className = `notification-item cursor-pointer ${
                     notif.notificationRead
                         ? "opacity-75"
                         : "unread-bold bg-light"
                 }`;
-
+                item.style.cursor = "pointer";
                 item.onclick = () => markRead(notif.id, link);
 
                 item.innerHTML = `
@@ -167,18 +160,15 @@ function loadNotifications() {
                 list.appendChild(item);
             });
         })
-        .catch((error) => {
-            console.error("Error loading notifications:", error);
-        });
+        .catch((error) => console.error("Error loading notifications:", error));
 }
 
 function markRead(id, link) {
-    console.log("Marking notification as read:", id);
+    const token = document.querySelector('meta[name="csrf-token"]')?.content;
     fetch(`/notifications/${id}/read`, {
         method: "POST",
         headers: {
-            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]')
-                .content,
+            "X-CSRF-TOKEN": token,
             "Content-Type": "application/json",
         },
     }).then(() => {
@@ -188,20 +178,12 @@ function markRead(id, link) {
 
 function toggleNotifications() {
     const list = document.getElementById("notification-list");
+    if (!list) return;
+
+    const isOpening = !list.classList.contains("show");
     list.classList.toggle("show");
-    if (!list.classList.contains("show")) {
+
+    if (isOpening) {
         loadNotifications();
     }
 }
-//Initial load
-loadNotifications();
-setInterval(loadNotifications, 30000);
-
-document.addEventListener("click", function (event) {
-    const list = document.getElementById("notification-list");
-    const button = document.getElementById("notificationButton");
-    //Clicking outside hiddens the noti dropdown
-    if (!button.contains(event.target) && !list.contains(event.target)) {
-        list.classList.remove("show");
-    }
-});
