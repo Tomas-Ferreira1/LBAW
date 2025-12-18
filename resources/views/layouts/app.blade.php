@@ -30,7 +30,10 @@
             <a href="{{ url('/') }}" class="text-decoration-none text-dark">{{ config('app.name', 'NewSync') }}</a>
         </h1>
 
-        <div class="header-actions ms-auto">
+        <div class="header-actions d-flex align-items-center ms-auto gap-2">
+            @auth
+                @include('partials.notifications')
+            @endauth
             @can('access-admin')
                 <a href="{{ route('admin-users.show') }}" class="btn btn-outline-warning me-2">
                     Admin Dashboard
