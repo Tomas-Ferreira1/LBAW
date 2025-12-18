@@ -8,7 +8,7 @@ SET search_path TO lbaw2584;
 CREATE TYPE memberStatus AS ENUM ('invited', 'member');
 CREATE TYPE reportStatus AS ENUM ('pending', 'resolved');
 CREATE TYPE reportType AS ENUM ('user', 'post', 'comment', 'group');
-CREATE TYPE notificationType AS ENUM ('post', 'comment', 'rate', 'report', 'group', 'invite');
+CREATE TYPE notificationType AS ENUM ('post', 'comment', 'rate', 'report', 'group', 'invite', 'follow');
 CREATE TYPE tagStatus AS ENUM ('pending', 'approved');
 
 -----------------------------------------
@@ -131,17 +131,19 @@ CREATE TABLE notification (
     notificationRead BOOLEAN NOT NULL DEFAULT FALSE,
     notificationType notificationType NOT NULL,
     user_id           INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE ON UPDATE CASCADE,
+    actor_id          INTEGER REFERENCES users (id) ON DELETE CASCADE ON UPDATE CASCADE,
     post_notify_id    INTEGER REFERENCES post (id) ON DELETE CASCADE ON UPDATE CASCADE,
     comment_notify_id INTEGER REFERENCES comment (id) ON DELETE CASCADE ON UPDATE CASCADE,
     report_notify_id  INTEGER REFERENCES report (id) ON DELETE CASCADE ON UPDATE CASCADE,
     group_notify_id   INTEGER REFERENCES groups (id) ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT ck_one_notified_entity CHECK (
-        (notificationType = 'post' AND post_notify_id IS NOT NULL AND comment_notify_id IS NULL AND report_notify_id IS NULL AND group_notify_id IS NULL) OR
-        (notificationType = 'comment' AND comment_notify_id IS NOT NULL AND post_notify_id IS NULL AND report_notify_id IS NULL AND group_notify_id IS NULL) OR
-        (notificationType = 'rate' AND ((post_notify_id IS NOT NULL AND comment_notify_id IS NULL) OR (post_notify_id IS NULL AND comment_notify_id IS NOT NULL)) AND report_notify_id IS NULL AND group_notify_id IS NULL) OR
-        (notificationType = 'report' AND report_notify_id IS NOT NULL AND post_notify_id IS NULL AND comment_notify_id IS NULL AND group_notify_id IS NULL) OR
-        (notificationType = 'group' AND group_notify_id IS NOT NULL AND post_notify_id IS NOT NULL AND comment_notify_id IS NULL AND report_notify_id IS NULL) OR
-        (notificationType = 'invite' AND group_notify_id IS NOT NULL AND post_notify_id IS NULL AND comment_notify_id IS NULL AND report_notify_id IS NULL)
+    CONSTRAINT ck_notification_logic CHECK (
+        (notificationType = 'post' AND post_notify_id IS NOT NULL) OR
+        (notificationType = 'comment' AND comment_notify_id IS NOT NULL) OR
+        (notificationType = 'rate' AND (post_notify_id IS NOT NULL OR comment_notify_id IS NOT NULL)) OR
+        (notificationType = 'report' AND report_notify_id IS NOT NULL) OR
+        (notificationType = 'follow' AND actor_id IS NOT NULL) OR
+        (notificationType = 'group' AND group_notify_id IS NOT NULL AND post_notify_id IS NOT NULL) OR  
+        (notificationType = 'invite' AND group_notify_id IS NOT NULL)
     )
 );
 

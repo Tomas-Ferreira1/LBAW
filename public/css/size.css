@@ -22,3 +22,7 @@ main {
     height: 80px;
     object-fit: cover;
 }
+
+.dropdown-menu {
+    z-index: 1055;
+}
