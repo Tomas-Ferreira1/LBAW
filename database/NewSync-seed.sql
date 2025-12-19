@@ -24,7 +24,8 @@ CREATE TABLE users (
     reputation INTEGER NOT NULL DEFAULT 0,
     isAdmin BOOLEAN NOT NULL,
     isBlocked BOOLEAN NOT NULL,
-    remember_token VARCHAR(255)
+    remember_token VARCHAR(255),
+    google_id VARCHAR
 );
 
 CREATE TABLE tag (

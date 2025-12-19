@@ -25,6 +25,7 @@ class User extends Authenticatable
         'reputation',
         'isadmin',
         'isblocked',
+        'google_id'
     ];
 
     protected $hidden = [
