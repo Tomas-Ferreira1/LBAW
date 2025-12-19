@@ -187,3 +187,32 @@ function toggleNotifications() {
         loadNotifications();
     }
 }
+
+function clearAllNotifications(event) {
+    event.stopPropagation();
+
+    fetch("/notifications/read-all", {
+        method: "POST",
+        headers: {
+            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]')
+                .content,
+            "Content-Type": "application/json",
+        },
+    })
+        .then((response) => response.json())
+        .then((data) => {
+            if (data.success) {
+                const badge = document.getElementById("notification-badge");
+                badge.classList.add("d-none");
+
+                const items = document.querySelectorAll(".notification-item");
+                items.forEach((item) => {
+                    item.classList.remove("unread-bold", "bg-light");
+                    item.classList.add("opacity-75");
+                });
+            }
+        })
+        .catch((error) =>
+            console.error("Error clearing notifications:", error)
+        );
+}
