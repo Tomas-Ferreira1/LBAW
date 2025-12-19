@@ -4,7 +4,7 @@
 
 @section('content')
 
-<div class="card shadow-lg border-0 rounded-4 p-4 container mt-5">
+<div class="card shadow-lg border-0 rounded-4 p-4 container mt-5 mb-5">
   <h1 class="fw-bold mb-4">Edit Post</h1>
   <form method="POST" action="{{ route('post.update', $post->id) }}" enctype="multipart/form-data">
     @csrf
