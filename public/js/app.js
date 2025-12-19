@@ -120,7 +120,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function loadNotifications() {
-    const list = document.getElementById("notification-list");
+    const list = document.getElementById("notification-items-container");
     const badge = document.getElementById("notification-badge");
     if (!badge) return; // Guard clause
 

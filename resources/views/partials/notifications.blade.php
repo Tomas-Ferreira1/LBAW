@@ -9,7 +9,7 @@
         </div>
     </button>
     <div id="notification-list" class="dropdown-menu dropdown-menu-end shadow"
-        style="width: 320px; max-height: 400px; right: 0; left: auto;">>
+        style="width: 320px; right: 0; left: auto;">
         <div class="d-flex justify-content-between align-items-center p-2 border-bottom">
             <span class="fw-bold small ps-2">Notifications</span>
             <button onclick="clearAllNotifications(event)" class="btn btn-link btn-sm text-decoration-none p-0 pe-2"
@@ -17,6 +17,7 @@
                 Mark all as read
             </button>
         </div>
-        <div id="notification-items-container"></div>
+        <div id="notification-items-container" style="max-height: 300px; overflow-y: auto;">
+        </div>
     </div>
 </div>

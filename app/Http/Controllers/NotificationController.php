@@ -23,10 +23,10 @@ class NotificationController extends Controller
         return response()->json($notifications);
     }
 
-    public function clearAll(){
+    public function readAll(){
         Notification::where('user_id', auth()->id())
-            ->where('notificationRead', false)
-            ->update(['notificationRead' => true]);
+            ->where('notificationread', false)
+            ->update(['notificationread' => true]);
 
         return response()->json(['success' => true]);
     }
