@@ -52,19 +52,6 @@ class PostController extends Controller
                 $post->save();
             }
 
-            $followers = auth()->user()->followers; 
-
-            foreach ($followers as $follower) {
-                Notification::create([
-                    'title' => auth()->user()->name . ' posted something new.',
-                    'notificationType' => 'post',
-                    'user_id' => $follower->id, 
-                    'actor_id' => auth()->id(),
-                    'post_notify_id' => $post->id,
-                    'date' => now(),
-                ]);
-            }
-
             DB::commit();
             return redirect('/');
         } catch (\Exception $e) {
