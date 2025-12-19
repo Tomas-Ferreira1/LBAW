@@ -93,9 +93,11 @@ Route::middleware(['auth', 'blocked'])->group(function () {
         Route::post('/report', 'store')->name('report.store');
     });
 
-    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.list');
-    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
-    Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.readAll');
+    Route::controller(NotificationController::class)->group(function () {
+        Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.list');
+        Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+        Route::post('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.readAll');
+    }); 
 });
 
 Route::middleware('guest')->group(function () {
