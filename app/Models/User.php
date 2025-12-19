@@ -117,4 +117,9 @@ class User extends Authenticatable
         $this->password = $password;
         $this->save();
     }
+
+    public function isDeleted(): bool
+    {
+        return $this->email == NULL;
+    }
 }
