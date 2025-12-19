@@ -127,7 +127,9 @@
                                     <h3 class="h4 fw-bold mb-2 font-serif">
                                         <a href="{{ route('post.show', $post->id) }}"
                                             class="text-decoration-none text-dark hover-primary">
-                                            {{ $post->title }}
+                                            @if (!$post->isactive)
+                                                [Hidden]
+                                            @endif{{ $post->title }}
                                         </a>
                                     </h3>
 
