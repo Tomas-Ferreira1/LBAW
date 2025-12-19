@@ -118,4 +118,8 @@ class User extends Authenticatable
         $this->password = $password;
         $this->save();
     }
+
+    public function hasGoogleId() {
+        return $this->google_id !== null;
+    }
 }
