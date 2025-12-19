@@ -57,24 +57,26 @@
                             ->first();
                         $userVoteValue = $vote ? (int) $vote->pivot->rating : null;
                     @endphp
-                    <div class="d-flex gap-2 mb-4 vote-container" data-post-id="{{ $post->id }}">
-                        <button type="button"
-                            class="btn btn-vote {{ $userVoteValue === 1 ? 'btn-primary' : 'btn-outline-primary' }}"
-                            data-vote="1">
-                            <i class="bi bi-hand-thumbs-up-fill"></i> Like
-                        </button>
+                    @auth
+                        <div class="d-flex gap-2 mb-4 vote-container" data-post-id="{{ $post->id }}">
+                            <button type="button"
+                                class="btn btn-vote {{ $userVoteValue === 1 ? 'btn-primary' : 'btn-outline-primary' }}"
+                                data-vote="1">
+                                <i class="bi bi-hand-thumbs-up-fill"></i>
+                            </button>
 
-                        <div
-                            class="bg-primary text-white rounded px-3 py-1 fw-bold d-inline-flex align-items-center rating-display">
-                            {{ $post->rating }}
+                            <div
+                                class="bg-primary text-white rounded px-3 py-1 fw-bold d-inline-flex align-items-center rating-display">
+                                {{ $post->rating }}
+                            </div>
+
+                            <button type="button"
+                                class="btn btn-vote {{ $userVoteValue === 0 ? 'btn-primary' : 'btn-outline-primary' }}"
+                                data-vote="0">
+                                <i class="bi bi-hand-thumbs-down-fill"></i>
+                            </button>
                         </div>
-
-                        <button type="button"
-                            class="btn btn-vote {{ $userVoteValue === 0 ? 'btn-primary' : 'btn-outline-primary' }}"
-                            data-vote="0">
-                            <i class="bi bi-hand-thumbs-down-fill"></i> Dislike
-                        </button>
-                    </div>
+                    @endauth
                 </div>
             </div>
         </div>

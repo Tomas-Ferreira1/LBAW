@@ -39,7 +39,7 @@ class CommentController extends Controller
 
         $post->comments()->create($validated);
 
-        return redirect('/post/' . $validated['post_id']);
+        return redirect('/post/' . $validated['post_id'])->with('success', 'Comment added.');
     }
 
     /**
