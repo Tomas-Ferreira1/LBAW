@@ -48,6 +48,12 @@ class Post extends Model
         return $this->belongsTo(Group::class);
     }
 
+    public function votes()
+    {
+        return $this->belongsToMany(User::class, 'user_votes_post', 'post_id', 'user_id')
+                    ->withPivot('rating'); 
+    }
+
     /**
      * Relação: Post tem muitos Comentários
      */

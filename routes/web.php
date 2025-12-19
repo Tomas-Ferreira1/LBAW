@@ -48,6 +48,7 @@ Route::middleware(['auth', 'blocked'])->group(function () {
         Route::get('/post/{post}/edit', 'edit')->name('post.edit');
         Route::delete('/post/{post}', 'destroy')->name('post.delete');
         Route::put('/post/{post}', 'update')->name('post.update');
+        Route::post('/post/{post}/vote', 'vote')->name('post.vote');
         Route::post('/post/{id}/hide', 'hide')->name('post.hide');
         Route::post('/post/{id}/unhide', 'unhide')->name('post.unhide');
     });

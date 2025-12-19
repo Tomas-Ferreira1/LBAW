@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const searchInput = document.getElementById("search-input");
     const postsContainer = document.getElementById("posts-container");
     const badge = document.getElementById("notification-badge");
+    window.initializeVotes();
     let searchTimeout;
 
     const updateFeed = async (url) => {
@@ -82,6 +83,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 : "none";
         }
 
+        const cancelBtn =
+            e.target.closest && e.target.closest(".btn-cancel-edit");
         if (cancelBtn) {
             const id = cancelBtn.dataset.id;
             const form = document.getElementById("comment-edit-form-" + id);
@@ -216,3 +219,65 @@ function clearAllNotifications(event) {
             console.error("Error clearing notifications:", error)
         );
 }
+
+window.initializeVotes = function () {
+    document.addEventListener("click", async function (event) {
+        const btn = event.target.closest(".btn-vote");
+        if (!btn) return;
+
+        const container = btn.closest(".vote-container");
+        if (!container) return;
+
+        const postId = container.dataset.postId;
+        const voteValue = btn.dataset.vote;
+        const ratingDisplay = container.querySelector(".rating-display");
+        const allButtons = container.querySelectorAll(".btn-vote");
+        const token = document.querySelector(
+            'meta[name="csrf-token"]'
+        )?.content;
+
+        allButtons.forEach((b) => (b.disabled = true));
+
+        try {
+            const response = await fetch(`/post/${postId}/vote`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                    "X-CSRF-TOKEN": token,
+                },
+                body: JSON.stringify({ vote: voteValue }),
+            });
+
+            if (response.status === 401) {
+                alert("Precisa de estar logado para votar.");
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            if (ratingDisplay) {
+                ratingDisplay.textContent = data.rating;
+            }
+
+            allButtons.forEach((b) => {
+                b.classList.remove("btn-primary");
+                b.classList.add("btn-outline-primary");
+            });
+
+            if (data.status !== "removed") {
+                btn.classList.remove("btn-outline-primary");
+                btn.classList.add("btn-primary");
+            }
+        } catch (error) {
+            console.error("Erro no voto:", error);
+            alert("Ocorreu um erro ao processar o voto. Tente novamente.");
+        } finally {
+            allButtons.forEach((b) => (b.disabled = false));
+        }
+    });
+};

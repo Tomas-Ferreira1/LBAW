@@ -9,6 +9,7 @@ use App\Models\Tag;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class PostController extends Controller
 {
@@ -171,18 +172,45 @@ class PostController extends Controller
         return redirect('/')->with('success', 'Post deleted successfully!');
     }
 
-    public function likePost(Request $request, Post $post)
+    public function vote(Request $request, Post $post)
     {
-        if ($post->user_id != auth()->id()) {
-            Notification::create([
-                'title' => auth()->user() . ' liked your post.',
-                'notificationtype' => 'rate',
-                'user_id' => $post->user_id,
-                'actor_id' => auth()->id(),
-                'post_notify_id' => $post->id,
-                'date' => now(),
-            ]);
+        $request->validate(['vote' => 'required|boolean']);
+        
+        $user = Auth::user();
+        $isLike = $request->boolean('vote');
+        
+        $existingVote = DB::table('user_votes_post')
+            ->where('post_id', $post->id)
+            ->where('user_id', $user->id)
+            ->first();
+
+        Log::debug('Existing Vote', [$existingVote]);
+        Log::debug('Is Like', [$isLike]);
+        if ($existingVote) {
+            $previousWasLike = (bool) $existingVote->rating;
+
+            if ($previousWasLike === $isLike) {
+                $post->votes()->detach($user->id);
+                $status = 'removed';
+            } 
+
+            else {
+                $post->votes()->updateExistingPivot($user->id, ['rating' => $isLike]);
+                $status = 'updated';
+            }
+        } 
+
+        else {
+            $post->votes()->attach($user->id, ['rating' => $isLike]);
+            $status = 'created';
         }
+        $post->refresh();
+        
+        return response()->json([
+            'rating' => $post->rating,
+            'status' => $status,
+            'userVote' => $status === 'removed' ? null : $isLike
+        ]);
     }
 
     public function hide(string $id)
