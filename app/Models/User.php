@@ -108,6 +108,11 @@ class User extends Authenticatable
         $this->save();
     }
 
+    public function isDeleted(): bool
+    {
+        return $this->email == NULL;
+    }
+    
     public function hasGoogleId() {
         return $this->google_id !== null;
     }

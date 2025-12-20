@@ -33,18 +33,20 @@
                         </div>
 
                         <div class="d-flex justify-content-center text-center bg-white rounded-3 p-3 mb-4 shadow-sm border">
-                            <div class="px-3 border-end">
+                            <div class="px-3">
                                 <span class="d-block h5 fw-bold mb-0 text-primary">{{ $postsCount ?? 0 }}</span>
                                 <small class="text-muted text-uppercase" style="font-size: 0.7rem;">Articles</small>
                             </div>
-                            <div class="px-3 border-end">
-                                <span class="d-block h5 fw-bold mb-0 text-primary">{{ $followersCount ?? 0 }}</span>
-                                <small class="text-muted text-uppercase" style="font-size: 0.7rem;">Followers</small>
-                            </div>
-                            <div class="px-3">
-                                <span class="d-block h5 fw-bold mb-0 text-primary">{{ $followingCount ?? 0 }}</span>
-                                <small class="text-muted text-uppercase" style="font-size: 0.7rem;">Following</small>
-                            </div>
+                            @if (!$user->isDeleted())
+                                <div class="px-3 border-start">
+                                    <span class="d-block h5 fw-bold mb-0 text-primary">{{ $followersCount ?? 0 }}</span>
+                                    <small class="text-muted text-uppercase" style="font-size: 0.7rem;">Followers</small>
+                                </div>
+                                <div class="px-3 border-start">
+                                    <span class="d-block h5 fw-bold mb-0 text-primary">{{ $followingCount ?? 0 }}</span>
+                                    <small class="text-muted text-uppercase" style="font-size: 0.7rem;">Following</small>
+                                </div>
+                            @endif
                         </div>
 
                         <div class="d-grid gap-2">
@@ -67,26 +69,28 @@
                                         </form>
                                     @endcan
                                 @else
-                                    @if (Auth::user()->following->contains($user->id))
+                                    @can('follow', $user)
                                         <form method="POST" action="{{ route('profile.unfollow', $user->id) }}">
                                             @csrf @method('DELETE')
                                             <button type="submit" class="btn btn-outline-dark w-100">
                                                 <i class="bi bi-person-dash me-2"></i>Unfollow
                                             </button>
                                         </form>
-                                    @else
+                                    @elsecan('unfollow', $user)
                                         <form method="POST" action="{{ route('profile.follow', $user->id) }}">
                                             @csrf
                                             <button type="submit" class="btn btn-primary w-100 shadow-sm">
                                                 <i class="bi bi-person-plus me-2"></i>Follow
                                             </button>
                                         </form>
-                                    @endif
+                                    @endcan
 
-                                    <button type="button" class="btn btn-outline-danger w-100" data-bs-toggle="modal"
-                                        data-bs-target="#reportModal" data-id="{{ $user->id }}" data-type="user">
-                                        <i class="bi bi-flag me-2"></i>Report User
-                                    </button>
+                                    @if (!$user->isDeleted())
+                                        <button type="button" class="btn btn-outline-danger w-100" data-bs-toggle="modal"
+                                            data-bs-target="#reportModal" data-id="{{ $user->id }}" data-type="user">
+                                            <i class="bi bi-flag me-2"></i>Report User
+                                        </button>
+                                    @endif
                                 @endif
                             @endauth
                         </div>
@@ -123,7 +127,9 @@
                                     <h3 class="h4 fw-bold mb-2 font-serif">
                                         <a href="{{ route('post.show', $post->id) }}"
                                             class="text-decoration-none text-dark hover-primary">
-                                            {{ $post->title }}
+                                            @if (!$post->isactive)
+                                                [Hidden]
+                                            @endif{{ $post->title }}
                                         </a>
                                     </h3>
 

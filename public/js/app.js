@@ -1,4 +1,14 @@
 document.addEventListener("DOMContentLoaded", () => {
+    // Tag selection
+    const tagsElement = document.getElementById('tags-select');
+        if (tagsElement) {
+            new Choices(tagsElement, {
+                removeItemButton: true,
+                placeholder: true,
+                placeholderValue: 'Select tags...',
+            });
+        }
+
     const searchInput = document.getElementById("search-input");
     const postsContainer = document.getElementById("posts-container");
     const badge = document.getElementById("notification-badge");

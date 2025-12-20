@@ -42,9 +42,7 @@
                 <div class="col-12">
                     <div id="posts-container">
                         @forelse($posts as $post)
-                            @can('view', $post)
-                                @include('partials.post-card', ['post' => $post])
-                            @endcan
+                            @include('partials.post-card', ['post' => $post])
                         @empty
                             <div class="alert alert-info">
                                 No posts found.
