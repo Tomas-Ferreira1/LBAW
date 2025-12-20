@@ -10,6 +10,13 @@
     </td>
 
     <td>
+        <span class="text-nowrap">
+            <i class="bi bi-people-fill text-muted me-1"></i>
+            {{ $tag->num_times_proposed }} proposal(s)
+        </span>
+    </td>
+
+    <td>
         @if ($tag->status === 'pending')
             <form action="{{ route('admin-tags.approve', $tag) }}"
                   method="POST"

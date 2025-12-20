@@ -4,6 +4,7 @@
             <tr>
                 <th>Name</th>
                 <th>Status</th>
+                <th>Number of times Proposed</th>
                 <th>Actions</th>
             </tr>
         </thead>
