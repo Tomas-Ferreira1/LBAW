@@ -2,7 +2,7 @@
     <div class="card mb-4 shadow-sm border-1 overflow-hidden">
         <div class="row g-0">
             <div
-                class="col-auto bg-light d-flex flex-column align-items-center justify-content-start p-3 border-end fixed-aside">
+                class="col-auto bg-light d-flex flex-column align-items-center justify-content-center p-3 border-end fixed-aside">
                 <a href="{{ route('profile.show', $post->author_id) }}" class="text-decoration-none">
                     <img src="{{ $post->author->getProfilePicture() }}" class="rounded-circle avatar-80 mb-2">
                 </a>
