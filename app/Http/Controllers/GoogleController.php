@@ -46,7 +46,7 @@ class GoogleController extends Controller
 
             return redirect()->intended(route('profile.show', Auth::id()));
         } catch (Exception $e) {
-            return redirect->route('login')->with('error', 'Google login failed. Please try again.');
+            return redirect()->route('login')->with('error', 'Google login failed. Please try again.');
         }
     }
 }

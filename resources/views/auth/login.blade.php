@@ -69,7 +69,7 @@
                         </div>
 
                         <div class="d-grid mb-3">
-                            <a href="{{ route('google-auth') }}" class="btn btn-outline-danger btn-lg fw-bold">
+                            <a href="{{ route('google-auth') }}" class="btn btn-outline-primary btn-lg fw-bold">
                                 <i class="bi bi-google me-2"></i> Continue with Google
                             </a>
                         </div>
