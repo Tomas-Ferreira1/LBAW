@@ -18,6 +18,7 @@ use App\Http\Controllers\MailController;
 use App\Http\Controllers\NotificationController;
 Use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\GoogleController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -126,3 +127,8 @@ Route::controller(PostController::class)->group(function () {
 Route::post('/file/upload', [FileController::class, 'upload'])->name('upload');
 
 Route::post('/send', [MailController::class, 'send'])->name('mail.send');
+
+Route::controller(GoogleController::class)->group(function () {
+    Route::get('auth/google', 'redirect')->name('google-auth');
+    Route::get('auth/google/call-back', 'callbackGoogle')->name('google-call-back');
+});

@@ -36,169 +36,148 @@ INSERT INTO users (name, email, password, profilePicture, reputation, isAdmin, i
 ('AdminEve', 'admineve@example.com', '$2y$12$RWMQdy4PwuIdbW9c72ZLBuZbP3xNxcIcKuyr/9lAplalKbPN/waa2', NULL, 0, TRUE, FALSE);
 
 
-INSERT INTO tag (name) VALUES
-('Programming'),
-('LifeHacks'),
-('Travel'),
-('Cooking'),
-('Science'),
-('Sports'),
-('Gaming'),
-('Health'),
-('Design'),
-('Technology'),
-('Entertainment');
+INSERT INTO tag (name, status) VALUES
+('Programming', 'approved'),
+('LifeHacks', 'approved'),
+('Travel', 'approved'),
+('Cooking', 'approved'),
+('Science', 'approved'),
+('Sports', 'approved'),
+('Gaming', 'approved'),
+('Health', 'approved'),
+('Design', 'approved'),
+('Technology', 'approved'),
+('Entertainment', 'approved'),
+('Photography', 'pending'),
+('Art', 'pending'),
+('Music', 'pending'),
+('Education', 'pending'),
+('Finance', 'pending');
 
 
 
-INSERT INTO groups (name, description, creator_id, isActive) VALUES
-('Web Development Enthusiasts', 'A group for discussing all things web development.', 1, TRUE),
-('Global Explorers', 'Share your travel stories and tips.', 2, TRUE),
-('Gourmet Recipes', 'For the love of good food and cooking.', 3, TRUE),
-('Science Talk', 'Discuss physics, biology, and everything scientific.', 5, TRUE),
-('Gamers United', 'Share gaming tips and achievements.', 10, TRUE),
-('Healthy Living', 'Nutrition, exercise, and wellbeing.', 8, TRUE);
 
-
-INSERT INTO group_member (group_id, user_id, status) VALUES
-(1, 1, 'member'),
-(1, 2, 'member'),
-(1, 4, 'member'),
-(2, 2, 'member'),
-(2, 3, 'invited'),
-(3, 3, 'member'),
-(3, 5, 'member'),
-(1, 3, 'invited'),
-(4, 5, 'member'),
-(4, 6, 'member'),
-(5, 10, 'member'),
-(5, 7, 'invited'),
-(6, 8, 'member'),
-(6, 9, 'member'),
-(6, 10, 'invited');
-
-
-INSERT INTO post (title, text, coverPhoto, author_id, group_id, isActive, rating) VALUES
+INSERT INTO post (title, text, coverPhoto, author_id, isActive, rating) VALUES
 ('Introduction to React Hooks',
  'React developers are increasingly adopting Hooks as a modern alternative to class-based components. The feature allows teams to manage state and lifecycle logic with simpler, more reusable code. Early reports from the community highlight improved readability and a faster development workflow.',
- NULL, 4, 1, TRUE, 0),
+ NULL, 4, TRUE, 0),
 ('My Trip to Japan',
  'A recent two-week trip through Tokyo and Kyoto offered a vivid look at Japan’s blend of tradition and innovation. From historic shrines and quiet gardens to neon-lit districts and advanced technology hubs, the journey showcased why Japan continues to attract millions of travelers each year.',
- NULL, 2, NULL, TRUE, 0),
+ NULL, 2, TRUE, 0),
 ('Best Banana Bread Recipe',
  'A widely shared banana bread recipe is gaining attention for its rich flavor and soft texture. Bakers report that the combination of ripe bananas and simple pantry ingredients creates a consistently reliable loaf, making it a favorite in home kitchens worldwide.',
- NULL, 3, NULL, TRUE, 0),
+ NULL, 3, TRUE, 0),
 ('Understanding Asynchronous JavaScript',
  'With web applications demanding faster and more interactive experiences, asynchronous JavaScript is playing a larger role than ever. Developers continue to rely on Promises, async/await, and the event loop to manage background tasks efficiently and prevent interfaces from freezing during heavy operations.',
- NULL, 1, NULL, TRUE, 0),
+ NULL, 1, TRUE, 0),
 ('The Science of Sleep',
  'New studies highlight the importance of sleep in regulating mood, memory, and cognitive performance. Researchers warn that chronic sleep deprivation can lead to long-term health issues, urging individuals to prioritize rest as a key component of overall well-being.',
- NULL, 5, NULL, TRUE, 0),
+ NULL, 5, TRUE, 0),
 ('Quantum Mechanics Basics',
  'Educators are working to break down the complexities of quantum mechanics for newcomers. Fundamental concepts such as wave-particle duality are being presented through simplified analogies, helping more people understand how particles can behave in ways that defy classical intuition.',
- NULL, 5, NULL, TRUE, 0),
+ NULL, 5, TRUE, 0),
 ('My Favorite Games of 2024',
  'The year 2024 delivered a standout selection of indie games that impressed both critics and players. Many of these titles were praised for their storytelling, art direction, and inventive gameplay mechanics, marking a strong year for smaller studios.',
- NULL, 10, NULL, TRUE, 0),
+ NULL, 10, TRUE, 0),
 ('Healthy Morning Routines',
  'Health experts continue to emphasize the benefits of establishing a structured morning routine. Activities such as stretching, balanced breakfasts, and intentional planning have been linked to improved focus and increased productivity throughout the day.',
- NULL, 8, NULL, TRUE, 0),
+ NULL, 8, TRUE, 0),
 ('CSS Grid vs Flexbox',
  'As modern web layouts grow more complex, discussions around CSS Grid and Flexbox have intensified. Designers note that Grid excels in multi-dimensional layouts, while Flexbox remains ideal for simpler, one-directional content. Understanding when to use each tool has become a key skill for front-end developers.',
- NULL, 6, NULL, TRUE, 0),
+ NULL, 6, TRUE, 0),
 ('How to Improve Your Sleep Schedule',
  'Sleep experts have released updated advice for individuals struggling with irregular sleep patterns. Recommendations include setting consistent bedtimes, reducing nighttime screen exposure, and creating a darker, quieter sleep environment to support better rest.',
- NULL, 9, 6, TRUE, 0),
+ NULL, 9, TRUE, 0),
 ('Beginner''s Guide to TypeScript',
  'TypeScript adoption continues to rise as teams seek better tooling and safer refactoring. This guide covers basic types, interfaces, and how to gradually add TypeScript to an existing JavaScript codebase.',
- NULL, 11, 1, TRUE, 0),
+ NULL, 11, TRUE, 0),
 ('Packing Light for Long Trips',
  'Minimalist packing tips that helped me travel for months without checked luggage. Focus on versatile clothing, roll instead of fold, and keep a compact kit for toiletries.',
- NULL, 12, 2, TRUE, 0),
+ NULL, 12, TRUE, 0),
 ('Vegan Chocolate Cake That Works Every Time',
  'A moist vegan chocolate cake recipe that relies on simple swaps and tested baking times to produce consistent results suitable for any occasion.',
- NULL, 13, 3, TRUE, 0),
+ NULL, 13, TRUE, 0),
 ('Demystifying Promises',
  'A gentle walkthrough of Promises, common pitfalls, and patterns to avoid callback hell while writing readable asynchronous code.',
- NULL, 14, 1, TRUE, 0),
+ NULL, 14, TRUE, 0),
 ('Top 10 Scenic Train Routes',
  'A curated list of the most scenic train journeys around the world, offering tips on booking, best seats, and what to bring for long rides.',
- NULL, 15, 2, TRUE, 0),
+ NULL, 15, TRUE, 0),
 ('Fermentation Basics for Beginners',
  'Learn the fundamentals of fermentation for kimchi, sauerkraut, and pickles: salt ratios, jars, and safety checks to get you started.',
- NULL, 16, 3, TRUE, 0),
+ NULL, 16, TRUE, 0),
 ('Machine Learning for Everyone',
  'Introductory overview of core ML concepts, datasets, and simple models that newcomers can train on their laptops today.',
- NULL, 17, NULL, TRUE, 0),
+ NULL, 17, TRUE, 0),
 ('Maintaining Work-Life Boundaries',
  'Practical advice on setting boundaries, planning focused work blocks, and reclaiming evenings when you work remotely.',
- NULL, 18, NULL, TRUE, 0),
+ NULL, 18, TRUE, 0),
 ('The Joy of Side Projects',
  'Why side projects matter: building skills, learning new tools, and surprisingly often leading to career opportunities.',
- NULL, 19, 1, TRUE, 0),
+ NULL, 19, TRUE, 0),
 ('Best Budget Cameras for Travel',
  'Recommendations for compact cameras offering great image quality and battery life for travel photographers on a budget.',
- NULL, 20, 2, TRUE, 0),
+ NULL, 20, TRUE, 0),
 ('Sourdough Starter: Troubleshooting',
  'Common issues with sourdough starters and simple fixes to revive a sluggish culture or combat hooch formation.',
- NULL, 21, 3, TRUE, 0),
+ NULL, 21, TRUE, 0),
 ('Introduction to Functional Programming',
  'Functional programming concepts explained with practical JavaScript examples for those curious about immutability and pure functions.',
- NULL, 22, 1, TRUE, 0),
+ NULL, 22, TRUE, 0),
 ('Cycling Routes for City Commuters',
  'How to pick safe urban routes, essential gear, and tips to keep your commute efficient and enjoyable.',
- NULL, 23, 6, TRUE, 0),
+ NULL, 23, TRUE, 0),
 ('One-Pot Weeknight Dinners',
  'A collection of easy one-pot meals that save time and minimize cleanup while still delivering great flavor.',
- NULL, 24, 3, TRUE, 0),
+ NULL, 24, TRUE, 0),
 ('Serverless vs Containers',
  'A comparison of serverless functions and container platforms, discussing cost, scaling, and operational trade-offs.',
- NULL, 25, 1, TRUE, 0),
+ NULL, 25, TRUE, 0),
 ('Hidden Gems in Lisbon',
  'A short travel guide to lesser-known cafés, viewpoints, and artisan shops in Lisbon that are worth a visit.',
- NULL, 26, 2, TRUE, 0),
+ NULL, 26, TRUE, 0),
 ('Basics of Backyard Composting',
  'Turn kitchen scraps into garden gold: tips for bin selection, balancing greens and browns, and avoiding pests.',
- NULL, 27, 3, TRUE, 0),
+ NULL, 27, TRUE, 0),
 ('Accessibility in Web Design',
  'Practical checklist to improve accessibility: semantic HTML, keyboard navigation, and ARIA best practices.',
- NULL, 28, 1, TRUE, 0),
+ NULL, 28, TRUE, 0),
 ('Running Your First 5K',
  'Training schedule and warmup routines to help new runners safely complete a 5K without injury.',
- NULL, 29, 6, TRUE, 0),
+ NULL, 29, TRUE, 0),
 ('Minimalist UI Patterns',
  'Design patterns that reduce clutter and help users focus on core tasks; includes examples and trade-offs.',
- NULL, 30, 1, TRUE, 0),
+ NULL, 30, TRUE, 0),
 ('Remote Team Retrospectives That Work',
  'Retro formats and facilitation tips to get honest feedback and actionable outcomes from distributed teams.',
- NULL, 31, 1, TRUE, 0),
+ NULL, 31, TRUE, 0),
 ('Road Trip Playlist Essentials',
  'Crafting a great road trip playlist: balance energy, pacing, and local flavor to enhance the journey.',
- NULL, 32, 2, TRUE, 0),
+ NULL, 32, TRUE, 0),
 ('Building a Home Lab',
  'Affordable hardware and software setup ideas for learning networking, virtualization, and automation at home.',
- NULL, 33, NULL, TRUE, 0),
+ NULL, 33, TRUE, 0),
 ('Creative Uses for Leftover Rice',
  'Simple recipes to transform leftover rice into new meals, from fried rice to rice salads and pancakes.',
- NULL, 34, 3, TRUE, 0),
+ NULL, 34, TRUE, 0),
 ('GraphQL vs REST: A Practical Guide',
  'Trade-offs between GraphQL and REST, when to choose each, and how to migrate incrementally without breaking clients.',
- NULL, 35, 1, TRUE, 0),
+ NULL, 35, TRUE, 0),
 ('Plant-Based Protein Sources',
  'A roundup of plant proteins, how to combine them for complete amino acid profiles, and easy meal ideas.',
- NULL, 5, 3, TRUE, 0),
+ NULL, 5, TRUE, 0),
 ('Optimizing Build Times',
  'Tips to speed up local and CI build times: caching strategies, dependency sweeps, and parallelization.',
- NULL, 7, 1, TRUE, 0),
+ NULL, 7, TRUE, 0),
 ('Weekend Hiking Trails Near the City',
  'Quick hikes that fit into a weekend plan, with notes on difficulty, scenery, and dog-friendliness.',
- NULL, 9, 6, TRUE, 0),
+ NULL, 9, TRUE, 0),
 ('The Art of Code Reviews',
  'Suggestions for giving constructive feedback, keeping reviews focused, and avoiding bikeshedding in pull requests.',
- NULL, 6, 1, TRUE, 0),
+ NULL, 6, TRUE, 0),
 ('Cooking with Seasonal Vegetables',
  'How to pick, store, and cook the best seasonal produce to maximize flavor and nutrition.',
- NULL, 8, 3, TRUE, 0);
+ NULL, 8, TRUE, 0);
 
 
 INSERT INTO comment (text, post_id, author_id, isActive, rating) VALUES
@@ -595,16 +574,45 @@ INSERT INTO user_follows_tag (user_id, tag_id) VALUES
 (5, 5);
 
 INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
-('This post contains inappropriate language.', 'pending', 'post', 2, 5);
+('This post contains offensive or inappropriate language.', 'pending', 'post', 2, 5);
 
 INSERT INTO report (description, reportStatus, reportType, user_id, user_reported_id) VALUES
-('User BobTheBuilder is spamming other users.', 'resolved', 'user', 1, 3);
+('User BobTheBuilder is spamming other users repeatedly.', 'resolved', 'user', 1, 3);
 
 INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
-('Misleading scientific claims.', 'pending', 'post', 3, 6);
+('This post contains misleading scientific claims.', 'pending', 'post', 3, 6);
 
 INSERT INTO report (description, reportStatus, reportType, user_id, comment_reported_id) VALUES
-('Inappropriate comment tone.', 'pending', 'comment', 4, 7);
+('Comment contains inappropriate tone or harassment.', 'pending', 'comment', 4, 7);
 
-INSERT INTO report (description, reportStatus, reportType, user_id, group_reported_id) VALUES
-('Group contains spam links.', 'pending', 'group', 6, 5);
+INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
+('This post provides misleading information about science.', 'pending', 'post', 6, 6);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
+('This post promotes hate speech or discrimination.', 'pending', 'post', 5, 8);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, user_reported_id) VALUES
+('User is constantly commenting slurs on my posts.', 'pending', 'user', 7, 9);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, comment_reported_id) VALUES
+('Comment includes personal attacks on another user.', 'pending', 'comment', 2, 10);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
+('This post contains false or misleading financial advice.', 'pending', 'post', 8, 11);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
+('Post contains explicit content not suitable for minors.', 'pending', 'post', 4, 12);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, user_reported_id) VALUES
+('He is harassing members in comments.', 'pending', 'user', 6, 13);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, comment_reported_id) VALUES
+('Comment contains offensive language and threats.', 'pending', 'comment', 1, 14);
+
+INSERT INTO report (description, reportStatus, reportType, user_id, post_reported_id) VALUES
+('This post contains copyrighted material without permission.', 'pending', 'post', 9, 15);
+
+
+INSERT INTO report (description, reportStatus, reportType, user_id, comment_reported_id) VALUES
+('Comment is irrelevant and spammy in nature.', 'pending', 'comment', 5, 17);
+

@@ -12,12 +12,6 @@
                         {{ $post->author->name }}
                     </a>
                 </span>
-
-                @if ($post->group)
-                    <a href="#" class="badge bg-primary text-decoration-none mt-1">
-                        {{ $post->group->name }}
-                    </a>
-                @endif
             </div>
 
             <div class="col">

@@ -64,6 +64,16 @@
                             </button>
                         </div>
 
+                        <div class="text-center my-3">
+                            <span class="text-muted small">OR</span>
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            <a href="{{ route('google-auth') }}" class="btn btn-outline-primary btn-lg fw-bold">
+                                <i class="bi bi-google me-2"></i> Continue with Google
+                            </a>
+                        </div>
+
                         <div class="text-center mb-3">
                             <a class="text-decoration-none small fw-bold" href="{{ route('password.forgot') }}">
                                 Forgot Your Password?
