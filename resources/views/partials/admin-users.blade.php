@@ -6,7 +6,13 @@
         </a>
     </td>
     <td>{{ $user->email }}</td>
-    <td>{{ $user->reputation }}</td>
+    <td>
+        <span class="text-nowrap">
+            <i class="bi bi-star-fill text-muted me-1"></i>
+            {{ $user->reputation }}
+        </span>
+    </td>
+
 
     <td>
         @can('access-admin')
