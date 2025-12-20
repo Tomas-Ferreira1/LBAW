@@ -48,11 +48,6 @@ class User extends Authenticatable
         return $this->hasMany(Comment::class, 'author_id');
     }
 
-    public function createdGroups(): HasMany
-    {
-        return $this->hasMany(Group::class, 'creator_id');
-    }
-
     public function notifications(): HasMany
     {
         return $this->hasMany(Notification::class, 'user_id');
@@ -61,12 +56,6 @@ class User extends Authenticatable
     public function reports(): HasMany
     {
         return $this->hasMany(Report::class, 'user_reported_id');
-    }
-
-    public function groups(): BelongsToMany
-    {
-        return $this->belongsToMany(Group::class, 'group_member', 'user_id', 'group_id')
-            ->withPivot('status');
     }
 
     public function followsTags(): BelongsToMany

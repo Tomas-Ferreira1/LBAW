@@ -21,7 +21,6 @@ class Post extends Model
         'datetime',
         'author_id',
         'rating',
-        'group_id',
         'isactive',
     ];
 
@@ -32,7 +31,6 @@ class Post extends Model
     protected $attributes = [
         'rating' => 0,
         'isactive' => true,
-        'group_id' => null,
     ];
 
     /**
@@ -41,11 +39,6 @@ class Post extends Model
     public function author(): BelongsTo
     {
         return $this->belongsTo(User::class, 'author_id');
-    }
-
-    public function group(): BelongsTo
-    {
-        return $this->belongsTo(Group::class);
     }
 
     public function votes()
