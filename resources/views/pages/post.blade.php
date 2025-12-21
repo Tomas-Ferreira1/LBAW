@@ -82,30 +82,44 @@
             </div>
         @endif
 
-        @can('interact', $post)
-            @php
-                $vote = $post
-                    ->votes()
-                    ->where('user_id', auth()->id())
-                    ->first();
-                $userVoteValue = $vote ? (int) $vote->pivot->rating : null;
-            @endphp
-            <div class="d-flex gap-2 mb-4 vote-container" data-post-id="{{ $post->id }}">
+        @php
+            $vote = $post
+                ->votes()
+                ->where('user_id', auth()->id())
+                ->first();
+            $userVoteValue = $vote ? (int) $vote->pivot->rating : null;
+        @endphp
+        <div class="d-flex gap-2 mb-4 vote-container" data-post-id="{{ $post->id }}">
+            @can('interact', $post)
                 <button type="button" class="btn btn-vote {{ $userVoteValue === 1 ? 'btn-primary' : 'btn-outline-primary' }}"
                     data-vote="1">
                     <i class="bi bi-hand-thumbs-up-fill"></i> Like
                 </button>
+            @else
+                <span title="You cannot like your own post">
+                    <button type="button" class="btn btn-vote btn-outline-primary disabled">
+                        <i class="bi bi-hand-thumbs-up-fill"></i>
+                    </button>
+                </span>
+            @endcan
 
-                <div class="bg-primary text-white rounded px-3 py-1 fw-bold d-inline-flex align-items-center rating-display">
-                    {{ $post->rating }}
-                </div>
+            <div class="bg-primary text-white rounded px-3 py-1 fw-bold d-inline-flex align-items-center rating-display">
+                {{ $post->rating }}
+            </div>
 
+            @can('interact', $post)
                 <button type="button" class="btn btn-vote {{ $userVoteValue === 0 ? 'btn-primary' : 'btn-outline-primary' }}"
                     data-vote="0">
                     <i class="bi bi-hand-thumbs-down-fill"></i> Dislike
                 </button>
-            </div>
-        @endcan
+            @else
+                <span title="You cannot dislike your own post">
+                    <button type="button" class="btn btn-vote btn-outline-primary disabled">
+                        <i class="bi bi-hand-thumbs-down-fill"></i>
+                    </button>
+                </span>
+            @endcan
+        </div>
         <hr>
 
         @include('partials.comments', ['post' => $post])
