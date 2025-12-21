@@ -22,7 +22,7 @@ class FollowUser implements ShouldBroadcastNow
     public function __construct($user_id, $username)
     {
         $this->user_id = $user_id;
-        $this->message = 'You followed '. $username;
+        $this->message = $username.' is now following you';
     }
 
     /**
