@@ -31,9 +31,14 @@ class NotificationController extends Controller
         return response()->json(['success' => true]);
     }
 
-    public function markAsRead($id) {
-        Log::debug('MARK AS READ', [$id]);
-        $notification = Notification::where('user_id', Auth::id())->findOrFail($id);
+    public function markAsRead(Notification $notification) {
+        
+        if ($notification->user_id !== auth()->id()) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        Log::debug('MARK AS READ', [$notification->id]);
+        
         $notification->update(['notificationread' => true]);
         
         return response()->json(['success' => true]);

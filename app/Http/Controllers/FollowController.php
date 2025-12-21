@@ -15,7 +15,6 @@ class FollowController extends Controller
      */
     public function store(User $user)
     {
-
         Auth::user()->following()->syncWithoutDetaching([$user->id]);
 
         Notification::create([
@@ -32,9 +31,8 @@ class FollowController extends Controller
     /**
      * Unfollow a user.
      */
-    public function destroy($id)
+    public function destroy(User $user)
     {
-        $user = User::findOrFail($id);
 
         $this->authorize('unfollow', $user);
 
@@ -57,7 +55,7 @@ class FollowController extends Controller
     {
         $this->authorize('unfollow', $tag);
 
-        Auth::user()->following()->detatch([$tag->id]);
+        Auth::user()->following()->detach([$tag->id]);
 
         return redirect()->route('profile.show', $user->id)->with('success', 'You are no longer following ' . $tag->name);
     }
