@@ -65,12 +65,12 @@
             </div>
         </div>
 
-        <div>
-            <img src="{{ $post->getCoverPhoto() }}" class="img-fluid">
+        <div class="mb-4">
+            <p class="fs-5">{!! nl2br(e($post->text)) !!}</p>
         </div>
 
         <div class="mb-4">
-            <p class="fs-5">{!! nl2br(e($post->text)) !!}</p>
+            <img src="{{ $post->getCoverPhoto() }}" class="img-fluid" style="max-width:50%; height:auto;">
         </div>
 
         @if ($post->tags->count())
