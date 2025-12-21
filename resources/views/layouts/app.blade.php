@@ -29,7 +29,56 @@
 
 <body class="d-flex flex-column min-vh-100">
 
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="followOffCanvas" aria-labelledby="followOffCanvasLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="followOffCanvasLabel">Following</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <h6 class="text-muted">Tags</h6>
+            @if($followedTags->isNotEmpty())
+                <ul class="list-group mb-4">
+                    @foreach($followedTags as $tag)
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="{{ route('home', ['tag' => $tag->name]) }}" class="text-decoration-none">{{ $tag->name }}</a>
+                            <form action="{{ route('tags.toggleFollow') }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="tag_name" value="{{ $tag->name }}">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Unfollow</button>
+                            </form>
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <p>You are not following any tags yet.</p>
+            @endif
+
+            <h6 class="text-muted">Users</h6>
+            @if($followedUsers->isNotEmpty())
+                <ul class="list-group">
+                    @foreach($followedUsers as $user)
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="{{ route('profile.show', $user->id) }}" class="text-decoration-none">{{ $user->name }}</a>
+                            <form action="{{ route('profile.unfollow', $user->id) }}" method="POST">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Unfollow</button>
+                            </form>
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <p>You are not following any users yet.</p>
+            @endif
+        </div>
+    </div>
+
     <header class="d-flex align-items-center p-3 border-bottom position-relative">
+        @auth  
+            <button class="btn btn-light me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#followOffCanvas" aria-controls="followOffCanvas">
+                <i class="bi bi-list"></i>
+            </button>
+        @endauth
 
         <h1 class="m-0 position-absolute start-50 translate-middle-x">
             <a href="{{ url('/') }}" class="text-decoration-none text-dark">{{ config('app.name', 'NewSync') }}</a>
@@ -94,7 +143,6 @@
         </section>
     </main>
     @include('partials.footer')
-    @include('partials.report_modal')
 </body>
 
 </html>

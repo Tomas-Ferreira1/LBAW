@@ -26,7 +26,7 @@ class FollowController extends Controller
             'date' => now(),
         ]);
 
-        return redirect()->route('profile.show', $user->id)->with('success', 'You are now following ' . $user->name);
+        return back()->with('success', 'You are now following ' . $user->name);
     }
 
     /**
@@ -40,7 +40,7 @@ class FollowController extends Controller
 
         Auth::user()->following()->detach($user->id);
 
-        return redirect()->route('profile.show', $user->id)->with('success', 'You are no longer following ' . $user->name);
+        return back()->with('success', 'You are no longer following ' . $user->name);
     }
 
 
