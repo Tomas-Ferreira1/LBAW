@@ -54,22 +54,42 @@
                         @endphp
                         @auth
                             <div class="d-flex gap-2 mb-4 vote-container" data-post-id="{{ $post->id }}">
-                                <button type="button"
-                                    class="btn btn-vote {{ $userVoteValue === 1 ? 'btn-primary' : 'btn-outline-primary' }}"
-                                    data-vote="1">
-                                    <i class="bi bi-hand-thumbs-up-fill"></i>
-                                </button>
+                                @can('interact', $post)
+                                    <button type="button"
+                                        class="btn btn-vote {{ $userVoteValue === 1 ? 'btn-primary' : 'btn-outline-primary' }}"
+                                        data-vote="1">
+                                        <i class="bi bi-hand-thumbs-up-fill"></i>
+                                    </button>
+                                @else
+                                    <span title="You cannot like your own post">
+                                        <button type="button"
+                                            class="btn btn-vote disabled {{ $userVoteValue === 1 ? 'btn-primary' : 'btn-outline-primary' }}"
+                                            data-vote="1">
+                                            <i class="bi bi-hand-thumbs-up-fill"></i>
+                                        </button>
+                                    </span>
+                                @endcan
 
                                 <div
                                     class="bg-primary text-white rounded px-3 py-1 fw-bold d-inline-flex align-items-center rating-display">
                                     {{ $post->rating }}
                                 </div>
-
-                                <button type="button"
-                                    class="btn btn-vote {{ $userVoteValue === 0 ? 'btn-primary' : 'btn-outline-primary' }}"
-                                    data-vote="0">
-                                    <i class="bi bi-hand-thumbs-down-fill"></i>
-                                </button>
+                                
+                                @can('interact', $post)
+                                    <button type="button"
+                                        class="btn btn-vote {{ $userVoteValue === 0 ? 'btn-primary' : 'btn-outline-primary' }}"
+                                        data-vote="0">
+                                        <i class="bi bi-hand-thumbs-down-fill"></i>
+                                    </button>
+                                @else
+                                    <span title="You cannot dislike your own post">
+                                        <button type="button"
+                                            class="btn btn-vote disabled {{ $userVoteValue === 0 ? 'btn-primary' : 'btn-outline-primary' }}"
+                                            data-vote="0">
+                                            <i class="bi bi-hand-thumbs-down-fill"></i>
+                                        </button>
+                                    </span>
+                                @endcan
                             </div>
                         @endauth
                     </div>
