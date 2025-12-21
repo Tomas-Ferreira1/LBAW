@@ -47,17 +47,21 @@
     </div>
 
     <div class="row g-4 mt-4">
+        
         <div class="col-md-4">
             <div class="card h-100 border-0 shadow-sm bg-white card-journal">
                 <div class="card-body text-center p-4">
-                    <i class="bi bi-people-fill fs-1 text-primary mb-3"></i>
-                    <h4 class="h5 fw-bold">Public & Private Groups</h4>
+                    {{-- Ícone mudado para sliders (ajustes/personalização) --}}
+                    <i class="bi bi-sliders fs-1 text-primary mb-3"></i>
+                    <h4 class="h5 fw-bold">Customizable Feed</h4>
                     <p class="card-text text-secondary small">
-                        Join communities that share your interests or create private groups for focused discussions.
+                        Follow specific authors and subscribe to tags. Build a unique timeline 
+                        populated only by the content and topics you care about.
                     </p>
                 </div>
             </div>
         </div>
+
         <div class="col-md-4">
             <div class="card h-100 border-0 shadow-sm bg-white card-journal">
                 <div class="card-body text-center p-4">
@@ -69,6 +73,7 @@
                 </div>
             </div>
         </div>
+
         <div class="col-md-4">
             <div class="card h-100 border-0 shadow-sm bg-white card-journal">
                 <div class="card-body text-center p-4">

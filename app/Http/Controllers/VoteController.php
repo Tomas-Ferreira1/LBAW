@@ -30,22 +30,23 @@ class VoteController extends Controller
         return back();
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, Comment $comment)
     {
+        
         $validated = $request->validate([
             'vote' => ['required', 'in:up,down'],
         ]);
 
-        UserVotesComment::where('comment_id', $id)
+        UserVotesComment::where('comment_id', $comment->id)
             ->where('user_id', Auth::id())
             ->update(['rating' => $validated['vote'] === 'up']);
 
         return back();
     }
 
-    public function destroy($id)
+    public function destroy(Comment $comment)
     {
-        UserVotesComment::where('comment_id', $id)
+        UserVotesComment::where('comment_id', $comment->id)
             ->where('user_id', Auth::id())
             ->delete();
 
