@@ -9,7 +9,7 @@ use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class FollowUser implements ShouldBroadcast
+class FollowUser implements ShouldBroadcastNow
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
@@ -32,7 +32,6 @@ class FollowUser implements ShouldBroadcast
      */
     public function broadcastOn(): array
     {
-        // Define the channel to broadcast on. This is a public channel, but using a private or presence channel is recommended for real applications.
         return [
             new Channel('notifications'),
         ];
@@ -40,7 +39,6 @@ class FollowUser implements ShouldBroadcast
 
     public function broadcastAs(): string
     {
-        // Define the event name for the broadcast
         return 'follow.user';
     }
 

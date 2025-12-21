@@ -12110,3 +12110,25 @@ textarea.form-control-lg {
 .pagination a:hover {
   text-decoration: none;
 }
+
+.notification {
+    position: fixed;
+    bottom: 20px;
+    right: -380px;
+    background-color: rgba(46, 204, 113);
+    color: #fff;
+    padding: 10px 20px;
+    width: 300px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease-in-out, right 0.3s ease-in-out;
+    transform: translateX(0);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notification.show {
+    transform: translateX(0);
+    right: 20px;
+}

@@ -18,7 +18,6 @@
             </button>
         </div>
         <div id="notification-items-container" style="max-height: 300px; overflow-y: auto;">
-            @include('partials.notification')
         </div>
     </div>
 </div>
