@@ -19,7 +19,6 @@
 
     <div class="row g-4 mb-5">
         <div class="col-md-4">
-
             <div class="card h-100 border-0 shadow-sm text-center p-4 bg-white card-journal">
                 <div class="card-body">
                     <div class="mb-3">
@@ -33,17 +32,17 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="col-md-4">
             <div class="card h-100 border-0 shadow-sm text-center p-4 bg-white card-journal">
                 <div class="card-body">
                     <div class="mb-3">
-                        <i class="bi bi-collection-fill fs-1 text-primary"></i>
+                        <i class="bi bi-tags-fill fs-1 text-primary"></i>
                     </div>
-                    <h3 class="h4 fw-bold mb-3">Collaborative Groups</h3>
+                    <h3 class="h4 fw-bold mb-3">Curated Topics</h3>
                     <p class="card-text text-secondary">
-                        Create or join public and private groups. Share news with specific communities 
-                        and discuss topics that matter to you.
+                        Explore news organized by tags. Follow specific topics that matter to you 
+                        to build a fully personalized and relevant news feed.
                     </p>
                 </div>
             </div>
@@ -68,13 +67,11 @@
     <div class="row mt-5 justify-content-center">
         <div class="col-12 text-center mb-5">
             <h2 class="h2 fw-bold text-dark">The Team</h2>
-            {{-- Substituído style="..." pela classe .divider-primary --}}
             <div class="divider-primary"></div>
             <p class="text-secondary">Developed by LBAW Group 2584</p>
         </div>
 
         <div class="col-6 col-md-3 text-center mb-4">
-            {{-- Substituído style="width: 5rem..." pela classe .team-avatar --}}
             <div class="bg-primary text-white rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center p-4 fs-4 fw-bold shadow team-avatar">
                 DM
             </div>
