@@ -58,7 +58,6 @@ class PostController extends Controller
         } catch (\Exception $e) {
             DB::rollBack();
 
-
             return redirect()->back()->with('error', 'Failed to create post.');
         }
     }
@@ -67,21 +66,19 @@ class PostController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Post $post)
     {
-        $post = Post::with(['author', 'comments.author', 'tags'])->findOrFail($id);
+        $post->load(['author', 'comments.author', 'tags']);
 
         return view('pages.post', compact('post'));
     }
 
-
-
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Post $post)
     {
-        $post = Post::with('tags')->findOrFail($id);
+        $post->load('tags'); 
 
         $this->authorize('update', $post);
         
@@ -92,24 +89,22 @@ class PostController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Post $post)
     {
-
-        $post = Post::findOrFail($id);
 
         $this->authorize('update', $post);
 
         $validated = $request->validate([
-        'title' => ['required', 'string', 'max:100'],
-        'text' => ['required', 'string'],
-        'tags' => ['nullable', 'array'],
-        'tags.*' => ['integer', 'exists:tag,id'],
-        'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:4096'],
+            'title' => ['required', 'string', 'max:100'],
+            'text' => ['required', 'string'],
+            'tags' => ['nullable', 'array'],
+            'tags.*' => ['integer', 'exists:tag,id'],
+            'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:4096'],
         ]);
 
         $post->update([
-        'title' => $validated['title'],
-        'text'  => $validated['text'],
+            'title' => $validated['title'],
+            'text'  => $validated['text'],
         ]);
 
         if ($request->has('tags')) {
@@ -132,15 +127,14 @@ class PostController extends Controller
             $post->save();
         }
 
-        return redirect() ->route('post.show', $post->id) ->with('success', 'Post updated successfully!');
+        return redirect()->route('post.show', $post->id)->with('success', 'Post updated successfully!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Post $post)
     {
-        $post = Post::findOrFail($id);
 
         $this->authorize('delete', $post);
 
@@ -162,6 +156,7 @@ class PostController extends Controller
 
     public function vote(Request $request, Post $post)
     {
+        
         $request->validate(['vote' => 'required|boolean']);
         
         $user = Auth::user();
@@ -174,6 +169,7 @@ class PostController extends Controller
 
         Log::debug('Existing Vote', [$existingVote]);
         Log::debug('Is Like', [$isLike]);
+
         if ($existingVote) {
             $previousWasLike = (bool) $existingVote->rating;
 
@@ -201,18 +197,16 @@ class PostController extends Controller
         ]);
     }
 
-    public function hide(string $id)
+    public function hide(Post $post)
     {
-        $post = Post::findOrFail($id);
         $this->authorize('hide', $post);
         $post->isactive = false;
         $post->save();
         return redirect()->back()->with('success', 'Post hidden successfully!');
     }
 
-    public function unhide(string $id)
+    public function unhide(Post $post)
     {
-        $post = Post::findOrFail($id);
         $this->authorize('unhide', $post);
         $post->isactive = true;
         $post->save();
