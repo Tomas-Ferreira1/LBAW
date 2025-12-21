@@ -17,7 +17,6 @@ class NotificationController extends Controller
             ->with(['actor', 'post', 'comment'])
             ->orderBy('date', 'desc')
             ->orderBy('id', 'desc')
-            ->limit(20)
             ->get();
 
         return response()->json($notifications);
