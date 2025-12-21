@@ -69,14 +69,14 @@
                                         </form>
                                     @endcan
                                 @else
-                                    @can('follow', $user)
+                                    @can('unfollow', $user)
                                         <form method="POST" action="{{ route('profile.unfollow', $user->id) }}">
                                             @csrf @method('DELETE')
                                             <button type="submit" class="btn btn-outline-dark w-100">
                                                 <i class="bi bi-person-dash me-2"></i>Unfollow
                                             </button>
                                         </form>
-                                    @elsecan('unfollow', $user)
+                                    @elsecan('follow', $user)
                                         <form method="POST" action="{{ route('profile.follow', $user->id) }}">
                                             @csrf
                                             <button type="submit" class="btn btn-primary w-100 shadow-sm">

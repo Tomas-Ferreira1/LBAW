@@ -27,7 +27,7 @@ class FollowController extends Controller
         
         $this->followNotification($user);
 
-        return redirect()->route('profile.show', $user->id)->with('success', 'You are now following ' . $user->name);
+        return back()->with('success', 'You are now following ' . $user->name);
     }
     
     /**
@@ -39,8 +39,8 @@ class FollowController extends Controller
         $this->authorize('unfollow', $user);
         
         Auth::user()->following()->detach($user->id);
-        
-        return redirect()->route('profile.show', $user->id)->with('success', 'You are no longer following ' . $user->name);
+
+        return back()->with('success', 'You are no longer following ' . $user->name);
     }
     
     
@@ -60,5 +60,18 @@ class FollowController extends Controller
         Auth::user()->following()->detach([$tag->id]);
 
         return redirect()->route('profile.show', $user->id)->with('success', 'You are no longer following ' . $tag->name);
+    }
+
+    public function toggleFollowTag(Request $request)
+    {
+        $tag = Tag::where('name', $request->tag_name)->firstOrFail();
+        $user = Auth::user();
+
+        $user->followsTags()->toggle($tag->id);
+
+        $isFollowing = $user->followsTags()->where('tag_id', $tag->id)->exists();
+        $message = $isFollowing ? 'You are now following ' . $tag->name : 'You stopped following ' . $tag->name;
+
+        return redirect()->back()->with('success', $message);
     }
 }

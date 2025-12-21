@@ -19,6 +19,35 @@
                                 <i class="bi bi-x-circle"></i> Clean
                             </a>
                         </div>
+                    @elseif (request('tag'))
+                        @php
+                            $tag_name = request('tag');
+                            $first_letter = strtoupper(substr($tag_name, 0, 1));
+                            $tag = App\Models\Tag::where('name', $tag_name)->first();
+                            $isFollowing = Auth::check() && Auth::user()->followsTags->contains($tag);
+                        @endphp
+                        <div class="card shadow-sm mb-4">
+                            <div class="card-body p-4 text-center">
+                                <div class="d-flex align-items-center justify-content-center mb-3">
+                                    <div class="d-flex align-items-center justify-content-center rounded-circle bg-primary text-white me-3" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                                        {{ $first_letter }}
+                                    </div>
+                                    <h3 class="mb-0">#{{ $tag_name }}</h3>
+                                </div>
+                                <div class="d-flex justify-content-center">
+                                    <form action="{{ route('tags.toggleFollow') }}" method="POST" class="me-2">
+                                        @csrf
+                                        <input type="hidden" name="tag_name" value="{{ $tag_name }}">
+                                        <button type="submit" class="btn btn-sm {{ $isFollowing ? 'btn-primary' : 'btn-outline-primary' }}">
+                                            <i class="bi {{ $isFollowing ? 'bi-bell-fill' : 'bi-bell' }}"></i> {{ $isFollowing ? 'Following' : 'Follow' }}
+                                        </button>
+                                    </form>
+                                    <a href="{{ route('home') }}" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi bi-x-circle"></i> Clear
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     @else
                         <div class="btn-group" role="group" aria-label="Sort">
                             <a href="{{ route('home', ['sort' => 'popular']) }}" class="btn btn-sm btn-outline-primary {{ $sort == 'popular' ? 'active' : '' }}">Popular</a>
