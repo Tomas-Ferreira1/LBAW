@@ -68,9 +68,9 @@ class PostController extends Controller
      */
     public function show(Post $post)
     {
-        $post = Post::with(['author', 'comments' => function ($query) {
+        $post->load(['author', 'comments' => function ($query) {
             $query->orderBy('datetime', 'desc')->orderBy('id', 'asc');
-        }, 'comments.author', 'tags'])->findOrFail($id);
+        }, 'comments.author', 'tags']);
 
         return view('pages.post', compact('post'));
     }
