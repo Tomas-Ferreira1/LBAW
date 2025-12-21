@@ -58,7 +58,10 @@
                 <ul class="list-group">
                     @foreach($followedUsers as $user)
                         <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <a href="{{ route('profile.show', $user->id) }}" class="text-decoration-none">{{ $user->name }}</a>
+                            <a href="{{ route('profile.show', $user->id) }}" class="text-decoration-none d-flex align-items-center">
+                                <img src="{{ $user->getProfilePicture() }}" alt="{{ $user->name }}'s profile picture" class="rounded-circle me-2" style="width: 32px; height: 32px; object-fit: cover;">
+                                <span>{{ $user->name }}</span>
+                            </a>
                             <form action="{{ route('profile.unfollow', $user->id) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
