@@ -95,7 +95,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // --- Notification Dropdown Auto-Close ---
     document.addEventListener("click", function (event) {
         const list = document.getElementById("notification-list");
         const button = document.getElementById("notificationButton");
