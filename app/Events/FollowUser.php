@@ -9,7 +9,7 @@ use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
 
-class FollowUser implements ShouldBroadcastNow
+class FollowUser implements ShouldBroadcast
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
@@ -19,10 +19,10 @@ class FollowUser implements ShouldBroadcastNow
     /**
      * Create a new event instance.
      */
-    public function __construct($user_id)
+    public function __construct($user_id, $username)
     {
         $this->user_id = $user_id;
-        $this->message = 'You followed '.$user_id;
+        $this->message = 'You followed '. $username;
     }
 
     /**
