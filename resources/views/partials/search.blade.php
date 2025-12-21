@@ -18,7 +18,15 @@
                 </div>
             </form>
 
-            <div class="d-flex align-items-center ms-3 flex-grow-1 overflow-hidden">
+            <div class="ms-3 flex-grow-1">
+                <select class="form-control" name="tags[]" id="tags-select" multiple>
+                    @foreach($tags as $tag)
+                        <option value="{{ $tag->id }}">{{ $tag->name }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            {{-- <div class="d-flex align-items-center ms-3 flex-grow-1 overflow-hidden">
                 <div class="d-flex gap-2 overflow-x-auto" style="scrollbar-width: none; -ms-overflow-style: none;">
                 @if(isset($tags))
                     @foreach($tags as $tag)
@@ -29,7 +37,7 @@
                     @endforeach
                 @endif
                 </div>
-            </div>
+            </div> --}}
         </div>
     </div>
 </nav>

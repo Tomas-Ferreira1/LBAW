@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Auth;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,5 +23,18 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useBootstrap();
+
+        View::composer('layouts.app', function ($view) {
+            if (Auth::check()) {
+                $user = Auth::user();
+                $followedTags = $user->followsTags()->get();
+                $followedUsers = $user->following()->get();
+                $view->with('followedTags', $followedTags);
+                $view->with('followedUsers', $followedUsers);
+            } else {
+                $view->with('followedTags', collect());
+                $view->with('followedUsers', collect());
+            }
+        });
     }
 }
