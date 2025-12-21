@@ -29,6 +29,7 @@ class CommentController extends Controller
      */
     public function store(Request $request)
     {
+        
         $validated = $request->validate([
             'text' => ['required', 'string', 'max:1000'],
             'post_id' => ['required', 'integer', 'exists:post,id'],
@@ -61,9 +62,9 @@ class CommentController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Comment $comment)
     {
-        $comment = Comment::findOrFail($id);
+        
 
         $this->authorize('update', $comment);
 
@@ -80,11 +81,11 @@ class CommentController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Comment $comment)
     {
-        $comment = Comment::findOrFail($id);
+        
 
-        $this->authorize('delete', arguments: $comment);
+        $this->authorize('delete', $comment);
 
         try {
             $comment->delete();
@@ -98,16 +99,17 @@ class CommentController extends Controller
         return redirect()->route('post.show', $comment->post_id)->with('success', 'Comment deleted.');
     }
 
-    public function getText($id)
+    public function getText(Comment $comment)
     {
-        $comment = Comment::findOrFail($id);
+        
         $this->authorize('update', $comment);
+        
         return response()->json(['text' => $comment->text]);
     }
 
-    public function hide(string $id)
+    public function hide(Comment $comment)
     {
-        $comment = Comment::findOrFail($id);
+        
         $this->authorize('hide', $comment);
 
         $comment->isactive = false;
@@ -116,9 +118,9 @@ class CommentController extends Controller
         return redirect()->route('post.show', $comment->post_id)->with('success', 'Comment hidden.');
     }
 
-    public function unhide(string $id)
+    public function unhide(Comment $comment)
     {
-        $comment = Comment::findOrFail($id);
+        
         $this->authorize('unhide', $comment);
 
         $comment->isactive = true;

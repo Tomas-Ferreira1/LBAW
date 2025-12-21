@@ -13,7 +13,8 @@ class Tag extends Model
     protected $fillable = [
         'name',
         'status',
-        'created_at'
+        'created_at',
+        'num_times_proposed'
     ];
 
     protected $attributes = [

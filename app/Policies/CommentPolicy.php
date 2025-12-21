@@ -31,7 +31,7 @@ class CommentPolicy
      */
     public function viewhidden(User $user, Comment $comment): bool
     {
-        return $user->id === $comment->author_id || (bool) $user->is_admin;
+        return $user->id === $comment->author_id || (bool) $user->isadmin;
     }
 
     /**

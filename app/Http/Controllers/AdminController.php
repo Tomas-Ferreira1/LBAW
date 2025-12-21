@@ -44,7 +44,7 @@ class AdminController extends Controller
             ->when($search, fn ($q) =>
                 $q->where('name', 'ILIKE', "%{$search}%")
             )
-            ->orderBy('created_at', 'desc')
+            ->orderBy('num_times_proposed', 'desc')
             ->paginate(7)
             ->withQueryString();
 

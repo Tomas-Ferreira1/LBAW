@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
 use App\Models\User;
 use App\Models\File;
 use Illuminate\Support\Facades\Storage;
@@ -15,30 +14,27 @@ class ProfileController extends Controller
 {
     public function show(User $user)
     {
-        
+        $user->loadCount(['posts', 'followers', 'following']);
+
         $posts = $user->posts()->orderBy('datetime', 'desc')->get();
-        $postsCount = $user->posts()->count();
-        $followersCount = $user->followers()->count();
-        $followingCount = $user->following()->count();
 
         return view('pages.profile', [
             'user' => $user,
             'posts' => $posts,
-            'postsCount' => $postsCount,
-            'followersCount' => $followersCount,
-            'followingCount' => $followingCount
+            'postsCount' => $user->posts_count,
+            'followersCount' => $user->followers_count,
+            'followingCount' => $user->following_count
         ]);
     }
 
     public function edit(User $user)
     {
-
         $this->authorize('update', $user);
 
         return view('pages.edit_profile', ['user' => $user]);
     }
 
-    public function update(User $user, Request $request)
+    public function update(Request $request, User $user)
     {   
         $this->authorize('update', $user);
 
@@ -78,13 +74,16 @@ class ProfileController extends Controller
 
     public function destroy(User $user)
     {
-
         $this->authorize('delete', $user);
 
         DB::beginTransaction();
         try {
             File::deleteFile('profile', $user->id);
-            Auth::logout();
+            
+            if (Auth::id() === $user->id) {
+                Auth::logout();
+            }
+            
             $user->deleteAccount();
             DB::commit();
 

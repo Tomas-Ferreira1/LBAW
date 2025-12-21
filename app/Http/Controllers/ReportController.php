@@ -9,14 +9,12 @@ use Illuminate\Support\Facades\Gate;
 
 class ReportController extends Controller
 {
-
     public function show(Report $report)
     {
         Gate::authorize('access-admin');
         
         return view('pages.report-details', compact('report'));
     }
-
 
     public function store(Request $request)
     {

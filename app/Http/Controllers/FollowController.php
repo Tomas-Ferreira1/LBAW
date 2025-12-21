@@ -6,6 +6,7 @@ use App\Events\FollowUser;
 use App\Models\Notification;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Tag;
 use Illuminate\Support\Facades\Auth;
 
 class FollowController extends Controller
@@ -31,11 +32,10 @@ class FollowController extends Controller
     
     /**
      * Unfollow a user.
-    */
-    public function destroy($id)
+     */
+    public function destroy(User $user)
     {
-        $user = User::findOrFail($id);
-        
+
         $this->authorize('unfollow', $user);
         
         Auth::user()->following()->detach($user->id);
@@ -56,10 +56,9 @@ class FollowController extends Controller
     public function unfollowTag(User $user, Tag $tag)
     {
         $this->authorize('unfollow', $tag);
-        
-        Auth::user()->following()->detatch([$tag->id]);
-        
+
+        Auth::user()->following()->detach([$tag->id]);
+
         return redirect()->route('profile.show', $user->id)->with('success', 'You are no longer following ' . $tag->name);
     }
-    
 }
