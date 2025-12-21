@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Notification;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Tag;
 use Illuminate\Support\Facades\Auth;
 
 class FollowController extends Controller
@@ -61,4 +62,16 @@ class FollowController extends Controller
         return redirect()->route('profile.show', $user->id)->with('success', 'You are no longer following ' . $tag->name);
     }
 
+    public function toggleFollowTag(Request $request)
+    {
+        $tag = Tag::where('name', $request->tag_name)->firstOrFail();
+        $user = Auth::user();
+
+        $user->followsTags()->toggle($tag->id);
+
+        $isFollowing = $user->followsTags()->where('tag_id', $tag->id)->exists();
+        $message = $isFollowing ? 'You are now following ' . $tag->name : 'You stopped following ' . $tag->name;
+
+        return redirect()->back()->with('success', $message);
+    }
 }

@@ -19,6 +19,7 @@ use App\Http\Controllers\NotificationController;
 Use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\UserController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -99,6 +100,8 @@ Route::middleware(['auth', 'blocked'])->group(function () {
         Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
         Route::post('/notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.readAll');
     }); 
+
+    Route::post('/tags/toggle-follow', [FollowController::class, 'toggleFollowTag'])->name('tags.toggleFollow')->middleware('auth');
 });
 
 Route::middleware('guest')->group(function () {
