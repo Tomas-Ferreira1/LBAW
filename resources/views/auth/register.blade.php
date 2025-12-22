@@ -18,7 +18,7 @@
 
                         {{-- Nome --}}
                         <div class="mb-3">
-                            <label for="name" class="form-label fw-bold text-muted small">Name</label>
+                            <label for="name" class="form-label fw-bold text-muted small">Name (required) </label>
                             <input id="name" type="text" 
                                    class="form-control form-control-lg @error('name') is-invalid @enderror" 
                                    name="name" value="{{ old('name') }}" 
@@ -34,7 +34,7 @@
 
                         {{-- Email --}}
                         <div class="mb-3">
-                            <label for="email" class="form-label fw-bold text-muted small">E-Mail Address</label>
+                            <label for="email" class="form-label fw-bold text-muted small">E-Mail Address (required)</label>
                             <input id="email" type="email" 
                                    class="form-control form-control-lg @error('email') is-invalid @enderror" 
                                    name="email" value="{{ old('email') }}" 
@@ -50,7 +50,7 @@
 
                         {{-- Password --}}
                         <div class="mb-3">
-                            <label for="password" class="form-label fw-bold text-muted small">Password</label>
+                            <label for="password" class="form-label fw-bold text-muted small">Password (required)</label>
                             <input id="password" type="password" 
                                    class="form-control form-control-lg @error('password') is-invalid @enderror" 
                                    name="password" required autocomplete="new-password"
@@ -65,7 +65,7 @@
 
                         {{-- check Password --}}
                         <div class="mb-4">
-                            <label for="password-confirm" class="form-label fw-bold text-muted small">Confirm Password</label>
+                            <label for="password-confirm" class="form-label fw-bold text-muted small">Confirm Password (required)</label>
                             <input id="password-confirm" type="password" class="form-control form-control-lg" 
                                    name="password_confirmation" required autocomplete="new-password"
                                    placeholder="••••••••">

@@ -11,21 +11,21 @@
     @method('PUT')
 
     <div class="mb-3">
-      <label for="title" class="form-label">Title</label>
+      <label for="title" class="form-label">Title (required)</label>
       <input 
         type="text" 
         class="form-control" 
         id="title" 
         name="title" 
         value="{{ old('title', $post->title) }}" 
-        placeholder="Title"
+        placeholder="Title (max 50 characters)"
         required
-        max="100"
+        max="50"
       >
     </div>
 
     <div class="mb-3">
-      <label for="text" class="form-label">Description</label>
+      <label for="text" class="form-label">Description (required) </label>
       <textarea 
         rows="10" 
         class="form-control" 

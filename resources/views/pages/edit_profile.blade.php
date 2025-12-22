@@ -24,7 +24,7 @@
 
                         {{-- Name --}}
                         <div class="mb-3">
-                            <label for="name" class="form-label fw-bold text-muted small">Name</label>
+                            <label for="name" class="form-label fw-bold text-muted small">Name (required)</label>
                             <input type="text" id="name" name="name" 
                                    class="form-control form-control-lg"
                                    value="{{ old('name', $user->name) }}" required>
@@ -32,7 +32,7 @@
 
                         {{-- Email --}}
                         <div class="mb-3">
-                            <label for="email" class="form-label fw-bold text-muted small">Email</label>
+                            <label for="email" class="form-label fw-bold text-muted small">Email (required)</label>
                             <input type="email" id="email" name="email" 
                                    class="form-control form-control-lg"
                                    value="{{ old('email', $user->email) }}" required>

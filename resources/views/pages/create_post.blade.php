@@ -9,11 +9,11 @@
   <form method="POST" action="{{ route('post.store') }}" enctype="multipart/form-data">
     @csrf
     <div class="mb-3">
-      <label for="title" class="form-label">Title</label>
+      <label for="title" class="form-label">Title (required)</label>
       <input type="text" class="form-control" id="title" name="title" placeholder="Title (max 50 characters)" required max="50">
     </div>
     <div class="mb-3">
-      <label for="text" class="form-label">Description</label>
+      <label for="text" class="form-label">Description (required) </label>
       <textarea rows=10 class="form-control" id="text" name="text" placeholder="Post description" required></textarea>
     </div>
     <div class="mb-3">
