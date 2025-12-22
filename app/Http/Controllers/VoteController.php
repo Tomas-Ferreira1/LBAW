@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Events\CommentLike;
 use App\Models\Comment;
 use App\Models\UserVotesComment;
 use Illuminate\Http\Request;
@@ -8,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 
 class VoteController extends Controller
 {
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -15,6 +17,7 @@ class VoteController extends Controller
             'vote' => ['required', 'in:up,down'],
             'id' => ['required', 'integer', 'exists:comment,id'],
         ]);
+
 
         if ($validated['type'] === 'comment') {
             $comment = Comment::findOrFail($validated['id']);
@@ -25,6 +28,7 @@ class VoteController extends Controller
                 'comment_id' => $validated['id'],
                 'rating' => $validated['vote'] === 'up',
             ]);
+            event(new CommentLike(Auth::id(), Auth::user()->name, $comment, $comment->author_id));
         }
 
         return back();

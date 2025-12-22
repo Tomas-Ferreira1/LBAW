@@ -12,12 +12,6 @@ use Illuminate\Support\Facades\Auth;
 class FollowController extends Controller
 {
 
-    public function followNotification($user)
-    {
-        event(new FollowUser($user->id, $user->name));
-        return response()->json(['status' => 'followed']);
-    }
-
     /**
      * Follow a user.
     */
@@ -25,7 +19,7 @@ class FollowController extends Controller
     {
         Auth::user()->following()->syncWithoutDetaching([$user->id]);
         
-        $this->followNotification($user);
+        event(new FollowUser(Auth::id(), Auth::user()->name, $user->id));
 
         return back()->with('success', 'You are now following ' . $user->name);
     }

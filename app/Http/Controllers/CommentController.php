@@ -13,34 +13,6 @@ use Illuminate\Support\Facades\DB;
 class CommentController extends Controller
 {
     /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-    public function likeComment($user, $actor)
-    {
-        event(new CommentLike($user->id, $actor->name));
-        return response()->json(['status' => 'liked']);
-
-    }
-
-    public function newComment($user, $actor, $postTitle)
-    {
-        event(new NewComment($user->id, $actor->name, $postTitle));
-        return response()->json(['status' => 'commented']);
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
@@ -60,9 +32,7 @@ class CommentController extends Controller
             
             $post->comments()->create($validated);
 
-            foreach ($followers as $follower) {
-                $this->newComment($follower, $request->user(), $post->title);
-            }
+            event(new NewComment(Auth::id(), Auth::user()->name, $post, $post->author_id));
 
             DB::commit();
             return redirect('/post/' . $validated['post_id'])->with('success', 'Comment added.');
@@ -70,21 +40,6 @@ class CommentController extends Controller
             DB::rollBack();
             return redirect()->back()->with('error', 'Failed to add comment.');
         }
-    }
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
     }
 
     /**

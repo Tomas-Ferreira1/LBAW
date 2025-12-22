@@ -2,9 +2,8 @@
 
 namespace App\Events;
 
-use Illuminate\Broadcasting\Channel;
 use Illuminate\Broadcasting\InteractsWithSockets;
-use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
+use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
@@ -15,25 +14,24 @@ class FollowUser implements ShouldBroadcastNow
 
     public $message;
     public $user_id;
+    public $target_user_id;
 
     /**
-     * Create a new event instance.
+     * @param int $user_id - The user who is following (performer)
+     * @param string $username - Name of the follower
+     * @param int $target_user_id - The user being followed (receiver)
      */
-    public function __construct($user_id, $username)
+    public function __construct($user_id, $username, $target_user_id)
     {
         $this->user_id = $user_id;
+        $this->target_user_id = $target_user_id;
         $this->message = $username.' is now following you';
     }
 
-    /**
-     * Get the channels the event should broadcast on.
-     *
-     * @return array<int, \Illuminate\Broadcasting\Channel>
-     */
     public function broadcastOn(): array
     {
         return [
-            new Channel('notifications'),
+            new PrivateChannel('user.' . $this->target_user_id),
         ];
     }
 
@@ -41,5 +39,4 @@ class FollowUser implements ShouldBroadcastNow
     {
         return 'follow.user';
     }
-
 }

@@ -49,22 +49,36 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-window.Echo.channel("notifications").listen(".follow.user", (e) => {
-    console.log("Follow user event received:", e);
-    showNotification(e.message, "success");
-});
+const userId = window.authUserId;
 
-window.Echo.channel("notifications").listen(".new.post", (e) => {
-    console.log("New post event received:", e);
-    showNotification(e.message, "info");
-});
+if (userId) {
+    window.Echo.private(`user.${userId}`)
+        .listen(".follow.user", (e) => {
+            console.log("Follow notification:", e);
+            showNotification(e.message, "success");
+        })
+        .listen(".like.post", (e) => {
+            console.log("Post like notification:", e);
+            showNotification(e.message, "info");
+        })
+        .listen(".like.comment", (e) => {
+            console.log("Comment like notification:", e);
+            showNotification(e.message, "info");
+        })
+        .listen(".new.comment", (e) => {
+            console.log("New comment notification:", e);
+            showNotification(e.message, "info");
+        })
+        .listen(".new.post", (e) => {
+            console.log("New post notification:", e);
+            showNotification(e.message, "info");
+        })
+        .listen(".new.report", (e) => {
+            console.log("New report notification:", e);
+            showNotification(e.message, "warning");
+        });
 
-window.Echo.channel("notifications").listen(".new.comment", (e) => {
-    console.log("New post event received:", e);
-    showNotification(e.message, "info");
-});
-
-window.Echo.channel("notifications").listen(".new.report", (e) => {
-    console.log("New post event received:", e);
-    showNotification(e.message, "info");
-});
+    console.log("User authenticated" + userId);
+} else {
+    console.warn("Not authenticated");
+}

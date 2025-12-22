@@ -3,11 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Events\NewPost;
+use App\Events\PostLike;
 use App\Models\Notification;
 use Illuminate\Http\Request;
 use App\Models\Post;
 use App\Models\Tag;
 use App\Models\File;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
@@ -24,19 +26,6 @@ class PostController extends Controller
         return view('pages.create_post', compact('tags'));
     }
 
-    public function likePost($user, $actor)
-    {
-        event(new PostLike($user->id, $actor->name));
-        return response()->json(['status' => 'liked']);
-
-    }
-
-    public function newPostNotification($user, $actor, $postTitle)
-    {
-        event(new NewPost($user->id, $actor->name, $postTitle));
-        return response()->json(['status' => 'created']);
-    }
-
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -47,30 +36,30 @@ class PostController extends Controller
             'image' => ['nullable','image','mimes:jpeg,png,jpg','max:4096']
         ]);
 
-        $followers = Auth::user()->followers;
-
+        
         DB::beginTransaction();
         try {
             $post = Auth::user()->posts()->create([
                 'title' => $validated['title'],
                 'text' => $validated['text'],
             ]);
-
+            
             if (! empty($validated['tags'])) {
                 $post->tags()->syncWithoutDetaching($validated['tags']);
             }
-
+            
             if ($request->hasFile('image')) {
                 $file = $request->file('image');
                 $fileName = $file->hashName();
                 $file->storeAs('images/post', $fileName, 'Images');
-
+                
                 $post->coverphoto = $fileName;
                 $post->save();
             }
-            foreach ($followers as $follower) {
-                $this->newPostNotification($follower, $request->user(), $post->title);
-            }
+
+            $followersIds = Auth::user()->followers()->pluck('id')->toArray();
+            event(new NewPost(Auth::id(), Auth::user()->name, $post->title, $followersIds));
+            
             DB::commit();
             return redirect('/');
         } catch (\Exception $e) {
@@ -206,6 +195,7 @@ class PostController extends Controller
 
         else {
             $post->votes()->attach($user->id, ['rating' => $isLike]);
+            event(new PostLike($user->id, $user->name, $post->title, $post->author_id));
             $status = 'created';
         }
         $post->refresh();
