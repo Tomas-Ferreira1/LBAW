@@ -34,7 +34,7 @@ class CommentLike implements ShouldBroadcastNow
     public function broadcastOn(): array
     {
         return [
-            new PrivateChannel('notifications'),
+            new Channel('notifications'),
         ];
     }
 

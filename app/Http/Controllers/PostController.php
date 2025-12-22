@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\NewPost;
 use App\Models\Notification;
 use Illuminate\Http\Request;
 use App\Models\Post;

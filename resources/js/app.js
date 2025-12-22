@@ -12,19 +12,59 @@ window.Echo = new Echo({
     forceTLS: true,
 });
 
-window.Echo.channel("notifications").listen(".follow.user", (e) => {
+function showNotification(message, type = "success") {
     const notification = document.getElementById("notification");
-    const closeButton = document.getElementById("closeButton");
     const notificationText = document.getElementById("notificationText");
 
-    notificationText.textContent = e.message;
-    notification.classList.add("show", "success"); // or "info", "warning", "error"
+    if (!notification || !notificationText) {
+        console.error("Notification elements not found");
+        return;
+    }
 
-    closeButton.addEventListener("click", function () {
-        notification.classList.remove("show");
-    });
+    notification.classList.remove(
+        "show",
+        "success",
+        "info",
+        "warning",
+        "error"
+    );
 
-    setTimeout(function () {
+    notificationText.textContent = message;
+    notification.classList.add("show", type);
+
+    setTimeout(() => {
         notification.classList.remove("show");
     }, 5000);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const closeButton = document.getElementById("closeButton");
+    if (closeButton) {
+        closeButton.addEventListener("click", () => {
+            const notification = document.getElementById("notification");
+            if (notification) {
+                notification.classList.remove("show");
+            }
+        });
+    }
+});
+
+window.Echo.channel("notifications").listen(".follow.user", (e) => {
+    console.log("Follow user event received:", e);
+    showNotification(e.message, "success");
+});
+
+window.Echo.channel("notifications").listen(".new.post", (e) => {
+    console.log("New post event received:", e);
+    showNotification(e.message, "info");
+});
+
+window.Echo.channel("notifications").listen(".new.comment", (e) => {
+    console.log("New post event received:", e);
+    showNotification(e.message, "info");
+});
+
+window.Echo.channel("notifications").listen(".new.report", (e) => {
+    console.log("New post event received:", e);
+    showNotification(e.message, "info");
 });
