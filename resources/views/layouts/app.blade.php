@@ -67,8 +67,8 @@
                         <li class="list-group-item d-flex justify-content-between align-items-center">
                             <a href="{{ route('profile.show', $user->id) }}"
                                 class="text-decoration-none d-flex align-items-center">
-                                <img src="{{ $user->profilepicture ? asset('storage/images/profile/' . $user->profilepicture) : asset('images/default-profile.png') }}"
-                                    alt="{{ $user->name }}" class="rounded-circle me-2 border"
+                                <img src="{{ $user->getProfilePicture() }}"
+                                    alt="{{ $user->name }}'s profile picture" class="rounded-circle me-2"
                                     style="width: 32px; height: 32px; object-fit: cover;">
                                 <span>{{ $user->name }}</span>
                             </a>
@@ -93,7 +93,7 @@
 
                 <div class="d-flex align-items-center">
                     @auth
-                        <button class="btn btn-light border" type="button" data-bs-toggle="offcanvas" data-bs-target="#followOffCanvas"
+                        <button class="btn btn-outline-primary" type="button" data-bs-toggle="offcanvas" data-bs-target="#followOffCanvas"
                             aria-controls="followOffCanvas">
                             <i class="bi bi-person-plus"></i> <span class="d-none d-sm-inline ms-1">Following</span>
                         </button>
@@ -117,20 +117,20 @@
                         @endif
                     @endauth
 
-                    <div class="d-none d-md-flex align-items-center gap-2">
+                    <div class="d-none d-xl-flex align-items-center gap-2">
                         @auth
                             {{-- Admin --}}
                             @can('access-admin')
-                                <a href="{{ route('admin-users.show') }}" class="btn btn-primary btn-sm d-flex align-items-center">
-                                    <i class="bi bi-sliders2 me-1"></i> <span class="ms-1">Admin</span>
+                                <a href="{{ route('admin-users.show') }}" class="btn btn-primary d-flex align-items-center">
+                                    <i class="bi bi-sliders2 me-1"></i> <span class="ms-1">Admin Dashboard</span>
                                 </a>
                             @endcan
 
-                            <a href="{{ route('profile.show', Auth::user()) }}" class="btn btn-outline-primary border-0 text-dark d-flex align-items-center gap-2">
+                            <a href="{{ route('profile.show', Auth::user()) }}" class="btn btn-primary d-flex align-items-center">
                                 <i class="bi bi-person-fill"></i> {{ Auth::user()->name }}
                             </a>
 
-                            <a href="{{ route('logout') }}" class="btn btn-outline-danger btn-sm d-flex align-items-center" title="Logout">
+                            <a href="{{ route('logout') }}" class="btn btn-outline-primary d-flex align-items-center" title="Logout">
                                 <i class="bi bi-door-closed-fill"></i> <span class="ms-1">Logout</span>
                             </a>
                         @endauth
@@ -141,7 +141,7 @@
                         @endguest
                     </div>
 
-                    <button class="navbar-toggler d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContentMobile"
+                    <button class="navbar-toggler d-xl-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContentMobile"
                         aria-controls="navbarContentMobile" aria-expanded="false" aria-label="Toggle navigation">
                         <span class="navbar-toggler-icon"></span>
                     </button>
@@ -150,7 +150,7 @@
             </div>
 
             <div class="collapse navbar-collapse" id="navbarContentMobile">
-                <div class="d-md-none p-3 mt-2 bg-white border-top">
+                <div class="d-xl-none p-3 mt-2 bg-white border-top">
                     @auth
                         @can('access-admin')
                             <a href="{{ route('admin-users.show') }}" class="btn btn-primary w-100 mb-2 text-start">
