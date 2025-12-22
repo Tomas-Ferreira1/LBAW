@@ -43,28 +43,13 @@
     </div>
 
     <div class="mb-3">
-      <label for="tags" class="form-label">Tags</label>
-      <details class="mb-0">
-        <summary class="btn btn-outline-secondary">Select tags</summary>
-        <div class="p-2">
-          @isset($tags)
+        <label for="tags" class="form-label">Tags</label>
+        <select class="form-control" name="tags[]" id="tags-select" multiple>
             @foreach($tags as $tag)
-              <div class="form-check">
-                <input 
-                  class="form-check-input" 
-                  type="checkbox" 
-                  name="tags[]" 
-                  id="tag_{{ $tag->id }}" 
-                  value="{{ $tag->id }}"
-                  @if(in_array($tag->id, old('tags', $post->tags->pluck('id')->toArray()))) checked @endif
-                >
-                <label class="form-check-label" for="tag_{{ $tag->id }}">{{ $tag->name }}</label>
-              </div>
+                <option value="{{ $tag->id }}" {{ $post->tags->contains($tag) ? 'selected' : '' }}>{{ $tag->name }}</option>
             @endforeach
-          @endisset
-        </div>
-      </details>
-      <small class="form-text">Modify selected tags and submit.</small>
+        </select>
+        <small class="form-text">Select one or more tags for your post.</small>
     </div>
 
     <button type="submit" class="btn btn-primary">Update</button>

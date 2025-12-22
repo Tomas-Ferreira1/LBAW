@@ -61,7 +61,7 @@ class PostController extends Controller
             event(new NewPost(Auth::id(), Auth::user()->name, $post->title, $followersIds));
             
             DB::commit();
-            return redirect('/');
+            return redirect('/')->with('success', 'Post created successfuly.');
         } catch (\Exception $e) {
             DB::rollBack();
 
@@ -100,7 +100,6 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
-
         $this->authorize('update', $post);
 
         $validated = $request->validate([
@@ -111,29 +110,35 @@ class PostController extends Controller
             'image' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:4096'],
         ]);
 
-        $post->update([
-            'title' => $validated['title'],
-            'text'  => $validated['text'],
-        ]);
+        DB::beginTransaction();
+        try {
+            $post->update([
+                'title' => $validated['title'],
+                'text'  => $validated['text'],
+            ]);
 
-        if ($request->has('tags')) {
-            $post->tags()->sync($validated['tags']);
-        } else {
-            $post->tags()->sync([]);
-        }
-
-        if ($request->hasFile('image')) {
-
-            if ($post->coverphoto && Storage::disk('Images')->exists('images/post/' . $post->coverphoto)) {
-                Storage::disk('Images')->delete('images/post/' . $post->coverphoto);
+            if ($request->has('tags')) {
+                $post->tags()->sync($validated['tags']);
+            } else {
+                $post->tags()->sync([]);
             }
 
-            $file = $request->file('image');
-            $fileName = $file->hashName();
-            $file->storeAs('images/post', $fileName, 'Images');
+            if ($request->hasFile('image')) {
 
-            $post->coverphoto = $fileName;
-            $post->save();
+                File::deleteFile('post', $post->id);
+
+                $file = $request->file('image');
+                $fileName = $file->hashName();
+                $file->storeAs('images/post', $fileName, 'Images');
+
+                $post->coverphoto = $fileName;
+                $post->save();
+            }
+
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('error', 'Failed to update post.');
         }
 
         return redirect()->route('post.show', $post->id)->with('success', 'Post updated successfully!');
@@ -144,20 +149,26 @@ class PostController extends Controller
      */
     public function destroy(Post $post)
     {
-
         $this->authorize('delete', $post);
 
-        File::deleteFile('post', $post->id);
-
-        $post->tags()->detach();
+        DB::beginTransaction();
         try {
+            File::deleteFile('post', $post->id);
+
+            $post->tags()->detach();
             $post->delete();
+            
+            DB::commit();
         } catch (\Illuminate\Database\QueryException $e) {
+            DB::rollBack();
             $msg = $e->getMessage();
             if (stripos($msg, 'prevent_post_deletion_with_interactions') !== false) {
                 return redirect()->back()->with('error', 'Cannot delete post: it has comments or votes.');
             }
             throw $e;
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('error', 'Failed to delete post.');
         }
                 
         return redirect('/')->with('success', 'Post deleted successfully!');
