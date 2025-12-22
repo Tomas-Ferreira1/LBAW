@@ -21,7 +21,7 @@ class NewReport implements ShouldBroadcastNow
     {
         $this->user_id = $user_id;
         $this->message = $username.' reported a '.$reportType;
-        $this->admin_ids = User::where('is_admin', true)->pluck('id')->toArray();
+        $this->admin_ids = User::where('isadmin', true)->pluck('id')->toArray();
     }
 
     public function broadcastOn(): array

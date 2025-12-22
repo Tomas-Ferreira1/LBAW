@@ -158,6 +158,8 @@
             @include('partials.notification')
         </section>
     </main>
+    @include('partials.report_modal')
+    @include('partials.report_comment_modal')
     @include('partials.footer')
 </body>
 
