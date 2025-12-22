@@ -70,7 +70,7 @@
         </div>
 
         <div class="mb-4">
-            <img src="{{ $post->getCoverPhoto() }}" class="img-fluid" style="max-width:50%; height:auto;">
+            <img src="{{ $post->getCoverPhoto() }}" alt="{{ $post->title }}" class="img-fluid" style="max-width:50%; height:auto;">
         </div>
 
         @if ($post->tags->count())
@@ -83,10 +83,7 @@
         @endif
 
         @php
-            $vote = $post
-                ->votes()
-                ->where('user_id', auth()->id())
-                ->first();
+            $vote = $post ->votes() ->where('user_id', auth()->id()) ->first();
             $userVoteValue = $vote ? (int) $vote->pivot->rating : null;
         @endphp
         <div class="d-flex gap-2 mb-4 vote-container" data-post-id="{{ $post->id }}">

@@ -29,7 +29,7 @@ class PostController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:100'],
+            'title' => ['required', 'string', 'max:50'],
             'text' => ['required', 'string'],
             'tags' => ['nullable', 'array'],
             'tags.*' => ['integer', 'exists:tag,id'],
@@ -104,7 +104,7 @@ class PostController extends Controller
         $this->authorize('update', $post);
 
         $validated = $request->validate([
-            'title' => ['required', 'string', 'max:100'],
+            'title' => ['required', 'string', 'max:50'],
             'text' => ['required', 'string'],
             'tags' => ['nullable', 'array'],
             'tags.*' => ['integer', 'exists:tag,id'],

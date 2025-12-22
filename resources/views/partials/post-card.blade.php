@@ -4,7 +4,7 @@
             <div
                 class="col-auto bg-light d-flex flex-column align-items-center justify-content-center p-3 border-end fixed-aside">
                 <a href="{{ route('profile.show', $post->author_id) }}" class="text-decoration-none">
-                    <img src="{{ $post->author->getProfilePicture() }}" class="rounded-circle avatar-80 mb-2">
+                    <img src="{{ $post->author->getProfilePicture() }}" alt="{{ $post->author->username }}" class="rounded-circle avatar-80 mb-2">
                 </a>
 
                 <span class="text-center small mb-2">Posted by<br>

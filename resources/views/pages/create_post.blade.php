@@ -10,7 +10,7 @@
     @csrf
     <div class="mb-3">
       <label for="title" class="form-label">Title</label>
-      <input type="text" class="form-control" id="title" name="title" placeholder="Title" required max="100">
+      <input type="text" class="form-control" id="title" name="title" placeholder="Title (max 50 characters)" required max="50">
     </div>
     <div class="mb-3">
       <label for="text" class="form-label">Description</label>
