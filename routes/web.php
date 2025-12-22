@@ -19,7 +19,6 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\GoogleController;
-use App\Http\Controllers\UserController;
 
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
