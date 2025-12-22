@@ -474,6 +474,16 @@ BEGIN
 END;
 $BODY$
 LANGUAGE plpgsql;
+
+CREATE FUNCTION notify_new_user_follow() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    INSERT INTO notification (title, date, notificationRead, notificationType, user_id, actor_id)
+    VALUES ('New Follower', CURRENT_DATE, FALSE, 'follow', NEW.followed_id, NEW.follower_id);
+    RETURN NEW;
+END;
+$BODY$
+LANGUAGE plpgsql;
 -----------------------------------------
 -- Triggers
 -----------------------------------------
@@ -578,6 +588,10 @@ AFTER INSERT ON report
 FOR EACH ROW
 EXECUTE FUNCTION notify_new_report();
 
+CREATE TRIGGER trigger_notify_new_follow
+AFTER INSERT ON user_follows_user
+FOR EACH ROW
+EXECUTE FUNCTION notify_new_user_follow();
 
 
 
