@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const usersContainer = document.getElementById("users-container");
     let searchTimeout;
 
+    // Asynchronously fetches and updates the users list
     const updateUsers = async (url) => {
         if (!usersContainer) return;
         usersContainer.style.opacity = "0.5";
@@ -25,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     if (searchInput) {
+        // Update users after a short delay to avoid excessive requests
         searchInput.addEventListener("input", () => {
             clearTimeout(searchTimeout);
 
@@ -43,6 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (searchForm) {
+        // Handle form submission for searching users
         searchForm.addEventListener("submit", (e) => {
             e.preventDefault(); 
             const params = new URLSearchParams(window.location.search);
@@ -57,6 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Handle clicks on pagination links to update users
     document.addEventListener("click", (e) => {
         const link = e.target.closest("#users-container .pagination a");
         if (link) {

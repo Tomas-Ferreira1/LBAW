@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const tagsContainer = document.getElementById("tags-container");
     let searchTimeout;
 
+    // Asynchronously fetches and updates the tags list
     const updateTags = async (url) => {
         if (!tagsContainer) return;
         tagsContainer.style.opacity = "0.5";
@@ -25,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     if (searchInput) {
+        // Update tags after a short delay to avoid excessive requests
         searchInput.addEventListener("input", () => {
             clearTimeout(searchTimeout);
 
@@ -43,6 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (searchForm) {
+        // Handle form submission for searching tags
         searchForm.addEventListener("submit", (e) => {
             e.preventDefault();
 
@@ -58,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Handle clicks on pagination links to update tags
     document.addEventListener("click", (e) => {
         const link = e.target.closest("#tags-container .pagination a");
         if (link) {

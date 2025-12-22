@@ -51,9 +51,7 @@ class ProfileController extends Controller
 
         if ($request->hasFile('image')) {
 
-            if ($user->profilepicture && Storage::disk('Images')->exists('images/profile/' . $user->profilepicture)) {
-                Storage::disk('Images')->delete('images/profile/' . $user->profilepicture);
-            }
+            File::deleteFile('profile', $user->id);
 
             $file = $request->file('image');
             $fileName = $file->hashName();

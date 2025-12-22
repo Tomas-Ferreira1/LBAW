@@ -123,6 +123,7 @@ class PostController extends Controller
                 $post->tags()->sync([]);
             }
 
+            // If user inserts a new image, the old one is removed and the new one is stored
             if ($request->hasFile('image')) {
 
                 File::deleteFile('post', $post->id);
@@ -186,9 +187,6 @@ class PostController extends Controller
             ->where('post_id', $post->id)
             ->where('user_id', $user->id)
             ->first();
-
-        Log::debug('Existing Vote', [$existingVote]);
-        Log::debug('Is Like', [$isLike]);
 
         if ($existingVote) {
             $previousWasLike = (bool) $existingVote->rating;

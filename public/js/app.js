@@ -1,4 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
+    // Initialize Choices.js for the tags multi-select input
     const tagsElement = document.getElementById("tags-select");
     let tagsChoices = null;
 
@@ -10,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
             shouldSort: false,
         });
 
+        // Update the feed when tags change
         tagsElement.addEventListener("change", () => {
             const url = new URL(window.location.href);
 
@@ -34,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.initializeVotes();
     let searchTimeout;
 
+    // Fetches and updates the posts feed asynchronously
     const updateFeed = async (url) => {
         if (!postsContainer) return;
         postsContainer.style.opacity = "0.5";
@@ -55,6 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     if (searchInput) {
+        // Trigger search after a delay to avoid excessive requests
         searchInput.addEventListener("input", () => {
             clearTimeout(searchTimeout);
             searchTimeout = setTimeout(() => {
@@ -70,6 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Handle clicks on single tag links to filter feed
     const tagLinks = document.querySelectorAll('.d-flex.gap-2 a[href*="tag="]');
     tagLinks.forEach((link) => {
         link.addEventListener("click", function (e) {
@@ -90,6 +95,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.addEventListener("click", async function (e) {
+        // Toggle comment edit form
         const editToggle =
             e.target.closest && e.target.closest(".btn-edit-toggle");
         if (editToggle) {
@@ -100,6 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (form.classList.contains("d-none")) {
                 try {
+                    // Fetch original comment text before showing the edit form
                     const response = await fetch(`/comment/${id}/text`);
                     const data = await response.json();
                     const textarea = form.querySelector("textarea");
@@ -116,6 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 : "none";
         }
 
+        // Cancel comment editing
         const cancelBtn =
             e.target.closest && e.target.closest(".btn-cancel-edit");
         if (cancelBtn) {
@@ -128,6 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    // Close notification list when clicking outside
     document.addEventListener("click", function (event) {
         const list = document.getElementById("notification-list");
         const button = document.getElementById("notificationButton");
@@ -150,6 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
+// Fetches and renders the notification list
 function loadNotifications() {
     const list = document.getElementById("notification-items-container");
     const badge = document.getElementById("notification-badge");
@@ -212,6 +222,7 @@ function loadNotifications() {
         .catch((error) => console.error("Error loading notifications:", error));
 }
 
+// Generates notification text based on its type
 function getNotificationText(notif) {
     const actorName = notif.actor ? notif.actor.name : "Someone";
 
@@ -231,6 +242,7 @@ function getNotificationText(notif) {
     }
 }
 
+// Generates the correct redirect link for a notification
 function getNotificationLink(notif) {
     console.log("NOTIIFFFFFFF", notif);
     if (notif.post_notify_id) return `/post/${notif.post_notify_id}`;
@@ -242,6 +254,7 @@ function getNotificationLink(notif) {
     return "#";
 }
 
+// Marks a single notification as read via an API call
 function markAsReadOnly(id) {
     const item = document.getElementById(`notif-${id}`);
 
@@ -261,6 +274,7 @@ function markAsReadOnly(id) {
     }).catch((err) => console.error(err));
 }
 
+// Marks a notification as read and then redirects the user
 function markReadAndRedirect(id, link) {
     const token = document.querySelector('meta[name="csrf-token"]')?.content;
 
@@ -275,6 +289,7 @@ function markReadAndRedirect(id, link) {
     });
 }
 
+// Updates the unread notification count in the badge
 function updateBadgeCount(change) {
     const badge = document.getElementById("notification-badge");
     if (!badge) return;
@@ -291,6 +306,7 @@ function updateBadgeCount(change) {
     }
 }
 
+// Toggles the visibility of the notification dropdown
 function toggleNotifications() {
     const list = document.getElementById("notification-list");
     if (!list) return;
@@ -303,6 +319,7 @@ function toggleNotifications() {
     }
 }
 
+// Marks all notifications as read
 function clearAllNotifications(event) {
     event.stopPropagation();
 
@@ -332,6 +349,7 @@ function clearAllNotifications(event) {
         );
 }
 
+// Initializes vote button handlers for posts
 window.initializeVotes = function () {
     document.addEventListener("click", async function (event) {
         const btn = event.target.closest(".btn-vote");

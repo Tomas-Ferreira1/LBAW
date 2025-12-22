@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const reportsContainer = document.getElementById("reports-container");
     let searchTimeout;
 
+    // Asynchronously fetches and updates the reports list
     const updateReports = async (url) => {
         if (!reportsContainer) return;
         reportsContainer.style.opacity = "0.5";
@@ -25,6 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     if (searchInput) {
+        // Update reports after a short delay to avoid excessive requests
         searchInput.addEventListener("input", () => {
             clearTimeout(searchTimeout);
 
@@ -44,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     if (searchForm) {
+        // Handle form submission for searching reports
         searchForm.addEventListener("submit", (e) => {
             e.preventDefault();
 
@@ -60,6 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // Handle clicks on pagination links to update reports
     document.addEventListener("click", (e) => {
         const link = e.target.closest("#reports-container .pagination a");
         if (link) {
