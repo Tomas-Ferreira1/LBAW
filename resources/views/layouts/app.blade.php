@@ -44,8 +44,9 @@
                 <ul class="list-group mb-4">
                     @foreach ($followedTags as $tag)
                         <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <a href="{{ route('home', ['tag' => $tag->name]) }}"
-                                class="text-decoration-none">{{ $tag->name }}</a>
+                            <a href="{{ route('home', ['tags[]' => $tag->id]) }}" class="text-decoration-none">
+                                {{ $tag->name }}
+                            </a>
                             <form action="{{ route('tags.toggleFollow') }}" method="POST">
                                 @csrf
                                 <input type="hidden" name="tag_name" value="{{ $tag->name }}">
