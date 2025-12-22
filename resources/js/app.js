@@ -17,16 +17,14 @@ window.Echo.channel("notifications").listen(".follow.user", (e) => {
     const closeButton = document.getElementById("closeButton");
     const notificationText = document.getElementById("notificationText");
 
-    if (notification && notificationText) {
-        notificationText.textContent = e.message;
-        notification.classList.add("show");
+    notificationText.textContent = e.message;
+    notification.classList.add("show", "success"); // or "info", "warning", "error"
 
-        closeButton.addEventListener("click", function () {
-            notification.classList.remove("show");
-        });
+    closeButton.addEventListener("click", function () {
+        notification.classList.remove("show");
+    });
 
-        setTimeout(function () {
-            notification.classList.remove("show");
-        }, 5000);
-    }
+    setTimeout(function () {
+        notification.classList.remove("show");
+    }, 5000);
 });

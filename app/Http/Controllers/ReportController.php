@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Report;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
@@ -15,6 +16,16 @@ class ReportController extends Controller
         
         return view('pages.report-details', compact('report'));
     }
+
+    public function NewReportNotification($user, $actor, $reportType)
+    {
+        event(new NewReport($user->id, $actor->name, $reportType));
+        return response()->json(['status' => 'reported']);
+    }
+
+     /**
+     * Store a newly created resource in storage.
+     */
 
     public function store(Request $request)
     {
@@ -40,6 +51,14 @@ class ReportController extends Controller
         } elseif ($request->type === 'comment') {
             $data['comment_reported_id'] = $request->id; 
         } 
+        
+        //send not to the reported user
+        $this->NewReportNotification(Auth::user(), $request->user(), $request->type);
+
+        //send not to admins
+        User::getAdmins()->each(function ($admin) use ($request) {
+            $this->NewReportNotification($admin, $request->user(), $request->type);
+        });
 
         Report::create($data);
 

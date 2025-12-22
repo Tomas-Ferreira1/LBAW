@@ -116,4 +116,9 @@ class User extends Authenticatable
     public function hasGoogleId() {
         return $this->google_id !== null;
     }
+
+    public function getAdmins()
+    {
+        return DB::table('users')->where('isadmin', true)->get();
+    }
 }

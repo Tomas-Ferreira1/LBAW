@@ -23,6 +23,19 @@ class PostController extends Controller
         return view('pages.create_post', compact('tags'));
     }
 
+    public function likePost($user, $actor)
+    {
+        event(new PostLike($user->id, $actor->name));
+        return response()->json(['status' => 'liked']);
+
+    }
+
+    public function newPostNotification($user, $actor, $postTitle)
+    {
+        event(new NewPost($user->id, $actor->name, $postTitle));
+        return response()->json(['status' => 'created']);
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -32,6 +45,8 @@ class PostController extends Controller
             'tags.*' => ['integer', 'exists:tag,id'],
             'image' => ['nullable','image','mimes:jpeg,png,jpg','max:4096']
         ]);
+
+        $followers = Auth::user()->followers;
 
         DB::beginTransaction();
         try {
@@ -52,7 +67,9 @@ class PostController extends Controller
                 $post->coverphoto = $fileName;
                 $post->save();
             }
-
+            foreach ($followers as $follower) {
+                $this->newPostNotification($follower, $request->user(), $post->title);
+            }
             DB::commit();
             return redirect('/');
         } catch (\Exception $e) {

@@ -9,14 +9,12 @@
     <title>NewSync</title>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css"
-    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
 
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     <link rel="stylesheet" href="{{ asset('css/size.css') }}">
     <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/notifications.css') }}">
     @stack('styles')
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
@@ -37,11 +35,12 @@
         </div>
         <div class="offcanvas-body">
             <h6 class="text-muted">Tags</h6>
-            @if($followedTags->isNotEmpty())
+            @if ($followedTags->isNotEmpty())
                 <ul class="list-group mb-4">
-                    @foreach($followedTags as $tag)
+                    @foreach ($followedTags as $tag)
                         <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <a href="{{ route('home', ['tag' => $tag->name]) }}" class="text-decoration-none">{{ $tag->name }}</a>
+                            <a href="{{ route('home', ['tag' => $tag->name]) }}"
+                                class="text-decoration-none">{{ $tag->name }}</a>
                             <form action="{{ route('tags.toggleFollow') }}" method="POST">
                                 @csrf
                                 <input type="hidden" name="tag_name" value="{{ $tag->name }}">
@@ -55,12 +54,15 @@
             @endif
 
             <h6 class="text-muted">Users</h6>
-            @if($followedUsers->isNotEmpty())
+            @if ($followedUsers->isNotEmpty())
                 <ul class="list-group">
-                    @foreach($followedUsers as $user)
+                    @foreach ($followedUsers as $user)
                         <li class="list-group-item d-flex justify-content-between align-items-center">
-                            <a href="{{ route('profile.show', $user->id) }}" class="text-decoration-none d-flex align-items-center">
-                                <img src="{{ $user->getProfilePicture() }}" alt="{{ $user->name }}'s profile picture" class="rounded-circle me-2" style="width: 32px; height: 32px; object-fit: cover;">
+                            <a href="{{ route('profile.show', $user->id) }}"
+                                class="text-decoration-none d-flex align-items-center">
+                                <img src="{{ $user->getProfilePicture() }}"
+                                    alt="{{ $user->name }}'s profile picture" class="rounded-circle me-2"
+                                    style="width: 32px; height: 32px; object-fit: cover;">
                                 <span>{{ $user->name }}</span>
                             </a>
                             <form action="{{ route('profile.unfollow', $user->id) }}" method="POST">
@@ -78,14 +80,16 @@
     </div>
 
     <header class="d-flex align-items-center p-3 border-bottom position-relative">
-        @auth  
-            <button class="btn btn-light me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#followOffCanvas" aria-controls="followOffCanvas">
+        @auth
+            <button class="btn btn-light me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#followOffCanvas"
+                aria-controls="followOffCanvas">
                 <i class="bi bi-list"></i>
             </button>
         @endauth
 
         <h1 class="m-0 position-absolute start-50 translate-middle-x">
-            <a href="{{ url('/') }}" class="text-decoration-none text-dark">{{ config('app.name', 'NewSync') }}</a>
+            <a href="{{ url('/') }}"
+                class="text-decoration-none text-dark">{{ config('app.name', 'NewSync') }}</a>
         </h1>
 
         <div class="header-actions d-flex align-items-center ms-auto gap-2">

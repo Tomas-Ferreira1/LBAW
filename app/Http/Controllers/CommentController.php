@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Events\CommentLike;
+use App\Events\NewComment;
 use App\Models\Post;
 use App\Models\Comment;
 use Illuminate\Http\Request;
@@ -23,26 +25,50 @@ class CommentController extends Controller
     {
         //
     }
+    public function likeComment($user, $actor)
+    {
+        event(new CommentLike($user->id, $actor->name));
+        return response()->json(['status' => 'liked']);
+
+    }
+
+    public function newComment($user, $actor, $postTitle)
+    {
+        event(new NewComment($user->id, $actor->name, $postTitle));
+        return response()->json(['status' => 'commented']);
+    }
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        
-        $validated = $request->validate([
-            'text' => ['required', 'string', 'max:1000'],
-            'post_id' => ['required', 'integer', 'exists:post,id'],
-            'author_id' => ['required', 'integer', 'exists:users,id']
-        ]);
+        DB::beginTransaction();
+        try {
+            
+            $validated = $request->validate([
+                'text' => ['required', 'string', 'max:1000'],
+                'post_id' => ['required', 'integer', 'exists:post,id'],
+                'author_id' => ['required', 'integer', 'exists:users,id']
+            ]);
 
-        $post = Post::findOrFail($validated['post_id']);
+            $followers = Auth::user()->followers;
 
-        $post->comments()->create($validated);
+            $post = Post::findOrFail($validated['post_id']);
+            
+            $post->comments()->create($validated);
 
-        return redirect('/post/' . $validated['post_id'])->with('success', 'Comment added.');
+            foreach ($followers as $follower) {
+                $this->newComment($follower, $request->user(), $post->title);
+            }
+
+            DB::commit();
+            return redirect('/post/' . $validated['post_id'])->with('success', 'Comment added.');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()->with('error', 'Failed to add comment.');
+        }
     }
-
     /**
      * Display the specified resource.
      */
