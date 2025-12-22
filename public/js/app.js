@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
 function loadNotifications() {
     const list = document.getElementById("notification-items-container");
     const badge = document.getElementById("notification-badge");
-    if (!badge) return; // Guard clause
+    if (!badge) return;
 
     fetch("/notifications")
         .then((response) => response.json())
@@ -175,29 +175,82 @@ function loadNotifications() {
             }
 
             data.forEach((notif) => {
-                const link = notif.post_notify_id
-                    ? `/post/${notif.post_notify_id}`
-                    : "#";
                 const item = document.createElement("div");
-                item.className = `notification-item cursor-pointer ${
+
+                item.className = `notification-item d-flex flex-column p-2 border-bottom ${
                     notif.notificationRead
                         ? "opacity-75"
                         : "unread-bold bg-light"
                 }`;
                 item.style.cursor = "pointer";
-                item.onclick = () => markRead(notif.id, link);
+                item.id = `notif-${notif.id}`;
+
+                item.onclick = () => markAsReadOnly(notif.id);
+
+                const text = getNotificationText(notif);
+                const linkUrl = getNotificationLink(notif);
 
                 item.innerHTML = `
-                    <p class="mb-1 small">${notif.title}</p>
+                    <div class="mb-1 small">
+                        <a href="${linkUrl}" class="text-dark text-decoration-none fw-bold notification-link">
+                            ${text}
+                        </a>
+                    </div>
                     <span class="text-muted" style="font-size: 0.75rem;">${notif.date}</span>
                 `;
+
+                const linkElement = item.querySelector(".notification-link");
+                linkElement.onclick = (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    markReadAndRedirect(notif.id, linkUrl);
+                };
+
                 list.appendChild(item);
             });
         })
         .catch((error) => console.error("Error loading notifications:", error));
 }
 
-function markRead(id, link) {
+function getNotificationText(notif) {
+    const actorName = notif.actor ? notif.actor.name : "Someone";
+
+    switch (notif.notificationType) {
+        case "post":
+            return `<strong>${actorName}</strong> created a new post.`;
+        case "comment":
+            return `<strong>${actorName}</strong> commented on your post.`;
+        case "rate":
+            return `<strong>${actorName}</strong> liked your content.`;
+        case "follow":
+            return `<strong>${actorName}</strong> started following you.`;
+        case "report":
+            return `<strong>${actorName}</strong> submitted a report.`;
+        default:
+            return notif.title;
+    }
+}
+
+function getNotificationLink(notif) {
+    console.log("NOTIIFFFFFFF", notif);
+    if (notif.post_notify_id) return `/post/${notif.post_notify_id}`;
+    if (notif.comment_notify_id)
+        return `/post/${notif.post_notify_id}#comment-${notif.comment_notify_id}`;
+    if (notif.actor_id && notif.notificationType === "follow")
+        return `/users/${notif.actor_id}`;
+    if (notif.report_notify_id) return `/admin/reports`;
+    return "#";
+}
+
+function markAsReadOnly(id) {
+    const item = document.getElementById(`notif-${id}`);
+
+    if (item) {
+        item.classList.remove("unread-bold", "bg-light");
+        item.classList.add("opacity-75");
+        updateBadgeCount(-1);
+    }
+
     const token = document.querySelector('meta[name="csrf-token"]')?.content;
     fetch(`/notifications/${id}/read`, {
         method: "POST",
@@ -205,9 +258,37 @@ function markRead(id, link) {
             "X-CSRF-TOKEN": token,
             "Content-Type": "application/json",
         },
-    }).then(() => {
+    }).catch((err) => console.error(err));
+}
+
+function markReadAndRedirect(id, link) {
+    const token = document.querySelector('meta[name="csrf-token"]')?.content;
+
+    fetch(`/notifications/${id}/read`, {
+        method: "POST",
+        headers: {
+            "X-CSRF-TOKEN": token,
+            "Content-Type": "application/json",
+        },
+    }).finally(() => {
         window.location.href = link;
     });
+}
+
+function updateBadgeCount(change) {
+    const badge = document.getElementById("notification-badge");
+    if (!badge) return;
+
+    let current = parseInt(badge.innerText) || 0;
+    if (isNaN(current)) return;
+
+    let newValue = Math.max(0, current + change);
+
+    if (newValue === 0) {
+        badge.classList.add("d-none");
+    } else {
+        badge.innerText = newValue > 9 ? "9+" : newValue;
+    }
 }
 
 function toggleNotifications() {

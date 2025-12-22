@@ -26,8 +26,6 @@ class CommentController extends Controller
                 'author_id' => ['required', 'integer', 'exists:users,id']
             ]);
 
-            $followers = Auth::user()->followers;
-
             $post = Post::findOrFail($validated['post_id']);
             
             $post->comments()->create($validated);

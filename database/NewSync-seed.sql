@@ -412,10 +412,9 @@ BEGIN
         FROM user_follows_user
         WHERE followed_id = NEW.author_id
     LOOP
-        INSERT INTO notification (title, date, notificationRead, notificationType, user_id, post_notify_id)
-        VALUES ('New Post from User You Follow', CURRENT_DATE, FALSE, 'post', follower.follower_id, NEW.id);
+        INSERT INTO notification (title, date, notificationRead, notificationType, user_id, actor_id, post_notify_id)
+        VALUES ('New Post', CURRENT_DATE, FALSE, 'post', follower.follower_id, NEW.author_id, NEW.id);
     END LOOP;
-
     RETURN NEW;
 END;
 $BODY$
@@ -426,18 +425,17 @@ CREATE FUNCTION notify_new_rating() RETURNS TRIGGER AS
 $BODY$
 DECLARE
     target_user_id INT;
+    target_post_id INT;
 BEGIN
     IF TG_TABLE_NAME = 'user_votes_post' THEN
         SELECT author_id INTO target_user_id FROM post WHERE id = NEW.post_id;
-        INSERT INTO notification (title, date, notificationRead, notificationType, user_id, post_notify_id)
-        VALUES ('New Vote on Your Post', CURRENT_DATE, FALSE, 'rate', target_user_id, NEW.post_id);
+        INSERT INTO notification (title, date, notificationRead, notificationType, user_id, actor_id, post_notify_id)
+        VALUES ('New Vote', CURRENT_DATE, FALSE, 'rate', target_user_id, NEW.user_id, NEW.post_id);
 
     ELSIF TG_TABLE_NAME = 'user_votes_comment' THEN
-        SELECT author_id INTO target_user_id FROM comment WHERE id = NEW.comment_id;
-        INSERT INTO notification (title, date, notificationRead, notificationType, user_id, comment_notify_id)
-        VALUES ('New Vote on Your Comment', CURRENT_DATE, FALSE, 'rate', target_user_id, NEW.comment_id);
-    END IF;
-
+        SELECT author_id, post_id INTO target_user_id, target_post_id FROM comment WHERE id = NEW.comment_id;
+        INSERT INTO notification (title, date, notificationRead, notificationType, user_id, actor_id, comment_notify_id, post_notify_id)
+        VALUES ('New Vote', CURRENT_DATE, FALSE, 'rate', target_user_id, NEW.user_id, NEW.comment_id, target_post_id);END IF;
     RETURN NEW;
 END;
 $BODY$
@@ -452,10 +450,9 @@ BEGIN
     SELECT author_id INTO post_author_id FROM post WHERE id = NEW.post_id;
 
     IF NEW.author_id <> post_author_id THEN
-        INSERT INTO notification (title, date, notificationRead, notificationType, user_id, comment_notify_id)
-        VALUES ('New Comment on Your Post', CURRENT_DATE, FALSE, 'comment', post_author_id, NEW.id);
+       INSERT INTO notification (title, date, notificationRead, notificationType, user_id, actor_id, comment_notify_id, post_notify_id)
+        VALUES ('New Comment', CURRENT_DATE, FALSE, 'comment', post_author_id, NEW.author_id, NEW.id, NEW.post_id);
     END IF;
-
     RETURN NEW;
 END;
 $BODY$
@@ -468,13 +465,11 @@ DECLARE
     admin_user RECORD;
 BEGIN
     FOR admin_user IN
-        SELECT id FROM users
-        WHERE isAdmin = TRUE
+        SELECT id FROM users WHERE isAdmin = TRUE
     LOOP
-        INSERT INTO notification (title, date, notificationRead, notificationType, user_id, report_notify_id)
-        VALUES ('New Report Submitted', CURRENT_DATE, FALSE, 'report', admin_user.id, NEW.id);
+        INSERT INTO notification (title, date, notificationRead, notificationType, user_id, actor_id, report_notify_id)
+        VALUES ('New Report', CURRENT_DATE, FALSE, 'report', admin_user.id, NEW.user_id, NEW.id);
     END LOOP;
-
     RETURN NEW;
 END;
 $BODY$

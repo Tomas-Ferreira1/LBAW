@@ -28,7 +28,7 @@ class VoteController extends Controller
                 'comment_id' => $validated['id'],
                 'rating' => $validated['vote'] === 'up',
             ]);
-            event(new CommentLike(Auth::id(), Auth::user()->name, $comment, $comment->author_id));
+            event(new CommentLike(Auth::id(), Auth::user()->name, $comment->text, $comment->author_id));
         }
 
         return back();
