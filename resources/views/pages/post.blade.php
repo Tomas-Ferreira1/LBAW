@@ -70,7 +70,7 @@
         </div>
 
         <div class="mb-4">
-            <img src="{{ $post->getCoverPhoto() }}" alt="{{ $post->title }}" class="img-fluid" style="max-width:50%; height:auto;">
+            <img src="{{ $post->getCoverPhoto() }}" class="img-fluid" style="max-width:50%; height:auto;">
         </div>
 
         @if ($post->tags->count())

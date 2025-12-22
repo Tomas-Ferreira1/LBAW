@@ -26,8 +26,11 @@ class TagController extends Controller
             $tag->increment('num_times_proposed');
         }
         else {
+
+            $formattedName = ucfirst(Str::lower($validated['name']));
+
             Tag::create([
-            'name' => $validated['name'],
+            'name' => $formattedName,
             'status' => 'pending',
             'created_at' => now()
             ]);
