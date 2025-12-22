@@ -1,13 +1,32 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Tag selection
-    const tagsElement = document.getElementById('tags-select');
-        if (tagsElement) {
-            new Choices(tagsElement, {
-                removeItemButton: true,
-                placeholder: true,
-                placeholderValue: 'Select tags...',
+    const tagsElement = document.getElementById("tags-select");
+    let tagsChoices = null;
+
+    if (tagsElement) {
+        tagsChoices = new Choices(tagsElement, {
+            removeItemButton: true,
+            placeholder: true,
+            placeholderValue: "Select tags...",
+            shouldSort: false,
+        });
+
+        tagsElement.addEventListener("change", () => {
+            const url = new URL(window.location.href);
+
+            url.searchParams.delete("tag");
+            url.searchParams.delete("tags[]");
+
+            const selectedTags = tagsChoices.getValue(true).map(String);
+
+            selectedTags.forEach((tagId) => {
+                url.searchParams.append("tags[]", tagId);
             });
-        }
+
+            url.searchParams.delete("page");
+
+            updateFeed(url.toString());
+        });
+    }
 
     const searchInput = document.getElementById("search-input");
     const postsContainer = document.getElementById("posts-container");
@@ -58,9 +77,13 @@ document.addEventListener("DOMContentLoaded", () => {
             const url = new URL(this.href);
             const currentSearchValue = searchInput?.value.trim();
 
+            url.searchParams.delete("tags[]");
+
             if (currentSearchValue)
                 url.searchParams.set("search", currentSearchValue);
             else url.searchParams.delete("search");
+
+            url.searchParams.delete("page");
 
             window.location.href = url.toString();
         });
@@ -124,7 +147,6 @@ document.addEventListener("DOMContentLoaded", () => {
         window.location.pathname.includes("register");
     if (badge && !isAuthPage) {
         loadNotifications();
-        setInterval(loadNotifications, 30000);
     }
 });
 

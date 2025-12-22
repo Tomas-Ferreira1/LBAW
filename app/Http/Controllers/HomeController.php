@@ -11,24 +11,41 @@ class HomeController extends Controller
     public function index(Request $request)
     {
         $search = $request->query('search');
-        $sort = $request->query('sort', 'date');
-        $tag = $request->query('tag');
+        $sort   = $request->query('sort', 'date');
+        $singleTag = $request->query('tag');
+        $multiTags = $request->query('tags', []);
+
+        $tags = [];
+
+        if (!empty($multiTags)) {
+            $tags = $multiTags; 
+        } elseif ($singleTag) {
+            $tags = [$singleTag];
+        }
 
         $postsQuery = Post::query();
 
         $postsQuery->withRelations()
-            ->byTag($request->query('tag'))
+            ->when(!empty($tags), fn ($q) => $q->byTags($tags))
             ->FullTextSearch($search)
             ->applySorting($sort, $search);
 
-        $posts = $postsQuery->paginate(10)->withQueryString();
+        $posts = $postsQuery
+            ->paginate(10)
+            ->withQueryString();
 
         if ($request->ajax()) {
             return response()->view('partials.posts-list', compact('posts'));
         }
 
-        $tags = Tag::approvedTags();
+        $tagsList = Tag::approvedTags();
 
-        return view('pages.home', compact('posts', 'sort', 'search', 'tags'));
+        return view('pages.home', [
+            'posts' => $posts,
+            'sort'  => $sort,
+            'search'=> $search,
+            'tags'  => $tagsList,
+        ]);
     }
 }
+

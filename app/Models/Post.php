@@ -120,6 +120,14 @@ class Post extends Model
         }
     }
 
+    public function scopeByTags($query, array $tags)
+    {
+        return $query->whereHas('tags', function ($q) use ($tags) {
+            $q->whereIn('tag.id', $tags)
+            ->orWhereIn('tag.name', $tags);
+        });
+    }
+
     public function scopeApplySorting($query, ?string $sort, ?string $search): void
     {
         if (!$search) {
