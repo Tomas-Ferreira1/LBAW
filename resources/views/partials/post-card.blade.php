@@ -27,7 +27,7 @@
                     @if ($post->tags->count() > 0)
                         <div class="mb-3">
                             @foreach ($post->tags as $tag)
-                                <a href="{{ route('home', ['tag' => $tag->name]) }}"
+                                <a href="{{ route('home', ['tags[]' => $tag->id]) }}"
                                     class="badge rounded-pill bg-light text-dark border text-decoration-none fw-normal me-1"
                                     id="tag_button_{{ $tag->id }}">
                                     {{ $tag->name }}

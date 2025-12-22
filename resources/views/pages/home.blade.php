@@ -19,12 +19,14 @@
                                 <i class="bi bi-x-circle"></i> Clean
                             </a>
                         </div>
-                    @elseif (request('tag'))
+                    @elseif(request()->has('tags') && (is_string(request('tags')) || (is_array(request('tags')) && count(request('tags')) === 1)))
                         @php
-                            $tag_name = request('tag');
+                            $tag_id = is_array(request('tags')) ? request('tags')[0] : request('tags');
+                            $tag = App\Models\Tag::findOrFail($tag_id);
+                            $tag_name = $tag ? $tag->name : '';
                             $first_letter = strtoupper(substr($tag_name, 0, 1));
                             $tag = App\Models\Tag::where('name', $tag_name)->first();
-                            $isFollowing = Auth::check() && Auth::user()->followsTags->contains($tag);
+                            $isFollowing = Auth::check() && $tag && Auth::user()->followsTags->contains($tag);
                         @endphp
                         <div class="card shadow-sm mb-4">
                             <div class="card-body p-4 text-center">

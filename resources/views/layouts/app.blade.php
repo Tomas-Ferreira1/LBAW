@@ -89,7 +89,7 @@
         @auth
             <button class="btn btn-light me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#followOffCanvas"
                 aria-controls="followOffCanvas">
-                <i class="bi bi-list"></i>
+                <i class="bi bi-person-plus"></i>
             </button>
         @endauth
 
